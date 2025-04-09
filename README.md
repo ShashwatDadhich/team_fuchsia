@@ -2,6 +2,7 @@
 
 ## Team Members
 
+- Ainsley Duncan
 - Ajay Chekati
 
 ## How to Initialize and Run the App
@@ -40,29 +41,3 @@ See [Rails Demos-n-Deets](https://rails-demos-n-deets-2023.herokuapp.com/demos/d
 - **Flash Notifications**
   - Implemented as per the [Rails Demos-n-Deets](https://rails-demos-n-deets-2023.herokuapp.com/deets/flash-notifications).
  
-
-
-# README
-
-This README would normally document whatever steps are necessary to get the
-application up and running.
-
-Things you may want to cover:
-
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
