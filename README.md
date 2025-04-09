@@ -3,6 +3,7 @@
 ## Team Members
 
 - Ainsley Duncan
+- Ajay Chekati
 
 ## How to Initialize and Run the App
 
