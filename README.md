@@ -4,6 +4,7 @@
 
 - Ainsley Duncan
 - Ajay Chekati
+- Abdul Adnan
 
 ## How to Initialize and Run the App
 
