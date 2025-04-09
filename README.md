@@ -4,6 +4,7 @@
 
 - Ainsley Duncan
 - Ajay Chekati
+- Abdul Adnan
 
 ## How to Initialize and Run the App
 
@@ -40,4 +41,8 @@ See [Rails Demos-n-Deets](https://rails-demos-n-deets-2023.herokuapp.com/demos/d
   - The [Yeti theme](https://bootswatch.com/yeti/) is set by default (see `app/assets/stylesheets/application.scss`).
 - **Flash Notifications**
   - Implemented as per the [Rails Demos-n-Deets](https://rails-demos-n-deets-2023.herokuapp.com/deets/flash-notifications).
+<<<<<<< HEAD
  
+=======
+ 
+>>>>>>> ab5071267b047aec24ee208f84ef535396dfcf44
