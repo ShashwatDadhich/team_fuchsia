@@ -3,7 +3,7 @@
 ## Team Members
 
 - Ainsley Duncan (aduncan4@memphis.edu)
-- Ajay Chekati
+- Ajay Chekati (achekati@memphis.edu)
 - Abdul Adnan
 
 ## How to Initialize and Run the App
