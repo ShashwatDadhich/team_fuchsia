@@ -1,6 +1,6 @@
 require "test_helper"
 
-class UserProfileControllerTest < ActionDispatch::IntegrationTest
+class UserProfilesControllerTest < ActionDispatch::IntegrationTest
   # test "the truth" do
   #   assert true
   # end
