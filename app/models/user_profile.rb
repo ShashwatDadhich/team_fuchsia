@@ -25,7 +25,6 @@ class UserProfile < ApplicationRecord
     :user,
     class_name:  'User',
     foreign_key: 'user_id',
-    inverse_of:  :user_profile,
-    dependent:   :destroy
+    inverse_of:  :user_profile
   )
 end
