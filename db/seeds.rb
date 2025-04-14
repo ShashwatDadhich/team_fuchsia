@@ -52,6 +52,7 @@ zorro = Character.create!(
 )
 
 watch_1 = Watch.create!(
+  movement:           'mechanical',
   color:              'grey',
   description:        'Watch featuring Luffy',
   display:            'Digital',
@@ -65,6 +66,7 @@ watch_1 = Watch.create!(
 )
 
 watch_2 = Watch.create!(
+  movement:           'digital',
   color:              'brown',
   description:        'Watch featuring Luffy, Sanji, and Zorro',
   display:            'Digital',

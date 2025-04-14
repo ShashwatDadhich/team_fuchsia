@@ -10,6 +10,7 @@
 #  image_url          :string
 #  inventory_quantity :integer
 #  logo_featured      :boolean
+#  movement           :string
 #  name               :string
 #  price              :decimal(, )
 #  strap_type         :string
