@@ -13,5 +13,7 @@ Rails.application.routes.draw do
   get 'watches', to: 'watches#index', as: 'watches'
   post 'watches', to: 'watches#create'
   get 'watches/new', to: 'watches#new', as: 'new_watch'
+  get 'watches/:id', to: 'watches#show', as: 'watch'
+  patch 'watches/:id', to: 'watches#update'
   get 'watches/:id/edit', to: 'watches#edit', as: 'edit_watch'
 end

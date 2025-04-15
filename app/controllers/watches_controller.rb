@@ -8,6 +8,10 @@ class WatchesController < ApplicationController
     redirect_to new_watch_url
   end
 
+  def show
+    redirect_to edit_watch_url
+  end
+
   def new
     @watch = Watch.new
     render :new
@@ -34,6 +38,26 @@ class WatchesController < ApplicationController
     else
       flash.now[:error] = 'Unable to create watch'
       render :new, status: :unprocessable_entity
+    end
+  end
+
+  def update
+    @watch = Watch.find(params[:id])
+    if @watch.update(params.require(:watch).permit(:name, :description, :color, :price, :inventory_quantity, :display,
+                                                   :movement, :strap_type, :illuminated, :logo_featured))
+
+      @watch.characters.clear
+      character_names = params.require(:watch).require(:characters)
+      character = []
+      character_names.each do |c|
+        character.append(Character.find_by!(name: c)) if c != '' && !c.nil? && !character.include?(c)
+      end
+      @watch.characters << character
+      flash[:success] = 'Watch successfully Updated!'
+      redirect_to watches_url
+    else
+      flash.now[:error] = 'Unable to update watch'
+      render :edit, status: :unprocessable_entity
     end
   end
 end
