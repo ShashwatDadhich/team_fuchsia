@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_04_14_130715) do
+ActiveRecord::Schema[7.1].define(version: 2025_04_15_075715) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -42,10 +42,36 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_14_130715) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+  create_table "addresses", force: :cascade do |t|
+    t.string "address_line1"
+    t.string "address_line2"
+    t.string "city"
+    t.string "state"
+    t.string "zip"
+    t.string "country"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_profile_id"
+    t.bigint "payment_info_id"
+    t.index ["payment_info_id"], name: "index_addresses_on_payment_info_id"
+    t.index ["user_profile_id"], name: "index_addresses_on_user_profile_id"
+  end
+
   create_table "characters", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "payment_infos", force: :cascade do |t|
+    t.string "card_number"
+    t.string "card_type"
+    t.date "expiry_date"
+    t.integer "cvv"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_profile_id"
+    t.index ["user_profile_id"], name: "index_payment_infos_on_user_profile_id"
   end
 
   create_table "user_profiles", force: :cascade do |t|
@@ -98,6 +124,9 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_14_130715) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "addresses", "payment_infos"
+  add_foreign_key "addresses", "user_profiles"
+  add_foreign_key "payment_infos", "user_profiles"
   add_foreign_key "user_profiles", "users"
   add_foreign_key "watch_characters", "characters"
   add_foreign_key "watch_characters", "watches"

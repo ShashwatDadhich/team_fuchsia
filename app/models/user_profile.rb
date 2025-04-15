@@ -27,4 +27,20 @@ class UserProfile < ApplicationRecord
     foreign_key: 'user_id',
     inverse_of:  :user_profile
   )
+
+  has_many(
+    :payment_infos,
+    class_name:  'PaymentInfo',
+    foreign_key: 'user_profile_id',
+    inverse_of:  :user_profile,
+    dependent:   :destroy
+  )
+
+  has_many(
+    :addresses,
+    class_name:  'Address',
+    foreign_key: 'user_profile_id',
+    inverse_of:  :user_profile,
+    dependent:   :destroy
+  )
 end
