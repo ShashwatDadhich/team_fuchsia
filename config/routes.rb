@@ -10,4 +10,8 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  get 'watches', to: 'watches#index', as: 'watches'
+  post 'watches', to: 'watches#create'
+  get 'watches/new', to: 'watches#new', as: 'new_watch'
+  get 'watches/:id/edit', to: 'watches#edit', as: 'edit_watch'
 end
