@@ -1,0 +1,34 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# == Schema Information
+#
+# Table name: payment_infos
+#
+#  id              :bigint           not null, primary key
+#  card_number     :string
+#  card_type       :string
+#  cvv             :integer
+#  expiry_date     :date
+#  created_at      :datetime         not null
+#  updated_at      :datetime         not null
+#  user_profile_id :bigint
+#
+# Indexes
+#
+#  index_payment_infos_on_user_profile_id  (user_profile_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (user_profile_id => user_profiles.id)
+#
+one:
+  card_number: MyString
+  card_type: MyString
+  expiry_date: 2025-04-15
+  cvv: 1
+
+two:
+  card_number: MyString
+  card_type: MyString
+  expiry_date: 2025-04-15
+  cvv: 1

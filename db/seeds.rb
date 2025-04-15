@@ -81,3 +81,62 @@ watch_2 = Watch.create!(
 
 watch_1.characters << [luffy]
 watch_2.characters << [luffy, sanji, zorro]
+
+# payment_info
+payment_info1 = PaymentInfo.create!(
+  card_number:     '4111111111111111',
+  card_type:       'Visa',
+  cvv:             123,
+  expiry_date:     Date.new(2027, 12, 31),
+  user_profile_id: customer_profile_1.id
+)
+
+payment_info2 = PaymentInfo.create!(
+  card_number:  '5500000000000004',
+  card_type:    'MasterCard',
+  cvv:          456,
+  expiry_date:  Date.new(2026, 6, 30),
+  user_profile: customer_profile_2
+)
+
+# user address
+user_address1 = Address.create!(
+  address_line1:   '123 Main St',
+  address_line2:   'Apt 4B',
+  city:            'Springfield',
+  state:           'IL',
+  zip:             '62701',
+  country:         'USA',
+  user_profile_id: customer_profile_1.id
+)
+
+user_address2 = Address.create!(
+  address_line1:   '456 Elm St',
+  address_line2:   'Suite 2A',
+  city:            'Shelbyville',
+  state:           'IL',
+  zip:             '62565',
+  country:         'USA',
+  user_profile_id: customer_profile_2.id
+)
+
+# billing addresses
+billing_address1 = Address.create!(
+  address_line1: '789 Oak St',
+  address_line2: 'Unit 5C',
+  city:          'Capital City',
+  state:         'IL',
+  zip:           '62702',
+  country:       'USA',
+  payment_info:  payment_info1
+)
+
+billing_address2 = Address.create!(
+  address_line1: '321 Pine St',
+  address_line2: 'Floor 3',
+  city:          'Metropolis',
+  state:         'IL',
+  zip:           '62901',
+  country:       'USA',
+  payment_info:  payment_info2
+)
