@@ -1,15 +1,15 @@
 # frozen_string_literal: true
 
 class WatchesController < ApplicationController
-  # before_action :authenticate_user!, except: %i[index show]
-  # before_action :require_permission, except: %i[index show]
+  before_action :authenticate_user!, except: %i[index show]
+  before_action :require_admin, except: %i[index show]
 
   def index
-    redirect_to new_watch_url
+    render :index
   end
 
   def show
-    redirect_to edit_watch_url
+    redirect_to watches_url
   end
 
   def new
@@ -59,5 +59,12 @@ class WatchesController < ApplicationController
       flash.now[:error] = 'Unable to update watch'
       render :edit, status: :unprocessable_entity
     end
+  end
+
+  def require_admin
+    return unless current_user.nil? || !current_user.admin?
+
+    flash[:error] = 'You do not have permission to do that.'
+    redirect_to watches_url
   end
 end
