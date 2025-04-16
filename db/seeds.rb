@@ -74,7 +74,6 @@ watch_1 = Watch.create!(
   description:        'Watch featuring Luffy',
   display:            'Analog',
   illuminated:        true,
-  image_url:          'as;ldkfj',
   inventory_quantity: 12,
   logo_featured:      true,
   name:               'Watch 1 Name',
@@ -82,19 +81,24 @@ watch_1 = Watch.create!(
   strap_type:         'Leather'
 )
 
+watch_1.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_1_image.jpg')),
+                            filename: 'watch_1_image.jpg')
+
 watch_2 = Watch.create!(
   movement:           'Quartz',
   color:              'brown',
   description:        'Watch featuring Luffy, Sanji, and Zorro',
   display:            'Digital',
   illuminated:        true,
-  image_url:          'as;ldkfp',
   inventory_quantity: 7,
   logo_featured:      true,
   name:               'Watch 2 Name',
   price:              19.99,
   strap_type:         'Nylon'
 )
+
+watch_2.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_2_image.jpg')),
+                            filename: 'watch_2_image.jpg')
 
 watch_1.characters << [luffy]
 watch_2.characters << [luffy, sanji, zorro]

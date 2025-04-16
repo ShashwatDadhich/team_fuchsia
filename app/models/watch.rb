@@ -33,6 +33,8 @@ class Watch < ApplicationRecord
   validates :strap_type, inclusion: { in: STRAP_TYPE }
   validates :display, inclusion: { in: DISPLAY }
 
+  has_one_attached :figure_image
+
   has_many(
     :watch_characters,
     class_name:  'WatchCharacter',
