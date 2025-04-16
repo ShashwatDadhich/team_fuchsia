@@ -11,7 +11,8 @@
   <%= form.select :strap_type, Watch::STRAP_TYPE, prompt: 'Select Watch Strap Type' %>
   <%= form.check_box :illuminated %>
   <%= form.check_box :logo_featured %>
-  <%= form.collection_check_boxes :characters, Character.all, :name, :name%> <!--need to auto-check characters that are present-->
+  <%= form.collection_check_boxes :characters, Character.all, :name, :name %>  <!--need to auto-check characters that are present-->
+    
   <%= form.submit class: 'btn btn-primary my-3' %>
 <% end %>
 
