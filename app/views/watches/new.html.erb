@@ -1,0 +1,20 @@
+<h1 class="my-4">New Watch</h1>
+
+<%= bootstrap_form_with model: @watch, url: watches_path, method: :post, data: { turbo: false } do |form| %>
+  <%= form.text_field :name %>
+  <%= form.text_area :description, rows: 5 %>
+  <%= form.text_field :color %>
+  <%= form.number_field :price, step: 0.01  %>
+  <%= form.number_field :inventory_quantity, step: 1  %>
+  <%= form.select :display, Watch::DISPLAY, prompt: 'Select Watch Display' %>
+  <%= form.select :movement, Watch::MOVEMENT, prompt: 'Select Watch Movement' %>
+  <%= form.select :strap_type, Watch::STRAP_TYPE, prompt: 'Select Watch Strap Type' %>
+  <%= form.check_box :illuminated %>
+  <%= form.check_box :logo_featured %>
+  <%= form.collection_check_boxes :characters, Character.all, :name, :name%>
+  <%= form.submit class: 'btn btn-primary my-3' %>
+<% end %>
+
+<p>
+  placeholder
+</p>

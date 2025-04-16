@@ -20,6 +20,19 @@
 #  updated_at         :datetime         not null
 #
 class Watch < ApplicationRecord
+  # setting up allowable movement, straps, and displays
+  MOVEMENT = %w[Mechanical Automatic Quartz].freeze
+  STRAP_TYPE = %w[Metal Leather Nylon].freeze
+  DISPLAY = %w[Analog Digital].freeze
+
+  validates :name, :description, presence: true # must have a name and description
+  validates :inventory_quantity, numericality: { greater_than_or_equal_to: 0 } # no negative inventory
+  validates :price, numericality: { greater_than_or_equal_to: 0.01 } # minimum price, 1 penny
+  # making sure movement, straps and displays are the allowable values
+  validates :movement, inclusion: { in: MOVEMENT }
+  validates :strap_type, inclusion: { in: STRAP_TYPE }
+  validates :display, inclusion: { in: DISPLAY }
+
   has_many(
     :watch_characters,
     class_name:  'WatchCharacter',

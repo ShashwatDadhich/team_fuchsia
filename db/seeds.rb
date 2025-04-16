@@ -10,6 +10,8 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
+# users
+
 admin_user = User.create!(
   email:    'admin@email.com',
   password: 'password',
@@ -26,6 +28,7 @@ customer_user_2 = User.create!(
   password: 'password'
 )
 
+# user profiles
 customer_profile_1 = UserProfile.create!(
   first_name:   'James',
   last_name:    'Smith',
@@ -40,6 +43,7 @@ customer_profile_2 = UserProfile.create!(
   user_id:      customer_user_2.id
 )
 
+# characters
 luffy = Character.create!(
   name: 'Monkey D. Luffy'
 )
@@ -51,11 +55,24 @@ zorro = Character.create!(
   name: 'Zorro'
 )
 
+usopp = Character.create!(
+  name: 'Usopp'
+)
+
+nami = Character.create!(
+  name: 'Nami'
+)
+
+chopper = Character.create!(
+  name: 'Chopper'
+)
+
+# watches
 watch_1 = Watch.create!(
-  movement:           'mechanical',
+  movement:           'Mechanical',
   color:              'grey',
   description:        'Watch featuring Luffy',
-  display:            'Digital',
+  display:            'Analog',
   illuminated:        true,
   image_url:          'as;ldkfj',
   inventory_quantity: 12,
@@ -66,7 +83,7 @@ watch_1 = Watch.create!(
 )
 
 watch_2 = Watch.create!(
-  movement:           'digital',
+  movement:           'Quartz',
   color:              'brown',
   description:        'Watch featuring Luffy, Sanji, and Zorro',
   display:            'Digital',
@@ -76,7 +93,7 @@ watch_2 = Watch.create!(
   logo_featured:      true,
   name:               'Watch 2 Name',
   price:              19.99,
-  strap_type:         'Cloth'
+  strap_type:         'Nylon'
 )
 
 watch_1.characters << [luffy]
