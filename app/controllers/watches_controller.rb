@@ -5,11 +5,13 @@ class WatchesController < ApplicationController
   before_action :require_admin, except: %i[index show]
 
   def index
-    render :index
+    @watches = Watch.all
+    @carousel_images = (1..8).map { |n| "carousel/#{n}.jpg" }
+    @current_image_index = (params[:image_index] || 0).to_i % @carousel_images.length
   end
 
   def show
-    redirect_to watches_url
+    @watch = Watch.find(params[:id])
   end
 
   def new
