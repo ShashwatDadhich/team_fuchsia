@@ -14,4 +14,5 @@
 #
 class Contest < ApplicationRecord
   validates :title, :description, presence: true # must have a title and description
+  validates :end_date, comparison: { greater_than: :start_date }
 end
