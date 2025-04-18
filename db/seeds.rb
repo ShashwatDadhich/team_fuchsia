@@ -312,3 +312,18 @@ billing_address2 = Address.create!(
   country:       'USA',
   payment_info:  payment_info2
 )
+
+# contests
+contest1 = Contest.create!(
+  title:       'Contest 1',
+  description: "The website's very first contest!",
+  start_date:  '2025-01-01 00:00:00',
+  end_date:    '2025-05-31 23:59:00'
+)
+
+contest2 = Contest.create!(
+  title:       'Contest 2',
+  description: "The website's second contest!",
+  start_date:  '2025-03-01 00:00:00',
+  end_date:    '2025-07-31 23:59:00'
+)

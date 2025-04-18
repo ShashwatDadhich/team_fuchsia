@@ -22,5 +22,8 @@ Rails.application.routes.draw do
   get 'watches/:id/edit', to: 'watches#edit', as: 'edit_watch'
   resources :favorites, only: [:create, :index, :destroy]
 
-
+  get 'contests', to: 'contests#index', as: 'contests'
+  post 'contests', to: 'contests#create'
+  get 'contests/new', to: 'contests#new', as: 'new_contest'
+  get 'contests/:id', to: 'contests#show', as: 'contest'
 end

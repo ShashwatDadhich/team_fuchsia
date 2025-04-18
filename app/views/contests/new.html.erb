@@ -1,0 +1,14 @@
+<h1 class="my-4">New Contest</h1>
+
+<%= bootstrap_form_with model: @contest, url: contests_path, method: :post, data: { turbo: false } do |form| %>
+  <%= form.text_field :title %>
+  <%= form.text_area :description, rows: 10 %>
+  <%= form.datetime_field :start_date %>
+  <%= form.datetime_field :end_date %>
+  
+  <%= form.submit class: 'btn btn-primary my-3' %>
+<% end %>
+
+<p>
+  <%= link_to 'Back to Contests', contests_path, class:'btn btn-secondary'%>
+</p>

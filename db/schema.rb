@@ -71,6 +71,15 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_17_094123) do
     t.index ["user_id"], name: "index_favorites_on_user_id"
     t.index ["watch_id"], name: "index_favorites_on_watch_id"
   end
+  
+  create_table "contests", force: :cascade do |t|
+    t.string "title"
+    t.text "description"
+    t.datetime "start_date"
+    t.datetime "end_date"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
 
   create_table "payment_infos", force: :cascade do |t|
     t.string "card_number"
