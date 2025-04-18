@@ -5,7 +5,7 @@
     <% @favorites.each do |favorite| %>
       <% watch = favorite.watch %>
       <div class="watch-card">
-        <%= image_tag watch.image_url, class: "watch-image" %>
+        <%= image_tag watch_image(watch), class: "watch-image", alt: watch.name %>
         <div class="watch-info">
           <%= link_to watch.name, watch_path(watch), class: "watch-name-link" %>
           <div class="watch-price">$<%= number_with_precision(watch.price, precision: 2) %></div>
