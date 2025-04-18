@@ -1,22 +1,36 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>App</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>One Piece Watches Store</title>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <%= render 'shared/navbar' %>
+      <div class="user-actions" style="position:absolute; top:15px; right:20px; z-index:1000;">
+        <%= link_to '#', class: 'icon-link' do %>
+          <span class="emoji">🛒</span> Cart
+        <% end %>
 
-    <%= render 'shared/flash' %>
+        <%= link_to '#', class: 'icon-link' do %>
+          <span class="emoji">👤</span> Profile
+        <% end %>
+      </div>
 
-    <main role="main" class="container">
-      <%= yield %>
-    </main>
+      
+      <nav class="navbar">
+        <ul class="nav-links">
+          <li><%= link_to "Home", root_path %></li>
+          <li><%= link_to "Browse Watches",  browse_watches_path , data: { turbo: false } %></li>
+          <li><%= link_to "Contests", "#" %></li>
+          <li><%= link_to "My Favourites", favorites_path %></li>
+        </ul>
+      </nav>
+
+      
+    </nav>
+
+    <%= yield %>
   </body>
 </html>

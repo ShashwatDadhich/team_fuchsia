@@ -76,13 +76,13 @@ watch_1 = Watch.create!(
   illuminated:        true,
   inventory_quantity: 12,
   logo_featured:      true,
-  name:               'Watch 1 Name',
+  name:               'Legends Never Die',
   price:              15.75,
   strap_type:         'Leather'
 )
-
 watch_1.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_1_image.jpg')),
                             filename: 'watch_1_image.jpg')
+
 
 watch_2 = Watch.create!(
   movement:           'Quartz',
@@ -92,17 +92,168 @@ watch_2 = Watch.create!(
   illuminated:        true,
   inventory_quantity: 7,
   logo_featured:      true,
-  name:               'Watch 2 Name',
+  name:               'Luffy’s Crew Edition',
+  price:              19.99,
+  strap_type:         'Nylon'
+)
+watch_2.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_2_image.jpg')),
+                            filename: 'watch_2_image.jpg')
+
+watch_3 = Watch.create!(
+  movement:           'Automatic',
+  color:              'black',
+  description:        'Watch featuring Nami',
+  display:            'Analog',
+  illuminated:        false,
+  image_url:          'https://tinyurl.com/eax393af',
+  inventory_quantity: 10,
+  logo_featured:      true,
+  name:               'Nami’s Navigator',
+  price:              22.50,
+  strap_type:         'Metal'  
+)
+
+watch_4 = Watch.create!(
+  movement:           'Smart',
+  color:              'silver',
+  description:        'Watch featuring Zorro',
+  display:            'Digital',
+  illuminated:        true,
+  image_url:          'https://tinyurl.com/mrynrr7c',
+  inventory_quantity: 5,
+  logo_featured:      true,
+  name:               'Zorro’s Blade',
+  price:              29.95,
+  strap_type:         'Metal' 
+)
+
+watch_5 = Watch.create!(
+  movement:           'Quartz',
+  color:              'red',
+  description:        'Watch featuring Usopp and Chopper',
+  display:            'Analog',
+  illuminated:        true,
+  image_url:          'https://tinyurl.com/bdfp3pfj',
+  inventory_quantity: 15,
+  logo_featured:      false,
+  name:               'Chopper’s Adventure',
+  price:              18.00,
+  strap_type:         'Nylon'  
+)
+
+watch_6 = Watch.create!(
+  movement:           'Mechanical',
+  color:              'blue',
+  description:        'Special edition featuring the Straw Hat Crew',
+  display:            'Analog',
+  illuminated:        false,
+  image_url:          'https://tinyurl.com/mrynrr7c',
+  inventory_quantity: 8,
+  logo_featured:      true,
+  name:               'Straw Hat Special',
+  price:              35.00,
+  strap_type:         'Leather'  
+)
+
+watch_7 = Watch.create!(
+  movement:           'Quartz',
+  color:              'gold',
+  description:        'Luxury Watch inspired by Gol D. Roger',
+  display:            'Analog',
+  illuminated:        true,
+  image_url:          'https://tinyurl.com/3f2sp6ef',
+  inventory_quantity: 6,
+  logo_featured:      true,
+  name:               'King of Pirates Edition',
+  price:              59.99,
+  strap_type:         'Metal'  
+)
+
+watch_8 = Watch.create!(
+  movement:           'Smart',
+  color:              'white',
+  description:        'Watch featuring Tony Tony Chopper',
+  display:            'Digital',
+  illuminated:        true,
+  image_url:          'https://tinyurl.com/eax393af',
+  inventory_quantity: 12,
+  logo_featured:      false,
+  name:               'Chopper Tech',
+  price:              24.49,
+  strap_type:         'Metal'  
+)
+
+watch_9 = Watch.create!(
+  movement:           'Mechanical',
+  color:              'green',
+  description:        'Zorro-themed samurai blade edition',
+  display:            'Analog',
+  illuminated:        false,
+  image_url:          'https://tinyurl.com/mrynrr7c',
+  inventory_quantity: 9,
+  logo_featured:      true,
+  name:               'Three Swords Legacy',
+  price:              33.75,
+  strap_type:         'Nylon' 
+)
+
+watch_10 = Watch.create!(
+  movement:           'Quartz',
+  color:              'pink',
+  description:        'Playful watch for Nami fans',
+  display:            'Analog',
+  illuminated:        false,
+  image_url:          'https://tinyurl.com/bdfp3pfj',
+  inventory_quantity: 20,
+  logo_featured:      false,
+  name:               'Navigator Charm',
+  price:              16.99,
+  strap_type:         'Leather'  
+)
+
+watch_11 = Watch.create!(
+  movement:           'Mechanical',
+  color:              'grey',
+  description:        'Watch featuring Luffy',
+  display:            'Analog',
+  illuminated:        true,
+  image_url:          'https://tinyurl.com/mrynrr7c',
+  inventory_quantity: 12,
+  logo_featured:      true,
+  name:               'Legends Never Die',
+  price:              15.75,
+  strap_type:         'Leather'
+)
+
+
+
+watch_12 = Watch.create!(
+  movement:           'Quartz',
+  color:              'brown',
+  description:        'Watch featuring Luffy, Sanji, and Zorro',
+  display:            'Digital',
+  illuminated:        true,
+  image_url:          'https://tinyurl.com/3f2sp6ef',
+  inventory_quantity: 7,
+  logo_featured:      true,
+  name:               'Luffy’s Crew Edition',
   price:              19.99,
   strap_type:         'Nylon'
 )
 
-watch_2.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_2_image.jpg')),
-                            filename: 'watch_2_image.jpg')
 
 watch_1.characters << [luffy]
 watch_2.characters << [luffy, sanji, zorro]
-
+watch_3.characters << [nami]
+watch_4.characters << [zorro]
+watch_5.characters << [usopp, chopper]
+watch_6.characters << [luffy, zorro, sanji, nami, usopp, chopper]
+watch_7.characters << [luffy]  
+watch_8.characters << [chopper]
+watch_9.characters << [zorro]
+watch_10.characters << [nami]
+watch_11.characters << [luffy]
+watch_12.characters << [luffy, sanji, zorro]
 # payment_info
 payment_info1 = PaymentInfo.create!(
   card_number:     '4111111111111111',
