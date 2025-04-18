@@ -244,7 +244,7 @@ watch_12 = Watch.create!(
 
 watch_1.characters << [luffy]
 watch_2.characters << [luffy, sanji, zorro]
-watch_3.cf1a95877618haracters << [nami]
+watch_3.characters << [nami]
 watch_4.characters << [zorro]
 watch_5.characters << [usopp, chopper]
 watch_6.characters << [luffy, zorro, sanji, nami, usopp, chopper]
