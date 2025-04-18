@@ -18,14 +18,30 @@ class ContestsController < ApplicationController
     render :new
   end
 
+  def edit
+    @contest = Contest.find(params[:id])
+    render :edit
+  end
+
   def create
     @contest = Contest.create(params.require(:contest).permit(:title, :description, :start_date, :end_date))
     if @contest.save
       flash[:success] = 'New contest successfully created!'
       redirect_to contests_url
     else
-      flash.now[:error] = 'Unable to create create'
+      flash.now[:error] = 'Unable to create contest'
       render :new, status: :unprocessable_entity
+    end
+  end
+
+  def update
+    @contest = Contest.find(params[:id])
+    if @contest.update(params.require(:contest).permit(:title, :description, :start_date, :end_date))
+      flash[:success] = 'Contest successfully updated!'
+      redirect_to contests_url
+    else
+      flash.now[:error] = 'Unable to update contest'
+      render :edit, status: :unprocessable_entity
     end
   end
 

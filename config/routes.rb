@@ -26,4 +26,6 @@ Rails.application.routes.draw do
   post 'contests', to: 'contests#create'
   get 'contests/new', to: 'contests#new', as: 'new_contest'
   get 'contests/:id', to: 'contests#show', as: 'contest'
+  patch 'contests/:id', to: 'contests#update'
+  get 'contests/:id/edit', to: 'contests#edit', as: 'edit_contest'
 end
