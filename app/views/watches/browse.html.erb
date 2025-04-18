@@ -7,7 +7,8 @@
 
       <!-- Watch Image linked to details -->
       <%= link_to watch_path(watch) do %>
-        <%= image_tag(watch.image_url.presence , alt: watch.name, class: "watch-image") %>
+          <%= image_tag watch_image(watch), alt: watch.name, class: "watch-image" %>
+
       <% end %>
 
       <div class="watch-info">

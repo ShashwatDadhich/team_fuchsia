@@ -238,8 +238,8 @@ watch_12 = Watch.create!(
   price:              19.99,
   strap_type:         'Nylon'
 )
-watch_1.characters << [luffy]
-watch_2.characters << [luffy, sanji, zorro]
+watch_11.characters << [luffy]
+watch_12.characters << [luffy, sanji, zorro]
 watch_3.characters << [nami]
 watch_4.characters << [zorro]
 watch_5.characters << [usopp, chopper]
