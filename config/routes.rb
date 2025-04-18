@@ -16,4 +16,9 @@ Rails.application.routes.draw do
   get 'watches/:id', to: 'watches#show', as: 'watch'
   patch 'watches/:id', to: 'watches#update'
   get 'watches/:id/edit', to: 'watches#edit', as: 'edit_watch'
+
+  get 'contests', to: 'contests#index', as: 'contests'
+  post 'contests', to: 'contests#create'
+  get 'contests/new', to: 'contests#new', as: 'new_contest'
+  get 'contests/:id', to: 'contests#show', as: 'contest'
 end
