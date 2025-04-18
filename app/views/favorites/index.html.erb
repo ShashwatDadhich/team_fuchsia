@@ -1,0 +1,21 @@
+<h1>My Favorite Watches ❤️</h1>
+
+<% if @favorites.any? %>
+  <div class="browse-grid">
+    <% @favorites.each do |favorite| %>
+      <% watch = favorite.watch %>
+      <div class="watch-card">
+        <%= image_tag watch.image_url, class: "watch-image" %>
+        <div class="watch-info">
+          <%= link_to watch.name, watch_path(watch), class: "watch-name-link" %>
+          <div class="watch-price">$<%= number_with_precision(watch.price, precision: 2) %></div>
+
+          <!-- 💔 Remove from favorites -->
+          <%= button_to "💔 Remove", favorite_path(favorite.id), method: :delete, class: "details-button" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p>You haven’t added any favorite watches yet.</p>
+<% end %>

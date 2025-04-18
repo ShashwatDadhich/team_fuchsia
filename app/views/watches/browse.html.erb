@@ -1,0 +1,30 @@
+<div class="browse-grid">
+  <% @watches.each do |watch| %>
+    <div class="watch-card">
+      
+     
+
+
+      <!-- Watch Image linked to details -->
+      <%= link_to watch_path(watch) do %>
+        <%= image_tag(watch.image_url.presence , alt: watch.name, class: "watch-image") %>
+      <% end %>
+
+      <div class="watch-info">
+        <div class="watch-name">
+          <%= link_to watch.name, watch_path(watch), class: "watch-name-link" %>
+        </div>
+        <div class="watch-price">
+          $<%= number_with_precision(watch.price, precision: 2) %>
+        </div>
+
+        <!-- ✅ Details Button -->
+        <div class="browse-button-group">
+          <%= link_to "Details", watch_path(watch), class: "mini-button", title: "View Watch Details" %>
+          <%= button_to "🛒", "#", method: :post, class: "mini-button", form: { class: "inline-form" } , title: "Add to Cart" %>
+          <%= button_to "❤️", favorites_path(watch_id: watch.id), method: :post, class: "mini-button", form: { class: "inline-form" }, title: "Add to Favorites" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

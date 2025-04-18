@@ -10,10 +10,17 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root to: redirect('watches')
-  get 'watches', to: 'watches#index', as: 'watches'
+  get 'watches', to: 'watches#index', as: 'watches' 
+ 
   post 'watches', to: 'watches#create'
   get 'watches/new', to: 'watches#new', as: 'new_watch'
+  get 'watches/browse', to: 'watches#browse', as: 'browse_watches'
+  get 'watches/cart', to: 'watches#cart', as: 'cart'
+  get 'watches/favourites', to: 'watches#favourites', as: 'favourites'
   get 'watches/:id', to: 'watches#show', as: 'watch'
   patch 'watches/:id', to: 'watches#update'
   get 'watches/:id/edit', to: 'watches#edit', as: 'edit_watch'
+  resources :favorites, only: [:create, :index, :destroy]
+
+
 end

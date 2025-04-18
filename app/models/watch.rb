@@ -21,7 +21,7 @@
 #
 class Watch < ApplicationRecord
   # setting up allowable movement, straps, and displays
-  MOVEMENT = %w[Mechanical Automatic Quartz].freeze
+  MOVEMENT = %w[Mechanical Automatic Quartz Smart Automatic].freeze
   STRAP_TYPE = %w[Metal Leather Nylon].freeze
   DISPLAY = %w[Analog Digital].freeze
 
@@ -41,4 +41,7 @@ class Watch < ApplicationRecord
     dependent:   :destroy
   )
   has_many :characters, through: :watch_characters
+  has_many :favorites
+  has_many :favorited_by_users, through: :favorites, source: :user
+
 end

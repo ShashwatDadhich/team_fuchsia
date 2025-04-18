@@ -2,13 +2,20 @@
 
 class WatchesController < ApplicationController
   before_action :authenticate_user!, except: %i[index show]
-  before_action :require_admin, except: %i[index show]
+  before_action :require_admin, except: %i[index show browse]
 
   def index
     @watches = Watch.all
     @carousel_images = (1..8).map { |n| "carousel/#{n}.jpg" }
     @current_image_index = (params[:image_index] || 0).to_i % @carousel_images.length
   end
+
+  def browse
+    puts "🎯 Browse action hit!"
+    @watches = Watch.all
+  
+  end
+  
 
   def show
     @watch = Watch.find(params[:id])

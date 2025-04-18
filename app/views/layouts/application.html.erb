@@ -22,9 +22,9 @@
       <nav class="navbar">
         <ul class="nav-links">
           <li><%= link_to "Home", root_path %></li>
-          <li><%= link_to "Browse Watches", watches_path %></li>
+          <li><%= link_to "Browse Watches",  browse_watches_path , data: { turbo: false } %></li>
           <li><%= link_to "Contests", "#" %></li>
-          <li><%= link_to "My Favourites", "#" %></li>
+          <li><%= link_to "My Favourites", favorites_path %></li>
         </ul>
       </nav>
 

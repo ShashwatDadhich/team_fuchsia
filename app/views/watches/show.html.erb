@@ -1,0 +1,27 @@
+<div class="watch-detail-page">
+  <h1><%= @watch.name %></h1>
+
+  <%= image_tag(@watch.image_url.presence || 'https://via.placeholder.com/300', alt: @watch.name, class: "watch-detail-image") %>
+
+  <ul class="watch-details-list">
+    <li><strong>Description:</strong> <%= @watch.description %></li>
+    <li><strong>Strap Type:</strong> <%= @watch.strap_type %></li>
+    <li><strong>Display:</strong> <%= @watch.display %></li>
+    <li><strong>Movement:</strong> <%= @watch.movement %></li>
+    <li><strong>Color:</strong> <%= @watch.color %></li>
+    <li><strong>Inventory:</strong> <%= @watch.inventory_quantity %> units</li>
+    <li><strong>Price:</strong> $<%= number_with_precision(@watch.price, precision: 2) %></li>
+  </ul>
+</div>
+
+
+<div class="watch-detail-actions-row">
+  <div class="action-button">
+    <%= button_to "🛒 Add to Cart", "#", method: :post, class: "cart-button", form: { class: "inline-form" } %>
+  </div>
+
+  <div class="action-button">
+    <%= link_to "Back to Browse", browse_watches_path, class: "details-button" %>
+  </div>
+</div>
+
