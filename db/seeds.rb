@@ -225,6 +225,8 @@ watch_11 = Watch.create!(
   strap_type:         'Leather'
 )
 
+
+
 watch_12 = Watch.create!(
   movement:           'Quartz',
   color:              'brown',
@@ -238,9 +240,11 @@ watch_12 = Watch.create!(
   price:              19.99,
   strap_type:         'Nylon'
 )
-watch_11.characters << [luffy]
-watch_12.characters << [luffy, sanji, zorro]
-watch_3.characters << [nami]
+
+
+watch_1.characters << [luffy]
+watch_2.characters << [luffy, sanji, zorro]
+watch_3.cf1a95877618haracters << [nami]
 watch_4.characters << [zorro]
 watch_5.characters << [usopp, chopper]
 watch_6.characters << [luffy, zorro, sanji, nami, usopp, chopper]
@@ -248,7 +252,8 @@ watch_7.characters << [luffy]
 watch_8.characters << [chopper]
 watch_9.characters << [zorro]
 watch_10.characters << [nami]
-
+watch_11.characters << [luffy]
+watch_12.characters << [luffy, sanji, zorro]
 # payment_info
 payment_info1 = PaymentInfo.create!(
   card_number:     '4111111111111111',
