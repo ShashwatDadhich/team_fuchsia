@@ -74,13 +74,15 @@ watch_1 = Watch.create!(
   description:        'Watch featuring Luffy',
   display:            'Analog',
   illuminated:        true,
-  image_url:          'https://tinyurl.com/mrynrr7c',
   inventory_quantity: 12,
   logo_featured:      true,
   name:               'Legends Never Die',
   price:              15.75,
   strap_type:         'Leather'
 )
+watch_1.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_1_image.jpg')),
+                            filename: 'watch_1_image.jpg')
+
 
 watch_2 = Watch.create!(
   movement:           'Quartz',
@@ -88,13 +90,14 @@ watch_2 = Watch.create!(
   description:        'Watch featuring Luffy, Sanji, and Zorro',
   display:            'Digital',
   illuminated:        true,
-  image_url:          'https://tinyurl.com/3f2sp6ef',
   inventory_quantity: 7,
   logo_featured:      true,
   name:               'Luffy’s Crew Edition',
   price:              19.99,
   strap_type:         'Nylon'
 )
+watch_2.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_2_image.jpg')),
+                            filename: 'watch_2_image.jpg')
 
 watch_3 = Watch.create!(
   movement:           'Automatic',
@@ -208,7 +211,33 @@ watch_10 = Watch.create!(
   strap_type:         'Leather'  
 )
 
+watch_11 = Watch.create!(
+  movement:           'Mechanical',
+  color:              'grey',
+  description:        'Watch featuring Luffy',
+  display:            'Analog',
+  illuminated:        true,
+  image_url:          'https://tinyurl.com/mrynrr7c',
+  inventory_quantity: 12,
+  logo_featured:      true,
+  name:               'Legends Never Die',
+  price:              15.75,
+  strap_type:         'Leather'
+)
 
+watch_12 = Watch.create!(
+  movement:           'Quartz',
+  color:              'brown',
+  description:        'Watch featuring Luffy, Sanji, and Zorro',
+  display:            'Digital',
+  illuminated:        true,
+  image_url:          'https://tinyurl.com/3f2sp6ef',
+  inventory_quantity: 7,
+  logo_featured:      true,
+  name:               'Luffy’s Crew Edition',
+  price:              19.99,
+  strap_type:         'Nylon'
+)
 watch_1.characters << [luffy]
 watch_2.characters << [luffy, sanji, zorro]
 watch_3.characters << [nami]

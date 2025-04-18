@@ -33,7 +33,7 @@ class WatchesController < ApplicationController
 
   def create
     @watch = Watch.new(params.require(:watch).permit(:name, :description, :color, :price, :inventory_quantity, :display,
-                                                     :movement, :strap_type, :illuminated, :logo_featured))
+                                                     :movement, :strap_type, :figure_image, :illuminated, :logo_featured))
     character_names = params.require(:watch).require(:characters)
     character = []
     character_names.each do |c|
@@ -53,7 +53,7 @@ class WatchesController < ApplicationController
   def update
     @watch = Watch.find(params[:id])
     if @watch.update(params.require(:watch).permit(:name, :description, :color, :price, :inventory_quantity, :display,
-                                                   :movement, :strap_type, :illuminated, :logo_featured))
+                                                   :movement, :strap_type, :figure_image, :illuminated, :logo_featured))
 
       @watch.characters.clear
       character_names = params.require(:watch).require(:characters)
