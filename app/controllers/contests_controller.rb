@@ -24,7 +24,7 @@ class ContestsController < ApplicationController
       flash[:success] = 'New contest successfully created!'
       redirect_to contests_url
     else
-      flash.now[:error] = 'Unable to create create'
+      flash.now[:error] = 'Unable to create contest'
       render :new, status: :unprocessable_entity
     end
   end
