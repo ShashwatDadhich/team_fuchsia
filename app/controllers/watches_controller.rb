@@ -1,21 +1,20 @@
 # frozen_string_literal: true
 
 class WatchesController < ApplicationController
-  before_action :authenticate_user!, except: %i[index show]
-  before_action :require_admin, except: %i[index show browse]
+  before_action :authenticate_user!, except: %i[index show home]
+  before_action :require_admin, except: %i[index show home]
 
   def index
     @watches = Watch.all
-    @carousel_images = (1..8).map { |n| "carousel/#{n}.jpg" }
-    @current_image_index = (params[:image_index] || 0).to_i % @carousel_images.length
+    render :index
   end
 
-  def browse
-    puts "🎯 Browse action hit!"
+  def home
     @watches = Watch.all
-  
+    @carousel_images = (1..8).map { |n| "carousel/#{n}.jpg" }
+    @current_image_index = (params[:image_index] || 0).to_i % @carousel_images.length
+    render :home
   end
-  
 
   def show
     @watch = Watch.find(params[:id])

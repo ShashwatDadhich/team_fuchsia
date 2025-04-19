@@ -83,7 +83,6 @@ watch_1 = Watch.create!(
 watch_1.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_1_image.jpg')),
                             filename: 'watch_1_image.jpg')
 
-
 watch_2 = Watch.create!(
   movement:           'Quartz',
   color:              'brown',
@@ -105,13 +104,16 @@ watch_3 = Watch.create!(
   description:        'Watch featuring Nami',
   display:            'Analog',
   illuminated:        false,
-  image_url:          'https://tinyurl.com/eax393af',
+  # image_url:          'https://tinyurl.com/eax393af',
   inventory_quantity: 10,
   logo_featured:      true,
   name:               'Nami’s Navigator',
   price:              22.50,
-  strap_type:         'Metal'  
+  strap_type:         'Metal'
 )
+
+watch_3.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_3_image.jpg')),
+                            filename: 'watch_3_image.jpg')
 
 watch_4 = Watch.create!(
   movement:           'Smart',
@@ -119,13 +121,16 @@ watch_4 = Watch.create!(
   description:        'Watch featuring Zorro',
   display:            'Digital',
   illuminated:        true,
-  image_url:          'https://tinyurl.com/mrynrr7c',
+  # image_url:          'https://tinyurl.com/mrynrr7c',
   inventory_quantity: 5,
   logo_featured:      true,
   name:               'Zorro’s Blade',
   price:              29.95,
-  strap_type:         'Metal' 
+  strap_type:         'Metal'
 )
+
+watch_4.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_1_image.jpg')),
+                            filename: 'watch_1_image.jpg')
 
 watch_5 = Watch.create!(
   movement:           'Quartz',
@@ -133,13 +138,15 @@ watch_5 = Watch.create!(
   description:        'Watch featuring Usopp and Chopper',
   display:            'Analog',
   illuminated:        true,
-  image_url:          'https://tinyurl.com/bdfp3pfj',
+  # image_url:          'https://tinyurl.com/bdfp3pfj',
   inventory_quantity: 15,
   logo_featured:      false,
   name:               'Chopper’s Adventure',
   price:              18.00,
-  strap_type:         'Nylon'  
+  strap_type:         'Nylon'
 )
+watch_5.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_2_image.jpg')),
+                            filename: 'watch_2_image.jpg')
 
 watch_6 = Watch.create!(
   movement:           'Mechanical',
@@ -147,13 +154,16 @@ watch_6 = Watch.create!(
   description:        'Special edition featuring the Straw Hat Crew',
   display:            'Analog',
   illuminated:        false,
-  image_url:          'https://tinyurl.com/mrynrr7c',
+  # image_url:          'https://tinyurl.com/mrynrr7c',
   inventory_quantity: 8,
   logo_featured:      true,
   name:               'Straw Hat Special',
   price:              35.00,
-  strap_type:         'Leather'  
+  strap_type:         'Leather'
 )
+
+watch_6.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_3_image.jpg')),
+                            filename: 'watch_3_image.jpg')
 
 watch_7 = Watch.create!(
   movement:           'Quartz',
@@ -161,13 +171,16 @@ watch_7 = Watch.create!(
   description:        'Luxury Watch inspired by Gol D. Roger',
   display:            'Analog',
   illuminated:        true,
-  image_url:          'https://tinyurl.com/3f2sp6ef',
+  # image_url:          'https://tinyurl.com/3f2sp6ef',
   inventory_quantity: 6,
   logo_featured:      true,
   name:               'King of Pirates Edition',
   price:              59.99,
-  strap_type:         'Metal'  
+  strap_type:         'Metal'
 )
+
+watch_7.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_1_image.jpg')),
+                            filename: 'watch_1_image.jpg')
 
 watch_8 = Watch.create!(
   movement:           'Smart',
@@ -175,13 +188,15 @@ watch_8 = Watch.create!(
   description:        'Watch featuring Tony Tony Chopper',
   display:            'Digital',
   illuminated:        true,
-  image_url:          'https://tinyurl.com/eax393af',
+  # image_url:          'https://tinyurl.com/eax393af',
   inventory_quantity: 12,
   logo_featured:      false,
   name:               'Chopper Tech',
   price:              24.49,
-  strap_type:         'Metal'  
+  strap_type:         'Metal'
 )
+watch_8.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_2_image.jpg')),
+                            filename: 'watch_2_image.jpg')
 
 watch_9 = Watch.create!(
   movement:           'Mechanical',
@@ -189,13 +204,15 @@ watch_9 = Watch.create!(
   description:        'Zorro-themed samurai blade edition',
   display:            'Analog',
   illuminated:        false,
-  image_url:          'https://tinyurl.com/mrynrr7c',
+  # image_url:          'https://tinyurl.com/mrynrr7c',
   inventory_quantity: 9,
   logo_featured:      true,
   name:               'Three Swords Legacy',
   price:              33.75,
-  strap_type:         'Nylon' 
+  strap_type:         'Nylon'
 )
+watch_9.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_3_image.jpg')),
+                            filename: 'watch_3_image.jpg')
 
 watch_10 = Watch.create!(
   movement:           'Quartz',
@@ -203,13 +220,16 @@ watch_10 = Watch.create!(
   description:        'Playful watch for Nami fans',
   display:            'Analog',
   illuminated:        false,
-  image_url:          'https://tinyurl.com/bdfp3pfj',
+  # image_url:          'https://tinyurl.com/bdfp3pfj',
   inventory_quantity: 20,
   logo_featured:      false,
   name:               'Navigator Charm',
   price:              16.99,
-  strap_type:         'Leather'  
+  strap_type:         'Leather'
 )
+
+watch_10.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_1_image.jpg')),
+                             filename: 'watch_1_image.jpg')
 
 watch_11 = Watch.create!(
   movement:           'Mechanical',
@@ -217,7 +237,7 @@ watch_11 = Watch.create!(
   description:        'Watch featuring Luffy',
   display:            'Analog',
   illuminated:        true,
-  image_url:          'https://tinyurl.com/mrynrr7c',
+  # image_url:          'https://tinyurl.com/mrynrr7c',
   inventory_quantity: 12,
   logo_featured:      true,
   name:               'Legends Never Die',
@@ -225,7 +245,8 @@ watch_11 = Watch.create!(
   strap_type:         'Leather'
 )
 
-
+watch_11.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_2_image.jpg')),
+                             filename: 'watch_2_image.jpg')
 
 watch_12 = Watch.create!(
   movement:           'Quartz',
@@ -233,14 +254,15 @@ watch_12 = Watch.create!(
   description:        'Watch featuring Luffy, Sanji, and Zorro',
   display:            'Digital',
   illuminated:        true,
-  image_url:          'https://tinyurl.com/3f2sp6ef',
+  # image_url:          'https://tinyurl.com/3f2sp6ef',
   inventory_quantity: 7,
   logo_featured:      true,
   name:               'Luffy’s Crew Edition',
   price:              19.99,
   strap_type:         'Nylon'
 )
-
+watch_12.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_3_image.jpg')),
+                             filename: 'watch_3_image.jpg')
 
 watch_1.characters << [luffy]
 watch_2.characters << [luffy, sanji, zorro]
@@ -248,7 +270,7 @@ watch_3.characters << [nami]
 watch_4.characters << [zorro]
 watch_5.characters << [usopp, chopper]
 watch_6.characters << [luffy, zorro, sanji, nami, usopp, chopper]
-watch_7.characters << [luffy]  
+watch_7.characters << [luffy]
 watch_8.characters << [chopper]
 watch_9.characters << [zorro]
 watch_10.characters << [nami]
@@ -315,14 +337,14 @@ billing_address2 = Address.create!(
 
 # contests
 contest1 = Contest.create!(
-  title:       'Contest 1',
+  title:       'Strawhat Showdown',
   description: "The website's very first contest!",
   start_date:  '2025-01-01 00:00:00',
   end_date:    '2025-05-31 23:59:00'
 )
 
 contest2 = Contest.create!(
-  title:       'Contest 2',
+  title:       'Dress like a Pirate',
   description: "The website's second contest!",
   start_date:  '2025-03-01 00:00:00',
   end_date:    '2025-07-31 23:59:00'

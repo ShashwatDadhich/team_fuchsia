@@ -1,7 +1,7 @@
 <div class="watch-detail-page">
   <h1><%= @watch.name %></h1>
 
-  <%= image_tag(@watch.image_url.presence || 'https://via.placeholder.com/300', alt: @watch.name, class: "watch-detail-image") %>
+  <%= image_tag @watch.figure_image, class: 'h-100 d-block mx-auto', style: 'max-height: 24rem;' %>
 
   <ul class="watch-details-list">
     <li><strong>Description:</strong> <%= @watch.description %></li>
@@ -21,7 +21,7 @@
   </div>
 
   <div class="action-button">
-    <%= link_to "Back to Browse", browse_watches_path, class: "details-button" %>
+    <%= link_to "Back to Browse", watches_path, class: "details-button" %>
   </div>
 </div>
 
