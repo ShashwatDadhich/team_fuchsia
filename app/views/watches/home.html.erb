@@ -3,7 +3,7 @@
     <!-- Search Bar -->
   <div class="search-container">
     <%= form_with url: watches_path, method: :get, local: true do %>
-      <%= text_field_tag :search, params[:search], placeholder: "Search your favorite One Piece watches", class: "search-input" %>
+      <%= text_field_tag :search, params[:search], placeholder: "Search OnePiece Watches", class: "search-input" %>
       <%= submit_tag "Search", class: "search-button" %>
     <% end %>
   </div>
@@ -12,15 +12,24 @@
   <h2 class="featured-header">Featured One Piece Time Pieces</h2>
 
   <!-- Carousel Images -->
-  <div class="carousel-container">
-    <%= image_tag @carousel_images[@current_image_index], class: 'carousel-image', alt: 'Featured Watch' %>
-  </div>
 
-  <div class="carousel-navigation">
-    <% prev_index = (@current_image_index - 1) % @carousel_images.length %>
-    <% next_index = (@current_image_index + 1) % @carousel_images.length %>
-
-    <%= link_to "⬅️ Previous", home_path(image_index: prev_index), class: "nav-button" %>
-    <%= link_to "Next ➡️", home_path(image_index: next_index), class: "nav-button" %> 
+<div id="carousel" class="carousel slide">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <%= image_tag @carousel_images[0], class:'h-100 d-block mx-auto', style: 'max-height: 24rem;' %>
+    </div>
+    <% @carousel_images.each do |i|%>
+      <div class="carousel-item">
+        <%= image_tag i, class:'h-100 d-block mx-auto', style: 'max-height: 24rem;'%>
+    </div>
+    <%end%>
   </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+    <span class="emoji"> ⬅️</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+    <span class="emoji">➡️</span>
+  </button>
 </div>

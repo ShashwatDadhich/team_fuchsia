@@ -41,6 +41,11 @@
         <li>
           <%if !current_user.nil? && current_user.admin?%>
             <%=link_to 'Create Watch', new_watch_path, class: "nav-link" %>
+          <%else%>
+              <%if user_signed_in?%>
+                <li><%= link_to 'Favorites', favorites_path, class: "nav-link" %></li>
+               <%end%>
+            <a class="nav-link"><span class="emoji">🛒</span> Cart</a>
           <%end%>
         </li>
       </ul>
