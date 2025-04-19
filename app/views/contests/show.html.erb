@@ -2,18 +2,4 @@
 
 <p><%= @contest.description%></p>
 
-<table>
-    <thead>
-        <th>Start Date</th>
-        <th>End Date</th>
-    </thead>
-    <tbody>
-        <tr>
-            <td><%= @contest.start_date%></td> <!--add padding somehow-->
-            <td><%= @contest.end_date%></td>
-        </tr>
-    </tbody>
-
-</table>
-
 <p><%=link_to 'Back to Contests', contests_path%></p>
