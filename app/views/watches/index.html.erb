@@ -22,7 +22,7 @@
         <!-- ✅ Details Button -->
         <div class="browse-button-group">
           <%= link_to "Details", watch_path(watch), class: "mini-button", title: "View Watch Details" %>
-          <%= button_to "🛒", "#", method: :post, class: "mini-button", form: { class: "inline-form" } , title: "Add to Cart" %>
+          <%= button_to "🛒", add_to_cart_path(watch), method: :post, class: "mini-button", form: { class: "inline-form" } , title: "Add to Cart" %>
           <%= button_to "❤️", favorites_path(watch_id: watch.id), method: :post, class: "mini-button", form: { class: "inline-form" }, title: "Add to Favorites" %>
         </div>
       </div>
