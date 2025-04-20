@@ -42,6 +42,14 @@ class Watch < ApplicationRecord
     inverse_of:  :watch,
     dependent:   :destroy
   )
+  has_many(
+    :order_items,
+    class_name:  'OrderItem',
+    foreign_key: 'watch_id',
+    inverse_of:  :watch,
+    dependent:   :destroy
+  )
+
   has_many :characters, through: :watch_characters
   has_many :favorites
   has_many :favorited_by_users, through: :favorites, source: :user

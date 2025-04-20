@@ -43,9 +43,11 @@ customer_profile_2 = UserProfile.create!(
   user_id:      customer_user_2.id
 )
 
-# characters
-luffy = Character.create!(
-  name: 'Monkey D. Luffy'
+admin_profile = UserProfile.create!(
+  first_name:   'Admin',
+  last_name:    'User',
+  phone_number: '1234567890',
+  user_id:      admin_user.id
 )
 
 sanji = Character.create!(

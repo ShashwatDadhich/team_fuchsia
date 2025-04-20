@@ -36,4 +36,12 @@ Rails.application.routes.draw do
   post 'cart/:item_id', to: 'cart#add', as: 'add_to_cart'
   delete 'cart/:item_id', to: 'cart#remove', as: 'remove_from_cart'
   patch 'cart/:item_id', to: 'cart#update', as: 'update_cart'
+
+  # checkout
+  get 'checkout-address', to: 'checkout#address', as: 'checkout_address'
+  post 'checkout-address', to: 'checkout#set_address'
+  get 'checkout-payment/:order_id', to: 'checkout#payment', as: 'checkout_payment'
+  post 'checkout-payment/:order_id', to: 'checkout#process_payment'
+  get 'order-confirmation', to: 'checkout#confirmation', as: 'order_confirmation'
+  post 'order-confirmation', to: 'checkout#confirm_order'
 end
