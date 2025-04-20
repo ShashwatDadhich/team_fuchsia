@@ -22,7 +22,7 @@ class Cart < ApplicationRecord
     :user_profile,
     class_name:  'UserProfile',
     foreign_key: 'user_profile_id',
-    inverse_of:  :carts
+    inverse_of:  :cart
   )
   has_many(
     :cart_items,

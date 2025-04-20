@@ -1,0 +1,29 @@
+<h1>Your Cart</h1>
+
+<% if @cart_items.any? %>
+  <% @cart_items.each do |item| %>
+    <div class="cart-item">
+      <h3><%= item.watch.name %></h3>
+      <p>Price: <%= number_to_currency(item.watch.price) %></p>
+      
+      <%= form_with(model: item, url: update_cart_path(item), method: :patch) do |f| %>
+        <%= f.label :quantity %>
+        <%= f.number_field :quantity, min: 1 %>
+        <%= f.submit "Update" %>
+      <% end %>
+
+      <%= button_to "Remove", 
+          remove_from_cart_path(item), 
+          method: :delete, 
+          data: { confirm: "Are you sure?" } %>
+    </div>
+  <% end %>
+
+  <div class="cart-total">
+    <h3>Total: <%= number_to_currency(@cart_items.sum { |item| item.watch.price * item.quantity }) %></h3>
+  </div>
+<% else %>
+  <p>Your cart is empty.</p>
+<% end %>
+
+<%= link_to "Continue Shopping", watches_path %>

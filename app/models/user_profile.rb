@@ -43,4 +43,12 @@ class UserProfile < ApplicationRecord
     inverse_of:  :user_profile,
     dependent:   :destroy
   )
+
+  has_one(
+    :cart,
+    class_name:  'Cart',
+    foreign_key: 'user_profile_id',
+    inverse_of:  :user_profile,
+    dependent:   :destroy
+  )
 end
