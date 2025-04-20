@@ -17,7 +17,7 @@ Rails.application.routes.draw do
   post 'watches', to: 'watches#create'
   get 'watches/new', to: 'watches#new', as: 'new_watch'
   get 'watches/browse', to: 'watches#browse', as: 'browse_watches'
-  get 'watches/cart', to: 'watches#cart', as: 'cart'
+  # get 'watches/cart', to: 'watches#cart', as: 'cart'
   get 'watches/:id', to: 'watches#show', as: 'watch'
   patch 'watches/:id', to: 'watches#update'
   get 'watches/:id/edit', to: 'watches#edit', as: 'edit_watch'
@@ -30,4 +30,10 @@ Rails.application.routes.draw do
   get 'contests/:id', to: 'contests#show', as: 'contest'
   patch 'contests/:id', to: 'contests#update'
   get 'contests/:id/edit', to: 'contests#edit', as: 'edit_contest'
+
+  # user cart
+  get 'cart', to: 'cart#show', as: 'cart'
+  post 'cart/:item_id', to: 'cart#add', as: 'add_to_cart'
+  delete 'cart/:item_id', to: 'cart#remove', as: 'remove_from_cart'
+  patch 'cart/:item_id', to: 'cart#update', as: 'update_cart'
 end

@@ -45,5 +45,5 @@ class Watch < ApplicationRecord
   has_many :characters, through: :watch_characters
   has_many :favorites
   has_many :favorited_by_users, through: :favorites, source: :user
-
+  has_many :cart_items
 end

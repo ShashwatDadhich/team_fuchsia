@@ -17,7 +17,7 @@
 
 <div class="watch-detail-actions-row">
   <div class="action-button">
-    <%= button_to "🛒 Add to Cart", "#", method: :post, class: "cart-button", form: { class: "inline-form" } %>
+    <%= button_to "🛒 Add to Cart", add_to_cart_path(@watch), method: :post, class: "cart-button" %>
   </div>
 
   <div class="action-button">

@@ -1,0 +1,67 @@
+<div class="cart-container">
+  <div class="cart-left-section">
+    <h1>Shopping Cart</h1>
+
+    <% if @cart_items.any? %>
+      <div class="cart-items-container">
+        <% @cart_items.each do |item| %>
+          <div class="cart-item">
+            <div class="item-image">
+                 <%= link_to watch_path(item.watch) do %>
+                    <%= image_tag(item.watch.figure_image) if item.watch.figure_image.present? %>
+                <% end %>
+            </div>
+            <div class="item-details">
+              <h3><%= item.watch.name %></h3>
+              <p class="price"><%= number_to_currency(item.watch.price) %></p>
+              <%# <p class="stock">In Stock</p> %>
+              
+              <div class="item-actions">
+                <%= form_with(model: item, url: update_cart_path(item), method: :patch, class: 'quantity-form') do |f| %>
+                  <div class="quantity-selector">
+                    <%= f.label :quantity, "Qty:" %>
+                    <%= f.number_field :quantity, min: 1, class: 'quantity-input' %>
+                    <%= f.submit "Update", class: 'update-btn' %>
+                  </div>
+                <% end %>
+                
+                <%= button_to "Delete", 
+                    remove_from_cart_path(item), 
+                    method: :delete, 
+                    class: 'delete-btn',
+                    data: { confirm: "Remove this item?" } %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="empty-cart">Your cart is empty.</p>
+    <% end %>
+    <%= link_to "Continue Shopping", watches_path, class: 'continue-shopping' %>
+  </div>
+
+  <div class="cart-right-section">
+    <div class="order-summary">
+      <h2>Order Summary</h2>
+      <% if @cart_items.any? %>
+        <div class="price-details">
+          <div class="price-row">
+            <span>Items (<%= @cart_items.sum(&:quantity) %>):</span>
+            <span><%= number_to_currency(@cart_items.sum { |item| item.watch.price * item.quantity }) %></span>
+          </div>
+          <div class="price-row">
+            <span>Estimated Tax:</span>
+            <% tax = @cart_items.sum { |item| item.watch.price * item.quantity } * 0.1 %>
+            <span><%= number_to_currency(tax) %></span>
+          </div>
+          <div class="price-row total">
+            <span>Order Total:</span>
+            <span><%= number_to_currency(@cart_items.sum { |item| item.watch.price * item.quantity } + tax) %></span>
+          </div>
+        </div>
+        <%= button_to "Proceed to Checkout", method: :get, class: 'checkout-btn' %>
+      <% end %>
+    </div>
+  </div>
+</div>
