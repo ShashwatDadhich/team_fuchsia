@@ -1,8 +1,11 @@
+# frozen_string_literal: true
+
 class FavoritesController < ApplicationController
-    before_action :authenticate_user!
+  before_action :authenticate_user!
 
   def index
-    @favorites = current_user.favorites.includes(:watch)
+    @favorites = current_user.favorites
+    render :index
   end
 
   def create
@@ -16,6 +19,4 @@ class FavoritesController < ApplicationController
     favorite.destroy
     redirect_back fallback_location: favorites_path, notice: 'Removed from favorites.'
   end
-  
-  
 end
