@@ -2,18 +2,34 @@
 
 <p><%= @contest.description%></p>
 
-<table>
+<% if @contest.end_date > Time.now  
+    contest_open = true
+   else
+    contest_open = false 
+    end %>
+
+<table class="table">
     <thead>
         <th>Start Date</th>
-        <th>End Date</th>
+        <th><%if contest_open%>
+                Close Date
+            <%else%> 
+                Closed
+            <%end%>
+            </th>
     </thead>
     <tbody>
         <tr>
-            <td><%= @contest.start_date%></td> <!--add padding somehow-->
+            <td><%= @contest.start_date%></td> 
             <td><%= @contest.end_date%></td>
         </tr>
     </tbody>
 
 </table>
 
+<p>
+    <%if !current_user.nil? && current_user.admin?%>
+        <%=link_to 'Edit Contest', edit_contest_path, class: 'btn btn-primary' %>
+    <%end%>
+</p>
 <p><%=link_to 'Back to Contests', contests_path%></p>
