@@ -1,13 +1,5 @@
 <div class="home-page text-center">
 
-    <!-- Search Bar -->
-  <div class="search-container">
-    <%= form_with url: watches_path, method: :get, local: true do %>
-      <%= text_field_tag :search, params[:search], placeholder: "Search OnePiece Watches", class: "search-input" %>
-      <%= submit_tag "Search", class: "search-button" %>
-    <% end %>
-  </div>
-
   <!-- Featured Watches Header -->
   <h2 class="featured-header">Featured One Piece Time Pieces</h2>
 

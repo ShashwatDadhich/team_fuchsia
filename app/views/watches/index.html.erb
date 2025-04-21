@@ -1,31 +1,109 @@
-<div class="browse-grid">
-  <% @watches.each do |watch| %>
-    <div class="watch-card">
-      
-     
+<div class="search-container">
+  <%= search_form_for @q, url: watches_path, method: :get, html: { class: "d-flex align-items-center gap-3 justify-content-center" } do |f| %>
+    
+    <!--  Search Input -->
+    <%= f.search_field :name_cont, class: "search-input", placeholder: "Search OnePiece Watches..." %>
 
+    <!--  Search Button -->
+    <%= f.submit "🔍 Search", class: "search-button" %>
 
-      <!-- Watch Image linked to details -->
-      <%= link_to watch_path(watch) do %>
-          <%= image_tag watch.figure_image, alt: watch.name, class: "watch-image" %>
+    <!--  Sort Dropdown -->
+    <%= f.select :s,
+          [["Sort by: A–Z", "name asc"],
+           ["Sort by: Z–A", "name desc"],
+           ["Price: Low to High", "price asc"],
+           ["Price: High to Low", "price desc"]],
+          { include_blank: "Sort By" },
+          class: "sort-select",
+          onchange: "this.form.submit();" %>
 
-      <% end %>
-
-      <div class="watch-info">
-        <div class="watch-name">
-          <%= link_to watch.name, watch_path(watch), class: "watch-name-link" %>
-        </div>
-        <div class="watch-price">
-          $<%= number_with_precision(watch.price, precision: 2) %>
-        </div>
-
-        <!-- ✅ Details Button -->
-        <div class="browse-button-group">
-          <%= link_to "Details", watch_path(watch), class: "mini-button", title: "View Watch Details" %>
-          <%= button_to "🛒", add_to_cart_path(watch), method: :post, class: "mini-button", form: { class: "inline-form" } , title: "Add to Cart" %>
-          <%= button_to "❤️", favorites_path(watch_id: watch.id), method: :post, class: "mini-button", form: { class: "inline-form" }, title: "Add to Favorites" %>
-        </div>
-      </div>
-    </div>
   <% end %>
 </div>
+
+
+<!--  Sidebar Filter Form --> 
+<div class="filter-sidebar-hover">
+  <div class="filter-inner p-3">
+    <h5 class="mb-3">Filters</h5>
+
+    <%= search_form_for @q, url: watches_path, method: :get do |f| %>
+
+      <!--  Strap Type -->
+      <%= f.select :strap_type_eq, Watch::STRAP_TYPE,
+          { include_blank: "Strap Type" },
+          class: "form-select mb-2",
+          onchange: "this.form.submit();" %>
+
+      <!--  Movement -->
+      <%= f.select :movement_eq, Watch::MOVEMENT.uniq,
+          { include_blank: "Movement" },
+          class: "form-select mb-2",
+          onchange: "this.form.submit();" %>
+
+      <!--  Display -->
+      <%= f.select :display_eq, Watch::DISPLAY.uniq,
+          { include_blank: "Display" },
+          class: "form-select mb-2",
+          onchange: "this.form.submit();" %>
+
+      <!--  Color -->
+      <%= f.select :color_eq, Watch.distinct.pluck(:color).compact,
+          { include_blank: "Color" },
+          class: "form-select mb-2",
+          onchange: "this.form.submit();" %>
+
+      <!--  Min Price -->
+      <%= f.select :price_gteq, [10, 20, 30, 50],
+          { include_blank: "Min Price" },
+          class: "form-select mb-2",
+          onchange: "this.form.submit();" %>
+
+      <!--  Max Price -->
+      <%= f.select :price_lteq, [10, 20, 30, 50, 100],
+          { include_blank: "Max Price" },
+          class: "form-select mb-3",
+          onchange: "this.form.submit();" %>
+
+      <!--  Reset Filters Button -->
+      <div class="d-grid">
+        <%= link_to "Reset Filters", watches_path, class: "btn btn-outline-danger btn-sm" %>
+      </div>
+
+    <% end %>
+  </div>
+</div>
+<% if params[:q].present? && params[:q].values.any?(&:present?) %>
+  <div class="alert alert-warning text-center mt-3">
+    🔄 Some filters are currently applied.
+    <%= link_to "Clear all", watches_path, class: "text-decoration-underline ms-2" %>
+  </div>
+<% end %>
+
+
+
+
+
+<% if @watches.present? %>
+  <div class="browse-grid">
+    <% @watches.each do |watch| %>
+      <div class="watch-card">
+        <%= image_tag watch_image(watch), class: "watch-image", alt: watch.name %>
+        <div class="watch-info">
+          <%= link_to watch.name, watch_path(watch), class: "watch-name-link" %>
+          <div class="watch-price">$<%= number_with_precision(watch.price, precision: 2) %></div>
+
+          <div class="browse-button-group">
+            <%= link_to "Details", watch_path(watch), class: "mini-button" %>
+            <%= button_to "🛒", add_to_cart_path(watch), method: :post, class: "mini-button" %>
+            <%= button_to "❤️", favorites_path(watch_id: watch.id), method: :post, class: "mini-button" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="text-center mt-4">
+    <p>No watches found matching your search. Try a different keyword!</p>
+    <%= link_to "Clear Search", watches_path, class: "btn btn-outline-secondary btn-sm mt-2" %>
+  </div>
+<% end %>

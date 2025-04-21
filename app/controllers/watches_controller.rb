@@ -5,8 +5,9 @@ class WatchesController < ApplicationController
   before_action :require_admin, except: %i[index show home]
 
   def index
-    @watches = Watch.all
-    render :index
+    @q = Watch.ransack(params[:q])
+    @q.sorts = 'name asc' if @q.sorts.empty? # default sort
+    @watches = @q.result(distinct: true)
   end
 
   def home
