@@ -70,7 +70,7 @@ chopper = Character.create!(
 # watches
 watch_1 = Watch.create!(
   movement:           'Mechanical',
-  color:              'grey',
+  color:              'Grey',
   description:        'Watch featuring Luffy',
   display:            'Analog',
   illuminated:        true,
@@ -85,7 +85,7 @@ watch_1.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images
 
 watch_2 = Watch.create!(
   movement:           'Quartz',
-  color:              'brown',
+  color:              'Brown',
   description:        'Watch featuring Luffy, Sanji, and Zorro',
   display:            'Digital',
   illuminated:        true,
@@ -100,7 +100,7 @@ watch_2.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images
 
 watch_3 = Watch.create!(
   movement:           'Automatic',
-  color:              'black',
+  color:              'Black',
   description:        'Watch featuring Nami',
   display:            'Analog',
   illuminated:        false,
@@ -117,7 +117,7 @@ watch_3.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images
 
 watch_4 = Watch.create!(
   movement:           'Smart',
-  color:              'silver',
+  color:              'Silver',
   description:        'Watch featuring Zorro',
   display:            'Digital',
   illuminated:        true,
@@ -134,7 +134,7 @@ watch_4.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images
 
 watch_5 = Watch.create!(
   movement:           'Quartz',
-  color:              'red',
+  color:              'Red',
   description:        'Watch featuring Usopp and Chopper',
   display:            'Analog',
   illuminated:        true,
@@ -150,7 +150,7 @@ watch_5.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images
 
 watch_6 = Watch.create!(
   movement:           'Mechanical',
-  color:              'blue',
+  color:              'Blue',
   description:        'Special edition featuring the Straw Hat Crew',
   display:            'Analog',
   illuminated:        false,
@@ -184,7 +184,7 @@ watch_7.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images
 
 watch_8 = Watch.create!(
   movement:           'Smart',
-  color:              'white',
+  color:              'White',
   description:        'Watch featuring Tony Tony Chopper',
   display:            'Digital',
   illuminated:        true,
@@ -200,8 +200,8 @@ watch_8.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images
 
 watch_9 = Watch.create!(
   movement:           'Mechanical',
-  color:              'green',
-  description:        'Zorro-themed samurai blade edition',
+  color:              'Green',
+  description:        'Zorro-Themed Samurai Blade Edition',
   display:            'Analog',
   illuminated:        false,
   # image_url:          'https://tinyurl.com/mrynrr7c',
@@ -216,7 +216,7 @@ watch_9.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images
 
 watch_10 = Watch.create!(
   movement:           'Quartz',
-  color:              'pink',
+  color:              'Pink',
   description:        'Playful watch for Nami fans',
   display:            'Analog',
   illuminated:        false,
@@ -233,7 +233,7 @@ watch_10.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/image
 
 watch_11 = Watch.create!(
   movement:           'Mechanical',
-  color:              'grey',
+  color:              'Grey',
   description:        'Watch featuring Luffy',
   display:            'Analog',
   illuminated:        true,
@@ -250,7 +250,7 @@ watch_11.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/image
 
 watch_12 = Watch.create!(
   movement:           'Quartz',
-  color:              'brown',
+  color:              'Brown',
   description:        'Watch featuring Luffy, Sanji, and Zorro',
   display:            'Digital',
   illuminated:        true,
@@ -337,15 +337,21 @@ billing_address2 = Address.create!(
 
 # contests
 contest1 = Contest.create!(
-  title:       'Strawhat Showdown',
-  description: "The website's very first contest!",
+  title:       'Straw Hat Showdown',
+  description: "Come on board and bring along all your hopes and dreams!  We are pleased to announce the very first
+                  One Piece Timepiece cosplay contest!\nFor this contest, dress up as your favorite Straw Hat crew member
+                  and pose with your very own One Piece Timepiece.  The winner of this contest will win a 50% off coupon
+                   for their next purchase!\n\n
+                   To enter, you must be 18 years of age or older and have purchased at least one One Piece Timepiece.",
   start_date:  '2025-01-01 00:00:00',
   end_date:    '2025-05-31 23:59:00'
 )
 
 contest2 = Contest.create!(
-  title:       'Dress like a Pirate',
-  description: "The website's second contest!",
+  title:       "''I'm gonna become the Pirate King!''",
+  description: "Stretch out you costume skills and dress up as the Straw Hat Captain Monkey D. Luffy for a chance to win
+                 30% off your next purchase!\n\n
+                To enter, you must be 18 years of age or older and have purchased at least one One Piece Timepiece.",
   start_date:  '2025-03-01 00:00:00',
   end_date:    '2025-07-31 23:59:00'
 )
