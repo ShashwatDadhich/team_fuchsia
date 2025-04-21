@@ -1,4 +1,3 @@
-<!-- filepath: /Users/ajay/MS/SEM2/SE/team_purple/app/views/checkout/payment.html.erb -->
 <div class="container mt-5" style="margin-bottom: 100px;">
   <h2>Select Payment Method</h2>
   
@@ -87,7 +86,7 @@
 
     <div class="mt-4 d-flex justify-content-between">
       <%= link_to "Back to Address", checkout_address_path(order_id: @order.id), class: "btn btn-secondary" %>
-      <%= submit_tag "Confirm Payment (₹#{@total_amount})", class: "btn btn-primary" %>
+      <%= submit_tag "Confirm Payment ($#{@total_amount})", class: "btn btn-primary" %>
     </div>
   <% end %>
 </div>

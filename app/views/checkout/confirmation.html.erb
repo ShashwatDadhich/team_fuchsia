@@ -15,8 +15,19 @@
       </div>
       <div class="card-body">
         <p><strong>Order ID:</strong> <%= @order.id %></p>
-        <p><strong>Total Amount:</strong> ₹<%= @total_amount %></p>
+        <p><strong>Total Amount:</strong> $<%= @total_amount %></p>
         <p><strong>Order Date:</strong> <%= @order.created_at.strftime("%d %b %Y, %I:%M %p") %></p>
+        <hr>
+        <h5>Shipping Address:</h5>
+        <% if @shipping_address.present? %>
+            <p>
+            <%= @shipping_address.address_line1 %><br>
+            <%= @shipping_address.city %>, <%= @shipping_address.state %> <%= @shipping_address.zip %><br>
+            <%= @shipping_address.country %>
+            </p>
+        <% else %>
+            <p>No shipping address found.</p>
+        <% end %>
         <hr>
         <h5>Items:</h5>
         <ul class="list-group mb-3">
@@ -36,12 +47,13 @@
                   Quantity: <%= item.quantity %>
                 </span>
               </span>
-              <span>₹<%= item.price_at_purchase * item.quantity %></span>
+              <span>$<%= item.price_at_purchase * item.quantity %></span>
             </li>
           <% end %>
         </ul>
         <div class="text-center mt-4">
-          <%= link_to "Continue Shopping", root_path, class: "btn btn-success" %>
+          <%= link_to "Continue Shopping", watches_path, class: "btn btn-success" %>
+          <%= button_tag "View Orders", type: "button", class: "btn btn-outline-primary" %>
         </div>
       </div>
     </div>
