@@ -1,0 +1,30 @@
+<%# ...existing code... %>
+<div style="max-width: 800px; margin: 40px auto; font-family: Arial, sans-serif;">
+  <h1 style="text-align: center; color: #4A90E2;">My Orders</h1>
+  <% if @orders.present? %>
+    <table style="width: 100%; border-collapse: collapse; margin-top: 30px; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+      <thead>
+        <tr style="background: #f5f7fa;">
+          <th style="padding: 12px; border-bottom: 2px solid #eaeaea;">Order #</th>
+          <th style="padding: 12px; border-bottom: 2px solid #eaeaea;">Date</th>
+          <th style="padding: 12px; border-bottom: 2px solid #eaeaea;">Status</th>
+          <th style="padding: 12px; border-bottom: 2px solid #eaeaea;">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td style="padding: 10px; border-bottom: 1px solid #f0f0f0;"><%= order.id %></td>
+            <td style="padding: 10px; border-bottom: 1px solid #f0f0f0;"><%= order.created_at.strftime("%b %d, %Y") %></td>
+            <td style="padding: 10px; border-bottom: 1px solid #f0f0f0;"><%= order.status.titleize %></td>
+            <td style="padding: 10px; border-bottom: 1px solid #f0f0f0;">₹<%= number_to_currency(order.total, unit: "", precision: 2) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <div style="text-align: center; margin-top: 50px; color: #888;">
+      <p>You have not placed any orders yet.</p>
+    </div>
+  <% end %>
+</div>
