@@ -43,9 +43,11 @@ customer_profile_2 = UserProfile.create!(
   user_id:      customer_user_2.id
 )
 
-# characters
-luffy = Character.create!(
-  name: 'Monkey D. Luffy'
+admin_profile = UserProfile.create!(
+  first_name:   'Admin',
+  last_name:    'User',
+  phone_number: '1234567890',
+  user_id:      admin_user.id
 )
 
 sanji = Character.create!(
@@ -65,6 +67,10 @@ nami = Character.create!(
 
 chopper = Character.create!(
   name: 'Chopper'
+)
+
+luffy = Character.create!(
+  name: 'Luffy'
 )
 
 # watches
@@ -276,6 +282,7 @@ watch_9.characters << [zorro]
 watch_10.characters << [nami]
 watch_11.characters << [luffy]
 watch_12.characters << [luffy, sanji, zorro]
+
 # payment_info
 payment_info1 = PaymentInfo.create!(
   card_number:     '4111111111111111',

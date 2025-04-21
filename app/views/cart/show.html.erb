@@ -60,7 +60,7 @@
             <span><%= number_to_currency(@cart_items.sum { |item| item.watch.price * item.quantity } + tax) %></span>
           </div>
         </div>
-        <%= button_to "Proceed to Checkout", method: :get, class: 'checkout-btn' %>
+        <%= link_to "Proceed to Checkout", checkout_address_path, class: 'checkout-btn' %>
       <% end %>
     </div>
   </div>
