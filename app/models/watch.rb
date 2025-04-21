@@ -42,8 +42,25 @@ class Watch < ApplicationRecord
     inverse_of:  :watch,
     dependent:   :destroy
   )
+  has_many(
+    :order_items,
+    class_name:  'OrderItem',
+    foreign_key: 'watch_id',
+    inverse_of:  :watch,
+    dependent:   :destroy
+  )
+
   has_many :characters, through: :watch_characters
   has_many :favorites
   has_many :favorited_by_users, through: :favorites, source: :user
   has_many :cart_items
+  def self.ransackable_attributes(auth_object = nil)
+    [
+      "name",
+      "price",
+      "strap_type", "movement","display","color",
+    "price_gteq","price_lteq"
+  ]
+  end
+  
 end

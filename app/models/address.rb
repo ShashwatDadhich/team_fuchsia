@@ -42,4 +42,12 @@ class Address < ApplicationRecord
     inverse_of:  :address,
     optional:    true
   )
+
+  has_many(
+    :orders,
+    class_name:  'Order',
+    foreign_key: 'address_id',
+    inverse_of:  :address,
+    dependent:   :destroy
+  )
 end
