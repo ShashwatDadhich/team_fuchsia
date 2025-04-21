@@ -1,1 +1,93 @@
-<h1>Payment Details</h1>
+<!-- filepath: /Users/ajay/MS/SEM2/SE/team_purple/app/views/checkout/payment.html.erb -->
+<div class="container mt-5" style="margin-bottom: 100px;">
+  <h2>Select Payment Method</h2>
+  
+  <%= form_tag checkout_payment_path(order_id: @order.id), method: :post do %>
+
+    <% if @existing_payments.present? %>
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5>Your Payment Methods</h5>
+        </div>
+        <div class="card-body">
+          <% @existing_payments.each do |payment| %>
+            <div class="form-check mb-3">
+              <%= radio_button_tag :payment_id, payment.id, false, class: 'form-check-input' %>
+              <%= label_tag "payment_id_#{payment.id}", class: 'form-check-label' do %>
+                <strong><%= payment.card_type %> ending in <%= payment.card_number.to_s.last(4) %></strong><br>
+                Expires: <%= payment.expiry_date&.strftime('%m/%Y') %>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% else %>
+      <p>You don't have any saved payment methods. Please add a new one below.</p>
+    <% end %>
+
+    <div class="card">
+      <div class="card-header">
+        <h5>
+          <% if @existing_payments.present? %>
+            <%= radio_button_tag :payment_id, "new", true, class: 'form-check-input' %>
+            <%= label_tag "payment_id_new", "Or Add a New Payment Method", class: 'form-check-label' %>
+          <% else %>
+            <span>Add a New Payment Method</span>
+            <%= hidden_field_tag :payment_id, "new" %>
+          <% end %>
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="new-payment-form">
+          <div class="mb-3">
+            <%= label_tag "payment[card_type]", "Card Type", class: 'form-label' %>
+            <%= select_tag "payment[card_type]", options_for_select([['Visa', 'Visa'], ['MasterCard', 'MasterCard']], @payment.card_type), class: 'form-select', required: false, id: 'payment_card_type', oninvalid: "this.setCustomValidity('Please select a valid card type')", oninput: "this.setCustomValidity('')" %>
+            </div>
+            <div class="mb-3">
+            <%= label_tag "payment[card_number]", "Card Number", class: 'form-label' %>
+            <%= text_field_tag "payment[card_number]", @payment.card_number, class: 'form-control', placeholder: '1234 5678 9012 3456', required: false, id: 'payment_card_number', type: 'text', pattern: '\\d{13,19}', maxlength: 19, inputmode: 'numeric', oninvalid: "this.setCustomValidity('Card number must be 13 to 19 digits')", oninput: "this.setCustomValidity('')" %>
+            </div>
+            <div class="row mb-3">
+            <div class="col-md-4">
+                <%= label_tag "payment[expiry_month]", "Expiry Month", class: 'form-label' %>
+                <%= text_field_tag "payment[expiry_month]", @payment.expiry_date&.month, class: 'form-control', placeholder: 'MM', required: false, id: 'payment_expiry_month', type: 'text', pattern: '^(0[1-9]|1[0-2])$', maxlength: 2, inputmode: 'numeric', oninvalid: "this.setCustomValidity('Enter a valid month (01-12)')", oninput: "this.setCustomValidity('')" %>
+            </div>
+            <div class="col-md-4">
+                <%= label_tag "payment[expiry_year]", "Expiry Year", class: 'form-label' %>
+                <%= text_field_tag "payment[expiry_year]", @payment.expiry_date&.year, class: 'form-control', placeholder: 'YYYY', required: false, id: 'payment_expiry_year', type: 'text', pattern: '^\\d{4}$', maxlength: 4, inputmode: 'numeric', oninvalid: "this.setCustomValidity('Enter a valid year (e.g., 2025)')", oninput: "this.setCustomValidity('')" %>
+            </div>
+            <div class="col-md-4">
+                <%= label_tag "payment[cvv]", "CVV", class: 'form-label' %>
+                <%= text_field_tag "payment[cvv]", @payment.cvv, class: 'form-control', placeholder: 'CVV', required: false, id: 'payment_cvv', type: 'text', pattern: '^\\d{3,4}$', maxlength: 4, inputmode: 'numeric', oninvalid: "this.setCustomValidity('CVV must be 3 or 4 digits')", oninput: "this.setCustomValidity('')" %>
+            </div>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <%= javascript_tag do %>
+      document.addEventListener("DOMContentLoaded", function() {
+        function toggleRequiredFields() {
+          var isNew = document.querySelector('input[name="payment_id"][value="new"]').checked;
+          document.getElementById('payment_card_type').required = isNew;
+          document.getElementById('payment_card_number').required = isNew;
+          document.getElementById('payment_expiry_month').required = isNew;
+          document.getElementById('payment_expiry_year').required = isNew;
+          document.getElementById('payment_cvv').required = isNew;
+        }
+
+        var radios = document.querySelectorAll('input[name="payment_id"]');
+        radios.forEach(function(radio) {
+          radio.addEventListener('change', toggleRequiredFields);
+        });
+
+        toggleRequiredFields();
+      });
+    <% end %>
+
+    <div class="mt-4 d-flex justify-content-between">
+      <%= link_to "Back to Address", checkout_address_path(order_id: @order.id), class: "btn btn-secondary" %>
+      <%= submit_tag "Confirm Payment (₹#{@total_amount})", class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</div>

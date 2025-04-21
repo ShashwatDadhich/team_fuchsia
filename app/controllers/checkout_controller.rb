@@ -17,8 +17,6 @@ class CheckoutController < ApplicationController
     address_id = params[:address_id]
 
     if address_id == 'new'
-      puts 'Creating a new address:', address_params.inspect
-      # Create a new address
       @address = current_user.user_profile.addresses.build(address_params)
 
       if @address.save
@@ -43,6 +41,72 @@ class CheckoutController < ApplicationController
         render 'address'
       end
     end
+  end
+
+  def payment
+    @order = Order.find(params[:order_id])
+    @existing_payments = current_user.user_profile.payment_infos
+    @payment = PaymentInfo.new
+    @total_amount = @order.total_amount
+    render 'payment'
+  end
+
+  def process_payment
+    Rails.logger.info "Processing payment with params: #{params.inspect}"
+    @order = Order.find(params[:order_id])
+
+    if params[:payment_id] == 'new'
+      # Build new payment info from form
+      expiry_month = params[:payment][:expiry_month]
+      expiry_year = params[:payment][:expiry_year]
+      expiry_date = begin
+        Date.new(expiry_year.to_i, expiry_month.to_i, 1)
+      rescue StandardError
+        nil
+      end
+
+      @payment = PaymentInfo.new(
+        card_number:     params[:payment][:card_number],
+        card_type:       params[:payment][:card_type],
+        cvv:             params[:payment][:cvv],
+        expiry_date:     expiry_date,
+        user_profile_id: current_user.user_profile.id
+      )
+
+      if @payment.save
+        @order.update(payment_info: @payment)
+        redirect_to order_confirmation_path(order_id: @order.id)
+      else
+        @existing_payments = current_user.user_profile.payment_infos
+        @total_amount = @order.total_amount
+        flash.now[:alert] = "Error processing payment: #{@payment.errors.full_messages.join(', ')}"
+        render 'payment'
+      end
+    else
+      # Use existing payment method
+      @payment = current_user.user_profile.payment_infos.find_by(id: params[:payment_id])
+      if @payment
+        @order.update(payment_info: @payment)
+        redirect_to order_confirmation_path(order_id: @order.id)
+      else
+        @existing_payments = current_user.user_profile.payment_infos
+        @total_amount = @order.total_amount
+        flash.now[:alert] = 'Invalid payment method selected.'
+        render 'payment'
+      end
+    end
+  end
+
+  def confirm_order
+    @order = Order.find(params[:order_id])
+    @order_items = @order.order_items.includes(:watch)
+    @total_amount = @order.total_amount
+    # clear the cart after order confirmation
+    @cart = current_user.user_profile.cart
+    @cart.cart_items.destroy_all if @cart
+    @cart.reload if @cart
+    @cart.destroy if @cart && @cart.cart_items.empty?
+    render 'confirmation'
   end
 
   private
@@ -85,7 +149,8 @@ class CheckoutController < ApplicationController
   end
 
   def calculate_total(cart)
-    cart.cart_items.sum { |item| item.watch.price * item.quantity }
+    # add 10% tax to the total amount and round it to 2 decimal places
+    (cart.cart_items.sum { |item| item.watch.price * item.quantity } * 1.1).round(2)
   end
 
   def initialize_cart_items
@@ -94,6 +159,12 @@ class CheckoutController < ApplicationController
   end
 
   def address_params
-    params.require(:address).permit(:address_line1, :city, :state, :postal_code, :country)
+    params.require(:address).permit(:address_line1, :city, :state, :zip, :country)
+  end
+
+  def payment_info_params
+    params.require(:payment_info).permit(:card_number, :card_type, :cvv, :expiry_date).tap do |whitelisted|
+      whitelisted[:user_profile_id] = current_user.user_profile.id
+    end
   end
 end

@@ -69,6 +69,10 @@ chopper = Character.create!(
   name: 'Chopper'
 )
 
+luffy = Character.create!(
+  name: 'Luffy'
+)
+
 # watches
 watch_1 = Watch.create!(
   movement:           'Mechanical',
@@ -278,6 +282,7 @@ watch_9.characters << [zorro]
 watch_10.characters << [nami]
 watch_11.characters << [luffy]
 watch_12.characters << [luffy, sanji, zorro]
+
 # payment_info
 payment_info1 = PaymentInfo.create!(
   card_number:     '4111111111111111',

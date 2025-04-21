@@ -22,11 +22,11 @@ Rails.application.routes.draw do
   patch 'watches/:id', to: 'watches#update'
   get 'watches/:id/edit', to: 'watches#edit', as: 'edit_watch'
 
-  #get 'favorites', to: 'favorites#index', as: 'favorites'
+  # get 'favorites', to: 'favorites#index', as: 'favorites'
   get 'favorites', to: 'favorites#index', as: :favorites
   post 'favorites', to: 'favorites#create'
   delete 'favorites/:id', to: 'favorites#destroy', as: :favorite
-  #resources :favorites, only: [:create, :index, :destroy]
+  # resources :favorites, only: [:create, :index, :destroy]
   get 'contests', to: 'contests#index', as: 'contests'
   post 'contests', to: 'contests#create'
   get 'contests/new', to: 'contests#new', as: 'new_contest'
@@ -45,6 +45,6 @@ Rails.application.routes.draw do
   post 'checkout-address', to: 'checkout#set_address'
   get 'checkout-payment/:order_id', to: 'checkout#payment', as: 'checkout_payment'
   post 'checkout-payment/:order_id', to: 'checkout#process_payment'
-  get 'order-confirmation', to: 'checkout#confirmation', as: 'order_confirmation'
-  post 'order-confirmation', to: 'checkout#confirm_order'
+  get 'order-confirmation/:order_id', to: 'checkout#confirm_order', as: 'order_confirmation'
+  post 'order-confirmation/:order_id', to: 'checkout#confirm_order'
 end
