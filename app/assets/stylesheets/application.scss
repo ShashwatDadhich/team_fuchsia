@@ -293,6 +293,114 @@ body {
   margin: 0;
 }
 
+.search-container {
+  margin-bottom: 20px;
+}
+
+.search-input,
+.search-button,
+.sort-select {
+  height: 36px;
+  width: 200px;
+  font-size: 0.875rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+/* Search Input */
+.search-input {
+  border: 1px solid #ccc;
+  color: #333;
+}
+
+/* Search Button */
+.search-button {
+  background-color: #3d8ed1 !important;
+  color: white !important;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.search-button:hover {
+  background-color: #256cb1 !important;
+  box-shadow: 0 6px 12px rgba(61, 142, 209, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Sort Dropdown */
+.sort-select {
+  border: 1px solid #ccc;
+  background-color: white;
+  color: #333;
+  cursor: pointer;
+}
+
+.sort-select:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  border-color: #3d8ed1;
+}
+
+/* button search */
+
+
+
+
+
+
+
+/* Collapsible Sidebar */
+.filter-sidebar-hover {
+  position: fixed;
+  top: 100px; /* Adjust based on your navbar height */
+  left: 0;
+  height: 100%;
+  width: 40px;
+  transition: width 0.3s ease;
+  overflow: hidden;
+  background-color: #f8f9fa;
+  border-right: 1px solid #ddd;
+  z-index: 1000;
+}
+
+.filter-sidebar-hover:hover {
+  width: 250px;
+}
+
+/* Inner content stays full-width to be revealed on hover */
+.filter-inner {
+  width: 250px;
+  padding: 10px;
+}
+
+/* Make sure the main content shifts over just enough */
+.main-content {
+  margin-left: 50px; /* Just slightly beyond collapsed sidebar */
+  transition: margin-left 0.3s ease;
+}
+
+.filter-sidebar-hover:hover ~ .main-content {
+  margin-left: 260px; /* Match expanded width + some spacing */
+}
+
+.d-grid {
+  display: grid;
+}
+
+.alert-warning {
+  background-color: #c2b58c;
+  color: #152269;
+  border: 1px solid #c2b17d;
+  border-radius: 6px;
+}
+
+
+
 
 /* ========================
    Watch Details Page
