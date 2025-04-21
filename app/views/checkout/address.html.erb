@@ -1,0 +1,80 @@
+<div class="container mt-5" style="margin-bottom: 100px;">
+  <h2>Select Delivery Address</h2>
+  
+  <%= form_tag checkout_address_path do %>
+
+    <% if @addresses.present? %>
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5>Your Addresses</h5>
+      </div>
+      <div class="card-body">
+        <% @addresses.each do |address| %>
+          <div class="form-check mb-3">
+            <%= radio_button_tag :address_id, address.id, false, class: 'form-check-input', required: true %>
+            <%= label_tag "address_id_#{address.id}", class: 'form-check-label' do %>
+              <strong><%= address.address_line1 %></strong><br>
+              <%= address.city %>, <%= address.state %> <%= address.zip %><br>
+              <%= address.country %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+<% else %>
+  <p>You don't have any saved addresses. Please create a new one below.</p>
+<% end %>
+
+<div class="card">
+  <div class="card-header">
+    <h5>
+      <% if @addresses.present? %>
+        <%= radio_button_tag :address_id, "new", false, class: 'form-check-input', required: true %>
+        <%= label_tag "address_id_new", "Or Add a New Address", class: 'form-check-label' %>
+      <% else %>
+        <span>Add a New Address</span>
+        <%= hidden_field_tag :address_id, "new" %>
+      <% end %>
+    </h5>
+  </div>
+  <div class="card-body">
+    <div class="new-address-form">
+      <div class="mb-3">
+        <%= label_tag "address[address_line1]", "Street Address", class: 'form-label' %>
+        <%= text_field_tag "address[address_line1]", @address.address_line1, class: 'form-control', placeholder: '123 Main St', required: !@addresses.present?, id: 'address_line1' %>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <%= label_tag "address[city]", "City", class: 'form-label' %>
+          <%= text_field_tag "address[city]", @address.city, class: 'form-control', placeholder: 'City', required: !@addresses.present?, id: 'address_city' %>
+        </div>
+        <div class="col-md-6">
+          <%= label_tag "address[state]", "State/Province", class: 'form-label' %>
+          <%= text_field_tag "address[state]", @address.state, class: 'form-control', placeholder: 'State', required: !@addresses.present?, id: 'address_state' %>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <%= label_tag "address[zip]", "Postal Code", class: 'form-label' %>
+          <%= text_field_tag "address[zip]", @address.zip, class: 'form-control', placeholder: 'Postal Code', required: !@addresses.present?, id: 'address_zip' %>
+        </div>
+        <div class="col-md-6">
+          <%= label_tag "address[country]", "Country", class: 'form-label' %>
+          <%= text_field_tag "address[country]", @address.country, class: 'form-control', placeholder: 'Country', required: !@addresses.present?, id: 'address_country' %>
+        </div>
+      </div>
+    </div>
+  </div> 
+    
+
+  </div>
+
+    
+    
+    <div class="mt-4 d-flex justify-content-between">
+      <%= link_to "Back to Cart", cart_path, class: "btn btn-secondary" %>
+      <%= submit_tag "Continue to Payment", class: "btn btn-primary" %>
+    </div>
+  <% end %>
+  
+</div>

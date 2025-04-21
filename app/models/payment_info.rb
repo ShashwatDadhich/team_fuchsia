@@ -36,4 +36,12 @@ class PaymentInfo < ApplicationRecord
     inverse_of:  :payment_info,
     dependent:   :destroy
   )
+
+  has_many(
+    :orders,
+    class_name:  'Order',
+    foreign_key: 'payment_info_id',
+    inverse_of:  :payment_info,
+    dependent:   :destroy
+  )
 end
