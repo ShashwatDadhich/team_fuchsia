@@ -19,6 +19,12 @@
   <div class="action-button">
     <%= button_to "🛒 Add to Cart", add_to_cart_path(@watch), method: :post, class: "cart-button" %>
   </div>
+  
+  <%if !current_user.nil? && current_user.admin?%>
+    <div class="action-button">
+      <%= link_to "Edit Watch", edit_watch_path(@watch), class: "details-button" %>
+    </div>
+  <%end%>
 
   <div class="action-button">
     <%= link_to "Back to Browse", watches_path, class: "details-button" %>
