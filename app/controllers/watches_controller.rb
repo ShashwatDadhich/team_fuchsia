@@ -70,6 +70,13 @@ class WatchesController < ApplicationController
     end
   end
 
+  def destroy
+    @watch = Watch.find(params[:id])
+    @watch.destroy
+    flash[:success] = 'Watch successfully removed'
+    redirect_to watches_url
+  end
+
   def require_admin
     return unless current_user.nil? || !current_user.admin?
 
