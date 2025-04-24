@@ -9,6 +9,7 @@
   <%= form.select :display, Watch::DISPLAY, prompt: 'Select Watch Display' %>
   <%= form.select :movement, Watch::MOVEMENT, prompt: 'Select Watch Movement' %>
   <%= form.select :strap_type, Watch::STRAP_TYPE, prompt: 'Select Watch Strap Type' %>
+  <%= form.select :version_featured, Watch::VERSION, prompt: 'Select One Piece Version' %>
   <%= form.file_field :figure_image %>
   <%= form.check_box :illuminated %>
   <%= form.check_box :logo_featured %>
