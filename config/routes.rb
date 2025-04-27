@@ -21,12 +21,14 @@ Rails.application.routes.draw do
   get 'watches/:id', to: 'watches#show', as: 'watch'
   patch 'watches/:id', to: 'watches#update'
   get 'watches/:id/edit', to: 'watches#edit', as: 'edit_watch'
+  delete 'watches/:id', to: 'watches#destroy'
 
   #  get 'favorites', to: 'favorites#index', as: 'favorites'
   get 'favorites', to: 'favorites#index', as: :favorites
   post 'favorites', to: 'favorites#create'
   delete 'favorites/:id', to: 'favorites#destroy', as: :favorite
-  #  resources :favorites, only: [:create, :index, :destroy]
+  # resources :favorites, only: [:create, :index, :destroy]
+
   get 'contests', to: 'contests#index', as: 'contests'
   post 'contests', to: 'contests#create'
   get 'contests/new', to: 'contests#new', as: 'new_contest'

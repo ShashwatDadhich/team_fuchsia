@@ -5,8 +5,9 @@ class WatchesController < ApplicationController
   before_action :require_admin, except: %i[index show home]
 
   def index
-    @watches = Watch.all
-    render :index
+    @q = Watch.ransack(params[:q])
+    @q.sorts = 'name asc' if @q.sorts.empty? # default sort
+    @watches = @q.result(distinct: true)
   end
 
   def home
@@ -67,6 +68,13 @@ class WatchesController < ApplicationController
       flash.now[:error] = 'Unable to update watch'
       render :edit, status: :unprocessable_entity
     end
+  end
+
+  def destroy
+    @watch = Watch.find(params[:id])
+    @watch.destroy
+    flash[:success] = 'Watch successfully removed'
+    redirect_to watches_url
   end
 
   def require_admin
