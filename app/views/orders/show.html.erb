@@ -1,47 +1,352 @@
-<div style="max-width: 700px; margin: 40px auto; font-family: Arial, sans-serif;">
-  <h1 style="text-align: center; color: #4A90E2;">Order Details</h1>
-  <div style="background: #fff; padding: 24px 32px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 30px;">
-    <p><strong>Order #:</strong> <%= @order.id %></p>
-    <p><strong>Date:</strong> <%= @order.order_date&.strftime("%b %d, %Y %I:%M %p") || @order.created_at.strftime("%b %d, %Y %I:%M %p") %></p>
-    <p><strong>Status:</strong> <%= @order.order_status.titleize %></p>
-    <p><strong>Total:</strong> ₹<%= number_to_currency(@order.total_amount, unit: "", precision: 2) %></p>
-    <% if @order.address.present? %>
-      <p><strong>Shipping Address:</strong> <%= @order.address.full_address %></p>
-    <% end %>
-    <% if @order.payment_info.present? %>
-      <p><strong>Payment Method:</strong> <%= @order.payment_info.method.titleize %></p>
-    <% end %>
-  </div>
-
-  <% if @order.order_items.any? %>
-    <h2 style="color: #333; margin-bottom: 16px;">Items</h2>
-    <table style="width: 100%; border-collapse: collapse; background: #fafbfc;">
-      <thead>
-        <tr style="background: #f5f7fa;">
-          <th style="padding: 10px; border-bottom: 2px solid #eaeaea; text-align: left;">Watch</th>
-          <th style="padding: 10px; border-bottom: 2px solid #eaeaea; text-align: right;">Quantity</th>
-          <th style="padding: 10px; border-bottom: 2px solid #eaeaea; text-align: right;">Price</th>
-          <th style="padding: 10px; border-bottom: 2px solid #eaeaea; text-align: right;">Subtotal</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @order.order_items.each do |item| %>
-          <tr>
-            <td style="padding: 10px; border-bottom: 1px solid #f0f0f0;">
-              <%= item.watch.try(:name) || "Watch ##{item.watch_id}" %>
-            </td>
-            <td style="padding: 10px; border-bottom: 1px solid #f0f0f0; text-align: right;">
-              <%= item.quantity %>
-            </td>
-            <td style="padding: 10px; border-bottom: 1px solid #f0f0f0; text-align: right;">
-              ₹<%= number_to_currency(item.price_at_purchase, unit: "", precision: 2) %>
-            </td>
-            <td style="padding: 10px; border-bottom: 1px solid #f0f0f0; text-align: right;">
-              ₹<%= number_to_currency(item.price_at_purchase * item.quantity, unit: "", precision: 2) %>
-            </td>
-          </tr>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Details</title>
+  <style>
+    :root {
+      --primary: #3a7bd5;
+      --primary-light: #f0f5ff;
+      --text-dark: #333333;
+      --text-muted: #6c757d;
+      --border-color: #e1e5eb;
+      --success: #28a745;
+      --warning: #ffc107;
+      --danger: #dc3545;
+      --box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: #f8f9fa;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: var(--box-shadow);
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+    
+    .card-header {
+      padding: 20px 30px;
+      background-color: var(--primary-light);
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .card-body {
+      padding: 30px;
+    }
+    
+    h1 {
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+    
+    h2 {
+      color: var(--text-dark);
+      margin-bottom: 20px;
+      font-weight: 600;
+      font-size: 22px;
+    }
+    
+    .order-details {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    
+    .detail-group {
+      flex: 1;
+      min-width: 250px;
+    }
+    
+    .detail-item {
+      margin-bottom: 15px;
+    }
+    
+    .detail-label {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    
+    .detail-value {
+      font-weight: 500;
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .badge-processing {
+      background-color: #fff8e1;
+      color: #28a745;
+    }
+    
+    .badge-shipped {
+      background-color: #e3f2fd;
+      color: #1976d2;
+    }
+    
+    .badge-delivered {
+      background-color: #e8f5e9;
+      color: #388e3c;
+    }
+    
+    .address-box {
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 10px;
+    }
+    
+    .table-responsive {
+      overflow-x: auto;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    thead th {
+      background-color: #f5f7fa;
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 2px solid var(--border-color);
+      color: var(--text-muted);
+    }
+    
+    tbody td {
+      padding: 15px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+    
+    .product-cell {
+      display: flex;
+      align-items: center;
+    }
+    
+    .product-img {
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      background: #fafafa;
+      margin-right: 15px;
+    }
+    
+    .product-name {
+      font-weight: 500;
+    }
+    
+    .text-right {
+      text-align: right;
+    }
+    
+    .summary-box {
+      background-color: var(--primary-light);
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 30px;
+    }
+    
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    
+    .summary-row.total {
+      border-top: 1px solid var(--border-color);
+      padding-top: 15px;
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .help-box {
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 30px;
+      text-align: center;
+    }
+    
+    .help-box p {
+      margin-bottom: 15px;
+    }
+    
+    .btn {
+      display: inline-block;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s;
+    }
+    
+    .btn:hover {
+      background-color: #2a5db0;
+    }
+    
+    @media (max-width: 768px) {
+      .order-details {
+        flex-direction: column;
+      }
+      
+      .detail-group {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Order Details</h1>
+    
+    <div class="card">
+      <div class="card-header">
+        <div class="order-details">
+          <div class="detail-group">
+            <div class="detail-item">
+              <div class="detail-label">Order Number</div>
+              <div class="detail-value"><%= @order.id %></div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Placed on</div>
+              <div class="detail-value"><%= @order.created_at.strftime("%b %d, %Y") %></div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Estimated Delivery</div>
+              <div class="detail-value"><%= (@order.created_at + 10.days).strftime("%b %d, %Y") %></div>
+            </div>
+          </div>
+          
+          <div class="detail-group">
+            <div class="detail-item">
+              <div class="detail-label">Status</div>
+              <div class="detail-value">
+                <span class="badge badge-processing"><%= @order.order_status.titleize %></span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Payment Method</div>
+              <div class="detail-value">
+                <% if @order.payment_info.present? %>
+                  <b><%= @order.payment_info.card_type.titleize %></b> ending with <b><%= @order.payment_info.card_number.last(4) %></b>
+                <% else %>
+                  --
+                <% end %>
+              </div>
+            </div>
+          </div>
+          
+          <div class="detail-group">
+            <div class="detail-item">
+              <div class="detail-label">Shipping Address</div>
+              <div class="address-box">
+                <% if @shipping_address.present? %>
+                  <%= @shipping_address.address_line1 %><br>
+                  <%= @shipping_address.city %>, <%= @shipping_address.state %> <%= @shipping_address.zip %><br>
+                  <%= @shipping_address.country %>
+                <% else %>
+                  No shipping address found.
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card-body">
+        <h2>Items in this order</h2>
+        
+        <% if @order.order_items.any? %>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th colspan="2">Product</th>
+                  <th class="text-right">Quantity</th>
+                  <th class="text-right">Price</th>
+                  <th class="text-right">Subtotal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @order.order_items.each do |item| %>
+                  <tr>
+                    <td colspan="2">
+                      <div class="product-cell">
+                        <% if item.watch&.figure_image.present? %>
+                          <%= link_to image_tag(item.watch.figure_image, alt: item.watch.name, class: "product-img"), watch_path(item.watch) %>
+                        <% else %>
+                          <%= image_tag("/api/placeholder/65/65", alt: "No Image", class: "product-img") %>
+                        <% end %>
+                        <div>
+                          <div class="product-name"><%= item.watch.try(:name) || "Watch ##{item.watch_id}" %></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-right"><%= item.quantity %></td>
+                    <td class="text-right">₹<%= number_to_currency(item.price_at_purchase, unit: "", precision: 2) %></td>
+                    <td class="text-right">₹<%= number_to_currency(item.price_at_purchase * item.quantity, unit: "", precision: 2) %></td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+          
+          <div class="summary-box">
+            <div class="summary-row total">
+              <div>Total</div>
+              <div>₹<%= number_to_currency(@order.total_amount, unit: "", precision: 2) %></div>
+            </div>
+          </div>
+        <% else %>
+          <p>No items found in this order.</p>
         <% end %>
-      </tbody>
-    </table>
-  <% end %>
-</div>
+        
+        <div class="help-box">
+          <p>Need help with your order? Our customer service team is here for you.</p>
+          <a href="#" class="btn">Contact Support</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
