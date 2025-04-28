@@ -1,9 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Order Details</title>
+
+
   <style>
     :root {
       --primary: #3a7bd5;
@@ -234,8 +230,8 @@
       }
     }
   </style>
-</head>
-<body>
+
+
   <div class="container">
     <h1>Order Details</h1>
     
@@ -323,8 +319,8 @@
                       </div>
                     </td>
                     <td class="text-right"><%= item.quantity %></td>
-                    <td class="text-right">₹<%= number_to_currency(item.price_at_purchase, unit: "", precision: 2) %></td>
-                    <td class="text-right">₹<%= number_to_currency(item.price_at_purchase * item.quantity, unit: "", precision: 2) %></td>
+                    <td class="text-right">$<%= number_to_currency(item.price_at_purchase, unit: "", precision: 2) %></td>
+                    <td class="text-right">$<%= number_to_currency(item.price_at_purchase * item.quantity, unit: "", precision: 2) %></td>
                   </tr>
                 <% end %>
               </tbody>
@@ -334,19 +330,14 @@
           <div class="summary-box">
             <div class="summary-row total">
               <div>Total</div>
-              <div>₹<%= number_to_currency(@order.total_amount, unit: "", precision: 2) %></div>
+              <div>$<%= number_to_currency(@order.total_amount, unit: "", precision: 2) %></div>
             </div>
           </div>
         <% else %>
           <p>No items found in this order.</p>
         <% end %>
         
-        <div class="help-box">
-          <p>Need help with your order? Our customer service team is here for you.</p>
-          <a href="#" class="btn">Contact Support</a>
-        </div>
       </div>
     </div>
   </div>
-</body>
-</html>
+  

@@ -33,12 +33,6 @@ class User < ApplicationRecord
     dependent:   :destroy
   )
 
-  after_create :create_user_profile
-
-  def create_user_profile
-    create_user_profile! unless user_profile
-  end
-
   has_many(:favorites)
   has_many(:favorite_watches, through: :favorites, source: :watch)
 end
