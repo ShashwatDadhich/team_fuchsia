@@ -1,0 +1,19 @@
+<%= turbo_frame_tag "modal" do%>
+
+    <div class="modal">
+        <h1 class="my-4">Edit Watch Inventory</h1>
+
+        <%= bootstrap_form_with model: @watch, url: watch_path(@watch), method: :patch, data: { controller: 'modals', action: 'modals#inventory_update' } do |form| %>
+
+        <%= form.number_field :inventory_quantity, step: 1  %>
+        
+        <%= form.submit class: 'btn btn-primary my-3' %>
+        <% end %>
+
+        <p>
+            <%= link_to 'Cancel', data: {controller: "modals", action: "modals#close"} %>
+        </p>
+    </div>
+    
+
+<% end %>

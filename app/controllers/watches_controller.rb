@@ -31,6 +31,11 @@ class WatchesController < ApplicationController
     render :edit
   end
 
+  def edit_inventory
+    @watch = Watch.find(params[:id])
+    render :edit_inventory
+  end
+
   def create
     @watch = Watch.new(params.require(:watch).permit(:name, :description, :color, :price, :inventory_quantity, :display,
                                                      :movement, :strap_type, :figure_image, :illuminated, :logo_featured))

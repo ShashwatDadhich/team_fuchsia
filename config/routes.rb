@@ -20,6 +20,7 @@ Rails.application.routes.draw do
   # get 'watches/cart', to: 'watches#cart', as: 'cart'
   get 'watches/:id', to: 'watches#show', as: 'watch'
   patch 'watches/:id', to: 'watches#update'
+  get 'watches/:id/edit_inventory', to: 'watches#edit_inventory', as: 'edit_watch_inventory'
   get 'watches/:id/edit', to: 'watches#edit', as: 'edit_watch'
   delete 'watches/:id', to: 'watches#destroy'
 

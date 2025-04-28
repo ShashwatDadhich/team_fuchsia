@@ -25,7 +25,10 @@
       <%= link_to "Edit Watch", edit_watch_path(@watch), class: "details-button" %>
     </div>
     <div class="action-button">
-      <%= button_to "Delete Watch", watch_path(@watch), method: :delete, data: { turbo: false }, class: "details-button btn btn-danger"%>
+      <%= link_to "Edit Watch Inventory", edit_watch_inventory_path(@watch), data: {turbo_frame: 'modal'}  %>
+    </div>
+    <div class="action-button">
+      <%= button_to "Delete Watch", watch_path(@watch), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "details-button btn btn-danger"%>
     </div>
   <%end%>
 
