@@ -22,7 +22,7 @@ class CartController < ApplicationController
 
     if @cart_item.save
       flash[:notice] = "#{@watch.name} added to cart successfully."
-      redirect_to watches_path
+      redirect_back(fallback_location: watches_path)
     else
       flash[:alert] = "Couldn't add item to cart: #{@cart_item.errors.full_messages.join(', ')}"
       redirect_back(fallback_location: watches_path)
