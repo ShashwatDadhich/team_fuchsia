@@ -25,7 +25,12 @@
 one:
   quantity: 1
   price_at_purchase: 9.99
+  order_id: 1
+  watch_id: 1
+
 
 two:
   quantity: 1
   price_at_purchase: 9.99
+  order_id: 1
+  watch_id: 2

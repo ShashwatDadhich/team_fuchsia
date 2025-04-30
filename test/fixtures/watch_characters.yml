@@ -21,9 +21,9 @@
 #  fk_rails_...  (watch_id => watches.id)
 #
 one:
-  watch: one
-  character: one
+  watch_id: 1
+  character_id: 1
 
 two:
-  watch: two
-  character: two
+  watch_id: 2
+  character_id: 2

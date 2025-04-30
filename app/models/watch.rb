@@ -21,7 +21,7 @@
 #
 class Watch < ApplicationRecord
   # setting up allowable movement, straps, and displays
-  MOVEMENT = %w[Mechanical Automatic Quartz Smart Automatic].freeze
+  MOVEMENT = %w[Mechanical Automatic Quartz Smart].freeze
   STRAP_TYPE = %w[Metal Leather Nylon].freeze
   DISPLAY = %w[Analog Digital].freeze
   VERSION = %w[Anime Manga Live-Action].freeze
