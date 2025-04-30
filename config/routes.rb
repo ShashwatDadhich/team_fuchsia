@@ -30,12 +30,16 @@ Rails.application.routes.draw do
   delete 'favorites/:id', to: 'favorites#destroy', as: :favorite
   # resources :favorites, only: [:create, :index, :destroy]
 
+  # contests
   get 'contests', to: 'contests#index', as: 'contests'
   post 'contests', to: 'contests#create'
   get 'contests/new', to: 'contests#new', as: 'new_contest'
   get 'contests/:id', to: 'contests#show', as: 'contest'
   patch 'contests/:id', to: 'contests#update'
   get 'contests/:id/edit', to: 'contests#edit', as: 'edit_contest'
+
+  # contest submissions
+  get 'contests/:id/submission', to: 'contest_submissions#show', as: 'contest_submission'
 
   # user cart
   get 'cart', to: 'cart#show', as: 'cart'

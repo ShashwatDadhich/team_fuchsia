@@ -31,5 +31,12 @@ class ContestSubmission < ApplicationRecord
     inverse_of:  :contest_submissions
   )
 
+  belongs_to(
+    :contest,
+    class_name:  'Contest',
+    foreign_key: 'contest_id',
+    inverse_of:  :contest_submissions
+  )
+
   has_one_attached :figure_image
 end
