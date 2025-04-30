@@ -1,0 +1,34 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# == Schema Information
+#
+# Table name: contest_submissions
+#
+#  id              :bigint           not null, primary key
+#  caption         :string
+#  is_winner       :boolean
+#  submission_date :datetime
+#  created_at      :datetime         not null
+#  updated_at      :datetime         not null
+#  contest_id      :bigint
+#  user_profile_id :bigint
+#
+# Indexes
+#
+#  index_contest_submissions_on_contest_id       (contest_id)
+#  index_contest_submissions_on_user_profile_id  (user_profile_id)
+#
+# Foreign Keys
+#
+#  fk_rails_...  (contest_id => contests.id)
+#  fk_rails_...  (user_profile_id => user_profiles.id)
+#
+one:
+  caption: MyString
+  submission_date: 2025-04-30 09:25:55
+  is_winner: false
+
+two:
+  caption: MyString
+  submission_date: 2025-04-30 09:25:55
+  is_winner: false

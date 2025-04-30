@@ -1,0 +1,2 @@
+class ContestSubmissionsController < ApplicationController
+end
