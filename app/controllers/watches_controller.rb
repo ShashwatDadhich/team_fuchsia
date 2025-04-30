@@ -59,7 +59,6 @@ class WatchesController < ApplicationController
     @watch = Watch.find(params[:id])
     if @watch.update(params.require(:watch).permit(:name, :description, :color, :price, :inventory_quantity, :display,
                                                    :movement, :strap_type, :figure_image, :illuminated, :logo_featured))
-
       @watch.characters.clear
       character_names = params.require(:watch).require(:characters)
       character = []
@@ -69,6 +68,17 @@ class WatchesController < ApplicationController
       @watch.characters << character
       flash[:success] = 'Watch successfully Updated!'
       redirect_to watches_url
+    else
+      flash.now[:error] = 'Unable to update watch'
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def update_inventory
+    @watch = Watch.find(params[:id])
+    if @watch.update(params.require(:watch).permit(:inventory_quantity))
+      flash[:success] = 'Watch successfully Updated!'
+      redirect_to watch_url(@watch)
     else
       flash.now[:error] = 'Unable to update watch'
       render :edit, status: :unprocessable_entity
