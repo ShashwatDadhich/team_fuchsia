@@ -121,6 +121,8 @@ class CheckoutController < ApplicationController
 
   def confirm_order
     @order = Order.find(params[:order_id])
+    @order.order_status = 'confirmed'
+    @order.save
     @order_items = @order.order_items.includes(:watch)
     @total_amount = @order.total_amount
     @shipping_address = @order.address
