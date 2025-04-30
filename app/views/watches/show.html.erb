@@ -25,13 +25,15 @@
       <%= link_to "Edit Watch", edit_watch_path(@watch), class: "details-button" %>
     </div>
 
+    <!-- source for modal code: https://getbootstrap.com/docs/5.2/components/modal/#exampleModalPopovers -->
+    <!-- modal toggle button -->
     <div class = "action-button"> 
       <button type="button" class="details-button" data-bs-toggle="modal" data-bs-target="#inventoryModal">
         Edit Watch Inventory
       </button>
     </div> 
       
-          <!-- Modal -->
+    <!-- Modal -->
     <div class="modal fade" id="inventoryModal" tabindex="-1" aria-labelledby="inventoryModalLabel" aria-hidden="true">
       <div class="modal-dialog">
         <div class="modal-content">
