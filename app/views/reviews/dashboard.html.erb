@@ -1,0 +1,33 @@
+<h2 class="mb-4">📝 My Reviews</h2>
+
+<% if @reviews.any? %>
+  <div class="review-list mb-5">
+    <% @reviews.each do |review| %>
+      <div class="card mb-3 p-3">
+        <h5><%= review.watch.name %></h5>
+        <p><strong>Rating:</strong> <%= review.rating %> ⭐</p>
+        <p><strong>Comment:</strong> <%= review.comment %></p>
+        <div>
+          <%= link_to "Edit", edit_watch_review_path(review.watch, review), class: "btn btn-outline-primary btn-sm me-2" %>
+          <%= button_to "Delete", watch_review_path(review.watch, review), method: :delete, class: "btn btn-outline-danger btn-sm" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p>You haven’t written any reviews yet.</p>
+<% end %>
+
+<hr>
+
+<h3 class="mt-5">🆕 Watches You Haven’t Reviewed Yet</h3>
+<% if @unreviewed_watches.any? %>
+  <% @unreviewed_watches.each do |watch| %>
+    <div class="card mb-3 p-3">
+      <h5><%= watch.name %></h5>
+      <%= link_to "Write Review", new_watch_review_path(watch), class: "btn btn-primary btn-sm" %>
+    </div>
+  <% end %>
+<% else %>
+  <p>You're all caught up with reviews!</p>
+<% end %>

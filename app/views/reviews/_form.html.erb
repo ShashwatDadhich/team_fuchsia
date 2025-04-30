@@ -1,0 +1,13 @@
+<%= form_with(model: [@watch, @review], local: true) do |f| %>
+  <div class="mb-3">
+    <%= f.label :rating %>
+    <%= f.number_field :rating, in: 1..5, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :comment %>
+    <%= f.text_area :comment, rows: 4, class: "form-control" %>
+  </div>
+
+  <%= f.submit class: "btn btn-primary" %>
+<% end %>

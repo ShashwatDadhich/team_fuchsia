@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_04_19_015752) do
+ActiveRecord::Schema[7.1].define(version: 2025_04_21_100501) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -109,6 +109,19 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_19_015752) do
     t.index ["user_profile_id"], name: "index_payment_infos_on_user_profile_id"
   end
 
+  create_table "reviews", force: :cascade do |t|
+    t.string "title"
+    t.text "body"
+    t.bigint "user_id", null: false
+    t.bigint "watch_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "rating"
+    t.text "comment"
+    t.index ["user_id"], name: "index_reviews_on_user_id"
+    t.index ["watch_id"], name: "index_reviews_on_watch_id"
+  end
+
   create_table "user_profiles", force: :cascade do |t|
     t.string "first_name"
     t.string "last_name"
@@ -167,6 +180,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_19_015752) do
   add_foreign_key "favorites", "users"
   add_foreign_key "favorites", "watches"
   add_foreign_key "payment_infos", "user_profiles"
+  add_foreign_key "reviews", "users"
+  add_foreign_key "reviews", "watches"
   add_foreign_key "user_profiles", "users"
   add_foreign_key "watch_characters", "characters"
   add_foreign_key "watch_characters", "watches"

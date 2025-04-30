@@ -22,6 +22,20 @@ Rails.application.routes.draw do
   patch 'watches/:id', to: 'watches#update'
   get 'watches/:id/edit', to: 'watches#edit', as: 'edit_watch'
 
+  #resources :watches, only: [] do
+    #resources :reviews, only: [:new, :create, :edit, :update, :destroy]
+  #end
+
+
+  # Review routes ( defined under watches)
+  get 'my_reviews', to: 'reviews#dashboard', as: 'my_reviews'
+  get    'watches/:watch_id/reviews/new',     to: 'reviews#new',    as: 'new_watch_review'
+  post   'watches/:watch_id/reviews',         to: 'reviews#create', as: 'watch_reviews'
+  get    'watches/:watch_id/reviews/:id/edit', to: 'reviews#edit',   as: 'edit_watch_review'
+  patch  'watches/:watch_id/reviews/:id',     to: 'reviews#update', as: 'watch_review'
+  delete 'watches/:watch_id/reviews/:id',     to: 'reviews#destroy'
+
+
   #get 'favorites', to: 'favorites#index', as: 'favorites'
   get 'favorites', to: 'favorites#index', as: :favorites
   post 'favorites', to: 'favorites#create'

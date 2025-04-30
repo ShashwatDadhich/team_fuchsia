@@ -44,6 +44,7 @@
           <%else%>
               <%if user_signed_in?%>
                 <li><%= link_to 'Favorites', favorites_path, class: "nav-link" %></li>
+                <li><%= link_to 'My Reviews', my_reviews_path, class: "nav-link" %></li>
                <%end%>
             <a class="nav-link" href="<%= cart_path %>"><span class="emoji">🛒</span> Cart</a>
           <%end%>
