@@ -24,7 +24,7 @@ Rails.application.routes.draw do
   get 'watches/:id/edit', to: 'watches#edit', as: 'edit_watch'
   delete 'watches/:id', to: 'watches#destroy'
 
-  # get 'favorites', to: 'favorites#index', as: 'favorites'
+  #  get 'favorites', to: 'favorites#index', as: 'favorites'
   get 'favorites', to: 'favorites#index', as: :favorites
   post 'favorites', to: 'favorites#create'
   delete 'favorites/:id', to: 'favorites#destroy', as: :favorite
@@ -50,4 +50,8 @@ Rails.application.routes.draw do
   post 'checkout-payment/:order_id', to: 'checkout#process_payment'
   get 'order-confirmation/:order_id', to: 'checkout#confirm_order', as: 'order_confirmation'
   post 'order-confirmation/:order_id', to: 'checkout#confirm_order'
+
+  # orders
+  get 'orders', to: 'orders#index', as: 'orders'
+  get 'orders/:id', to: 'orders#show', as: 'order'
 end
