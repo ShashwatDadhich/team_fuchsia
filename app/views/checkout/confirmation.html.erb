@@ -1,0 +1,74 @@
+<div class="container mt-5 mb-5">
+  <!-- Success Animation and Order Details -->
+  <div id="success-content">
+    <div class="d-flex justify-content-center mb-4">
+      <svg width="100" height="100" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="#e6fff0" stroke="#28a745" stroke-width="4"/>
+        <polyline points="30,55 45,70 70,40" fill="none" stroke="#28a745" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h2 class="text-center mb-4" style="color:#28a745;">Order Placed Successfully!</h2>
+
+    <div class="card">
+      <div class="card-header">
+        <h4>Order Details</h4>
+      </div>
+      <div class="card-body">
+        <p><strong>Order ID:</strong> <%= @order.id %></p>
+        <p><strong>Total Amount:</strong> $<%= @total_amount %></p>
+        <p><strong>Order Date:</strong> <%= @order.created_at.strftime("%d %b %Y, %I:%M %p") %></p>
+        <hr>
+        <h5>Shipping Address:</h5>
+        <% if @shipping_address.present? %>
+            <p>
+            <%= @shipping_address.address_line1 %><br>
+            <%= @shipping_address.city %>, <%= @shipping_address.state %> <%= @shipping_address.zip %><br>
+            <%= @shipping_address.country %>
+            </p>
+        <% else %>
+            <p>No shipping address found.</p>
+        <% end %>
+        <hr>
+        <h5>Items:</h5>
+        <ul class="list-group mb-3">
+          <% @order_items.each do |item| %>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span class="d-flex align-items-center">
+                <% if item.watch.figure_image.present? %>
+                  <%= link_to watch_path(item.watch) do %>
+                    <%= image_tag(item.watch.figure_image, class: "me-2 rounded", style: "width:40px;height:40px;object-fit:cover;") %>
+                  <% end %>
+                <% else %>
+                  <%= image_tag "placeholder.png", class: "me-2 rounded", style: "width:40px;height:40px;object-fit:cover;" %>
+                <% end %>
+                <span>
+                  <strong><%= item.watch.name %></strong>
+                  <br>
+                  Quantity: <%= item.quantity %>
+                </span>
+              </span>
+              <span>$<%= item.price_at_purchase * item.quantity %></span>
+            </li>
+          <% end %>
+        </ul>
+        <div class="text-center mt-4">
+          <%= link_to "Continue Shopping", watches_path, class: "btn btn-success" %>
+          <%= link_to "View Orders", orders_path, class: "btn btn-outline-primary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+svg polyline {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: dash 1s ease forwards;
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+</style>

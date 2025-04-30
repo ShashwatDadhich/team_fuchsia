@@ -43,16 +43,18 @@ customer_profile_2 = UserProfile.create!(
   user_id:      customer_user_2.id
 )
 
-# characters
-luffy = Character.create!(
-  name: 'Monkey D. Luffy'
+admin_profile = UserProfile.create!(
+  first_name:   'Admin',
+  last_name:    'User',
+  phone_number: '1234567890',
+  user_id:      admin_user.id
 )
 
 sanji = Character.create!(
   name: 'Sanji'
 )
-zorro = Character.create!(
-  name: 'Zorro'
+zoro = Character.create!(
+  name: 'Zoro'
 )
 
 usopp = Character.create!(
@@ -67,10 +69,14 @@ chopper = Character.create!(
   name: 'Chopper'
 )
 
+luffy = Character.create!(
+  name: 'Luffy'
+)
+
 # watches
 watch_1 = Watch.create!(
   movement:           'Mechanical',
-  color:              'grey',
+  color:              'Black',
   description:        'Watch featuring Luffy',
   display:            'Analog',
   illuminated:        true,
@@ -78,14 +84,15 @@ watch_1 = Watch.create!(
   logo_featured:      true,
   name:               'Legends Never Die',
   price:              15.75,
-  strap_type:         'Leather'
+  strap_type:         'Leather',
+  version_featured:   'Anime'
 )
-watch_1.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_1_image.jpg')),
-                            filename: 'watch_1_image.jpg')
+watch_1.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/luffy_2.jpg')),
+                            filename: 'luffy_2.jpg')
 
 watch_2 = Watch.create!(
   movement:           'Quartz',
-  color:              'brown',
+  color:              'Brown',
   description:        'Watch featuring Luffy, Sanji, and Zorro',
   display:            'Digital',
   illuminated:        true,
@@ -93,189 +100,156 @@ watch_2 = Watch.create!(
   logo_featured:      true,
   name:               'Luffy’s Crew Edition',
   price:              19.99,
-  strap_type:         'Nylon'
+  strap_type:         'Metal',
+  version_featured:   'Anime'
 )
-watch_2.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_2_image.jpg')),
-                            filename: 'watch_2_image.jpg')
+watch_2.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/metal_2.jpg')),
+                            filename: 'metal_2.jpg')
 
 watch_3 = Watch.create!(
   movement:           'Automatic',
-  color:              'black',
+  color:              'Tan',
   description:        'Watch featuring Nami',
   display:            'Analog',
   illuminated:        false,
-  # image_url:          'https://tinyurl.com/eax393af',
   inventory_quantity: 10,
   logo_featured:      true,
   name:               'Nami’s Navigator',
   price:              22.50,
-  strap_type:         'Metal'
+  strap_type:         'Leather',
+  version_featured:   'Live-Action'
 )
 
-watch_3.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_3_image.jpg')),
-                            filename: 'watch_3_image.jpg')
+watch_3.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/compass.jpg')),
+                            filename: 'compass.jpg')
 
 watch_4 = Watch.create!(
   movement:           'Smart',
-  color:              'silver',
-  description:        'Watch featuring Zorro',
+  color:              'Silver',
+  description:        'Watch featuring Zoro',
   display:            'Digital',
   illuminated:        true,
-  # image_url:          'https://tinyurl.com/mrynrr7c',
   inventory_quantity: 5,
   logo_featured:      true,
-  name:               'Zorro’s Blade',
+  name:               'Zoro’s Blades',
   price:              29.95,
-  strap_type:         'Metal'
+  strap_type:         'Leather',
+  version_featured:   'Manga'
 )
 
-watch_4.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_1_image.jpg')),
-                            filename: 'watch_1_image.jpg')
+watch_4.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/grey.jpg')),
+                            filename: 'grey.jpg')
 
 watch_5 = Watch.create!(
   movement:           'Quartz',
-  color:              'red',
+  color:              'Red',
   description:        'Watch featuring Usopp and Chopper',
   display:            'Analog',
   illuminated:        true,
-  # image_url:          'https://tinyurl.com/bdfp3pfj',
   inventory_quantity: 15,
   logo_featured:      false,
   name:               'Chopper’s Adventure',
   price:              18.00,
-  strap_type:         'Nylon'
+  strap_type:         'Nylon',
+  version_featured:   'Anime'
 )
-watch_5.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_2_image.jpg')),
-                            filename: 'watch_2_image.jpg')
+watch_5.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/brown_no_logo.jpg')),
+                            filename: 'brown_no_logo.jpg')
 
 watch_6 = Watch.create!(
   movement:           'Mechanical',
-  color:              'blue',
+  color:              'Blue',
   description:        'Special edition featuring the Straw Hat Crew',
   display:            'Analog',
   illuminated:        false,
-  # image_url:          'https://tinyurl.com/mrynrr7c',
   inventory_quantity: 8,
   logo_featured:      true,
   name:               'Straw Hat Special',
   price:              35.00,
-  strap_type:         'Leather'
+  strap_type:         'Leather',
+  version_featured:   'Live-Action'
 )
 
-watch_6.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_3_image.jpg')),
-                            filename: 'watch_3_image.jpg')
+watch_6.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/brown_logo.jpg')),
+                            filename: 'brown_logo.jpg')
 
 watch_7 = Watch.create!(
   movement:           'Quartz',
-  color:              'gold',
+  color:              'Gold',
   description:        'Luxury Watch inspired by Gol D. Roger',
   display:            'Analog',
   illuminated:        true,
-  # image_url:          'https://tinyurl.com/3f2sp6ef',
   inventory_quantity: 6,
   logo_featured:      true,
   name:               'King of Pirates Edition',
   price:              59.99,
-  strap_type:         'Metal'
+  strap_type:         'Metal',
+  version_featured:   'Manga'
 )
 
-watch_7.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_1_image.jpg')),
-                            filename: 'watch_1_image.jpg')
+watch_7.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/metal_2.jpg')),
+                            filename: 'metal_2.jpg')
 
 watch_8 = Watch.create!(
   movement:           'Smart',
-  color:              'white',
+  color:              'Black',
   description:        'Watch featuring Tony Tony Chopper',
   display:            'Digital',
   illuminated:        true,
-  # image_url:          'https://tinyurl.com/eax393af',
   inventory_quantity: 12,
   logo_featured:      false,
   name:               'Chopper Tech',
   price:              24.49,
-  strap_type:         'Metal'
+  strap_type:         'Metal',
+  version_featured:   'Anime'
 )
-watch_8.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_2_image.jpg')),
-                            filename: 'watch_2_image.jpg')
+watch_8.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/black.jpg')),
+                            filename: 'black.jpg')
 
 watch_9 = Watch.create!(
   movement:           'Mechanical',
-  color:              'green',
-  description:        'Zorro-themed samurai blade edition',
+  color:              'Green',
+  description:        'Zoro-Themed Samurai Blade Edition',
   display:            'Analog',
   illuminated:        false,
-  # image_url:          'https://tinyurl.com/mrynrr7c',
   inventory_quantity: 9,
   logo_featured:      true,
   name:               'Three Swords Legacy',
   price:              33.75,
-  strap_type:         'Nylon'
+  strap_type:         'Nylon',
+  version_featured:   'Anime'
 )
-watch_9.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_3_image.jpg')),
-                            filename: 'watch_3_image.jpg')
+watch_9.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/brown_w_skull.jpg')),
+                            filename: 'brown_w_skull.jpg')
 
 watch_10 = Watch.create!(
   movement:           'Quartz',
-  color:              'pink',
+  color:              'Light Tan',
   description:        'Playful watch for Nami fans',
   display:            'Analog',
   illuminated:        false,
-  # image_url:          'https://tinyurl.com/bdfp3pfj',
   inventory_quantity: 20,
   logo_featured:      false,
   name:               'Navigator Charm',
   price:              16.99,
-  strap_type:         'Leather'
+  strap_type:         'Leather',
+  version_featured:   'Anime'
 )
 
-watch_10.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_1_image.jpg')),
-                             filename: 'watch_1_image.jpg')
-
-watch_11 = Watch.create!(
-  movement:           'Mechanical',
-  color:              'grey',
-  description:        'Watch featuring Luffy',
-  display:            'Analog',
-  illuminated:        true,
-  # image_url:          'https://tinyurl.com/mrynrr7c',
-  inventory_quantity: 12,
-  logo_featured:      true,
-  name:               'Legends Never Die',
-  price:              15.75,
-  strap_type:         'Leather'
-)
-
-watch_11.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_2_image.jpg')),
-                             filename: 'watch_2_image.jpg')
-
-watch_12 = Watch.create!(
-  movement:           'Quartz',
-  color:              'brown',
-  description:        'Watch featuring Luffy, Sanji, and Zorro',
-  display:            'Digital',
-  illuminated:        true,
-  # image_url:          'https://tinyurl.com/3f2sp6ef',
-  inventory_quantity: 7,
-  logo_featured:      true,
-  name:               'Luffy’s Crew Edition',
-  price:              19.99,
-  strap_type:         'Nylon'
-)
-watch_12.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/watch_3_image.jpg')),
-                             filename: 'watch_3_image.jpg')
+watch_10.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/light_compass.jpg')),
+                             filename: 'light_compass.jpg')
 
 watch_1.characters << [luffy]
-watch_2.characters << [luffy, sanji, zorro]
+watch_2.characters << [luffy, sanji, zoro]
 watch_3.characters << [nami]
-watch_4.characters << [zorro]
+watch_4.characters << [zoro]
 watch_5.characters << [usopp, chopper]
-watch_6.characters << [luffy, zorro, sanji, nami, usopp, chopper]
+watch_6.characters << [luffy, zoro, sanji, nami, usopp, chopper]
 watch_7.characters << [luffy]
 watch_8.characters << [chopper]
-watch_9.characters << [zorro]
+watch_9.characters << [zoro]
 watch_10.characters << [nami]
-watch_11.characters << [luffy]
-watch_12.characters << [luffy, sanji, zorro]
+
 # payment_info
 payment_info1 = PaymentInfo.create!(
   card_number:     '4111111111111111',
@@ -337,15 +311,29 @@ billing_address2 = Address.create!(
 
 # contests
 contest1 = Contest.create!(
-  title:       'Strawhat Showdown',
-  description: "The website's very first contest!",
+  title:       'Straw Hat Showdown',
+  description: "Come on board and bring along all your hopes and dreams!  We are pleased to announce the very first
+                  One Piece Timepiece cosplay contest!\nFor this contest, dress up as your favorite Straw Hat crew member
+                  and pose with your very own One Piece Timepiece.  The winner of this contest will win a 50% off coupon
+                   for their next purchase!\n\n
+                   To enter, you must be 18 years of age or older and have purchased at least one One Piece Timepiece.",
   start_date:  '2025-01-01 00:00:00',
   end_date:    '2025-05-31 23:59:00'
 )
 
 contest2 = Contest.create!(
-  title:       'Dress like a Pirate',
-  description: "The website's second contest!",
+  title:       "''I'm gonna become the Pirate King!''",
+  description: "Stretch out you costume skills and dress up as the Straw Hat Captain Monkey D. Luffy for a chance to win
+                 30% off your next purchase!\n\n
+                To enter, you must be 18 years of age or older and have purchased at least one One Piece Timepiece.",
   start_date:  '2025-03-01 00:00:00',
   end_date:    '2025-07-31 23:59:00'
+)
+contest3 = Contest.create!(
+  title:       "''I'm going to be the world's greatest swordsman!''",
+  description: "All swords on deck for this contest.  Don your best Zoro costume for a chance to win a special
+                  edition watch band and a 10% off coupon on your next purchase!
+                To enter, you must be 18 years of age or older and have purchased at least one One Piece Timepiece.",
+  start_date:  '2025-04-20 00:00:00',
+  end_date:    '2025-08-31 23:59:00'
 )

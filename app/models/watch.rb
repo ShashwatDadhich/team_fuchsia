@@ -9,13 +9,13 @@
 #  description        :text
 #  display            :string
 #  illuminated        :boolean
-#  image_url          :string
 #  inventory_quantity :integer
 #  logo_featured      :boolean
 #  movement           :string
 #  name               :string
 #  price              :decimal(, )
 #  strap_type         :string
+#  version_featured   :string
 #  created_at         :datetime         not null
 #  updated_at         :datetime         not null
 #
@@ -24,6 +24,7 @@ class Watch < ApplicationRecord
   MOVEMENT = %w[Mechanical Automatic Quartz Smart Automatic].freeze
   STRAP_TYPE = %w[Metal Leather Nylon].freeze
   DISPLAY = %w[Analog Digital].freeze
+  VERSION = %w[Anime Manga Live-Action].freeze
 
   validates :name, :description, presence: true # must have a name and description
   validates :inventory_quantity, numericality: { greater_than_or_equal_to: 0 } # no negative inventory
@@ -32,6 +33,7 @@ class Watch < ApplicationRecord
   validates :movement, inclusion: { in: MOVEMENT }
   validates :strap_type, inclusion: { in: STRAP_TYPE }
   validates :display, inclusion: { in: DISPLAY }
+  validates :version_featured, inclusion: { in: VERSION }
 
   has_one_attached :figure_image
 
@@ -42,6 +44,14 @@ class Watch < ApplicationRecord
     inverse_of:  :watch,
     dependent:   :destroy
   )
+  has_many(
+    :order_items,
+    class_name:  'OrderItem',
+    foreign_key: 'watch_id',
+    inverse_of:  :watch,
+    dependent:   :destroy
+  )
+
   has_many :characters, through: :watch_characters
   has_many :favorites
   has_many :favorited_by_users, through: :favorites, source: :user
@@ -49,12 +59,11 @@ class Watch < ApplicationRecord
   has_many :reviews
 
   def self.ransackable_attributes(auth_object = nil)
-    [
-      "name",
-      "price",
-      "strap_type", "movement","display","color",
-    "price_gteq","price_lteq"
-  ]
+    %w[
+      name
+      price
+      strap_type movement display color
+      price_gteq price_lteq
+    ]
   end
-  
 end
