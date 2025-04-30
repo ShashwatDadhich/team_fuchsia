@@ -40,6 +40,8 @@ Rails.application.routes.draw do
 
   # contest submissions
   get 'contests/:id/submission', to: 'contest_submissions#show', as: 'contest_submission'
+  post 'contests/:id/submission', to: 'contest_submissions#create'
+  get 'contests/:id/new', to: 'contest_submissions#new', as: 'new_contest_submission'
 
   # user cart
   get 'cart', to: 'cart#show', as: 'cart'

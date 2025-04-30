@@ -35,9 +35,9 @@
 <p>  <%=link_to 'Back to Contests', contests_path%>
      <% if !current_user.nil? && !current_user.admin? %>
         <% if !@contest.contest_submissions.find_by(user_profile_id: current_user.user_profile.id).nil? %>
-            <%= link_to 'View Submission', contest_submission_path(@contest.id) %>
+            <%= link_to 'View Submission', contest_submission_path(@contest), class: 'btn btn-primary' %>
         <% else %>
-            New Submission
+            <%= link_to 'New Submission', new_contest_submission_path(@contest), class: 'btn btn-primary'%>
         <%end%>
     <%end%>
 </p>
