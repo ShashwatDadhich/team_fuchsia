@@ -69,17 +69,6 @@ class WatchesController < ApplicationController
     end
   end
 
-  def update_inventory
-    @watch = Watch.find(params[:id])
-    if @watch.update(params.require(:watch).permit(:inventory_quantity))
-      flash[:success] = 'Watch successfully Updated!'
-      redirect_to watch_url(@watch)
-    else
-      flash.now[:error] = 'Unable to update watch'
-      render :edit, status: :unprocessable_entity
-    end
-  end
-
   def destroy
     @watch = Watch.find(params[:id])
     @watch.destroy

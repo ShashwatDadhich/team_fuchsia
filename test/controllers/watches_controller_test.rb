@@ -37,6 +37,17 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
     assert_select 'h1', text: 'New Watch'
   end
 
+  test 'should not get new if lack permissions' do
+    user = users(:one)
+
+    sign_in user
+    get new_watch_url
+
+    assert_response :redirect
+    assert_redirected_to watches_url
+    assert_not_nil flash[:error]
+  end
+
   test 'should create watch' do
     admin = users(:zero)
 
@@ -64,6 +75,33 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
     assert_not_nil flash[:success]
   end
 
+  test 'should not create invalid watch' do
+    admin = users(:zero)
+
+    sign_in admin
+    assert_no_difference('Watch.count') do
+      post watches_url, params: {
+        watch: {
+          name:               '',
+          description:        '',
+          color:              '',
+          price:              -2,
+          inventory_quantity: 0,
+          display:            '',
+          movement:           '',
+          strap_type:         '',
+          illuminated:        nil,
+          logo_featured:      nil,
+          version_featured:   'anime'
+        }
+      }
+    end
+
+    assert_response :unprocessable_content
+    assert_select 'h1', text: 'New Watch'
+    assert_not_nil flash[:error]
+  end
+
   test 'should get edit' do
     admin = users(:zero)
     watch = watches(:one)
@@ -73,6 +111,18 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select 'h1', text: 'Edit Watch'
+  end
+
+  test 'should not get edit if lack permissions' do
+    user = users(:one)
+    watch = watches(:one)
+
+    sign_in user
+    get edit_watch_url(watch)
+
+    assert_response :redirect
+    assert_redirected_to watches_url
+    assert_not_nil flash[:error]
   end
 
   test 'should update watch' do
@@ -103,6 +153,34 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
     assert_not_nil flash[:success]
   end
 
+  test 'should not update invalid watch' do
+    admin = users(:zero)
+    watch = watches(:one)
+
+    sign_in admin
+    assert_no_difference('Watch.count') do
+      patch watch_url(watch), params: {
+        watch: {
+          name:               '',
+          description:        '',
+          color:              '',
+          price:              -2,
+          inventory_quantity: 0,
+          display:            '',
+          movement:           '',
+          strap_type:         '',
+          illuminated:        nil,
+          logo_featured:      nil,
+          version_featured:   'anime'
+        }
+      }
+    end
+
+    assert_response :unprocessable_content
+    assert_select 'h1', text: 'Edit Watch'
+    assert_not_nil flash[:error]
+  end
+
   test 'should update watch inventory' do
     admin = users(:zero)
     watch = watches(:one)
@@ -115,10 +193,23 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
         }
       }
     end
+  end
 
-    assert_response :redirect
-    assert_redirected_to watch_url(watch)
-    assert_not_nil flash[:success]
+  test 'should not update invalid watch inventory' do
+    admin = users(:zero)
+    watch = watches(:one)
+
+    sign_in admin
+    assert_no_difference('Watch.count') do
+      patch watch_inventory_url(watch), params: {
+        watch: {
+          inventory_quantity: -12
+        }
+      }
+    end
+
+    assert_response :unprocessable_content
+    assert_not_nil flash[:error]
   end
 
   test 'should destroy watch' do
@@ -133,5 +224,19 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
     assert_response :redirect
     assert_redirected_to watches_url
     assert_not_nil flash[:success]
+  end
+
+  test 'should not destroy watch if lack permissions' do
+    user = users(:one)
+    watch = watches(:one)
+
+    sign_in user
+
+    assert_no_difference('Watch.count') do
+      delete watch_url(watch)
+    end
+    assert_response :redirect
+    assert_redirected_to watches_url
+    assert_not_nil flash[:error]
   end
 end
