@@ -52,6 +52,7 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
     admin = users(:zero)
 
     sign_in admin
+
     assert_difference('Watch.count', +1) do
       post watches_url, params: {
         watch: {
@@ -65,7 +66,8 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
           strap_type:         'Nylon',
           illuminated:        false,
           logo_featured:      true,
-          version_featured:   'Anime'
+          version_featured:   'Anime',
+          characters:         [characters(:one).name]
         }
       }
     end
@@ -92,7 +94,8 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
           strap_type:         '',
           illuminated:        nil,
           logo_featured:      nil,
-          version_featured:   'anime'
+          version_featured:   'anime',
+          characters:         ['', '']
         }
       }
     end
@@ -143,7 +146,8 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
           strap_type:         'Nylon',
           illuminated:        false,
           logo_featured:      true,
-          version_featured:   'Anime'
+          version_featured:   'Anime',
+          characters:         [characters(:one).name]
         }
       }
     end
@@ -171,7 +175,8 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
           strap_type:         '',
           illuminated:        nil,
           logo_featured:      nil,
-          version_featured:   'anime'
+          version_featured:   'anime',
+          characters:         ['', '']
         }
       }
     end

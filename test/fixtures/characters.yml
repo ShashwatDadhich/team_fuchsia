@@ -10,9 +10,9 @@
 #  updated_at :datetime         not null
 #
 one:
-  name: Character 1
+  name: Zoro
 
 
 two:
-  name: Character 2
+  name: Nami
   
