@@ -42,7 +42,7 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
-              <%= bootstrap_form_with model: @watch, url: watch_inventory_path(@watch), method: :patch, data: { turbo: false } do |form| %>
+              <%= bootstrap_form_with model: @watch, url: watch_path(@watch), method: :patch, data: { turbo: false } do |form| %>
 
               <%= form.number_field :inventory_quantity, step: 1  %>
               <%= form.submit class: 'btn btn-primary my-3' %>
