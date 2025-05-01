@@ -1,8 +1,8 @@
 <div class="watch-detail-page">
   <h1><%= @watch.name %></h1>
-
-  <%= image_tag @watch.figure_image, class: 'h-100 d-block mx-auto', style: 'max-height: 24rem;' %>
-
+  <% if @watch.figure_image.attached?%>
+    <%= image_tag @watch.figure_image, class: 'h-100 d-block mx-auto', style: 'max-height: 24rem;' %>
+  <% end %>
   <ul class="watch-details-list">
     <li><strong>Description:</strong> <%= @watch.description %></li>
     <li><strong>Strap Type:</strong> <%= @watch.strap_type %></li>
@@ -42,7 +42,7 @@
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body">
-              <%= bootstrap_form_with model: @watch, url: watch_inventory_path(@watch), method: :patch, data: { turbo: false } do |form| %>
+              <%= bootstrap_form_with model: @watch, url: watch_path(@watch), method: :patch, data: { turbo: false } do |form| %>
 
               <%= form.number_field :inventory_quantity, step: 1  %>
               <%= form.submit class: 'btn btn-primary my-3' %>
