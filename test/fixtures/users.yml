@@ -23,8 +23,14 @@
 #  index_users_on_email                 (email) UNIQUE
 #  index_users_on_reset_password_token  (reset_password_token) UNIQUE
 #
-one: {}
-# column: value
-#
-two: {}
-# column: value
+
+zero:
+  email: admin@email.com
+  admin: true
+
+one: 
+  email: james@email.com
+
+two: 
+  email: alice@email.com
+
