@@ -31,7 +31,7 @@ one:
   logo_featured: true
   movement: Automatic
   version_featured: Anime
-  id: 1
+
 
 two:
   name: watch_2
@@ -45,4 +45,4 @@ two:
   logo_featured: false
   movement: Quartz
   version_featured: Live-Action
-  id: 2
+

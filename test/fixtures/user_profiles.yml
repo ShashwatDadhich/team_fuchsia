@@ -24,10 +24,10 @@ one:
   first_name: MyString
   last_name: MyString
   phone_number: MyString
-  user_id: 1
+  user: one
 
 two:
   first_name: MyString
   last_name: MyString
   phone_number: MyString
-  user_id: 2
+  user: two

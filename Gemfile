@@ -118,3 +118,5 @@ gem 'htmlbeautifier', require: false, group: %i[development test]
 
 # Ransack is a Ruby library for building search engines and sort
 gem 'ransack'
+
+gem 'simplecov', require: false, group: :test
