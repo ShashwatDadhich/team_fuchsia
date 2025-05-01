@@ -187,7 +187,7 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
 
     sign_in admin
     assert_no_difference('Watch.count') do
-      patch watch_inventory_url(watch), params: {
+      patch watch_url(watch), params: {
         watch: {
           inventory_quantity: 10
         }
@@ -201,7 +201,7 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
 
     sign_in admin
     assert_no_difference('Watch.count') do
-      patch watch_inventory_url(watch), params: {
+      patch watch_url(watch), params: {
         watch: {
           inventory_quantity: -12
         }
