@@ -39,4 +39,6 @@ class ContestSubmission < ApplicationRecord
   )
 
   has_one_attached :figure_image
+
+  validates :caption, presence: true
 end

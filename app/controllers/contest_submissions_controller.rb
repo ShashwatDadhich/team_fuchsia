@@ -29,7 +29,7 @@ class ContestSubmissionsController < ApplicationController
     @contest_submission = @user_profile.contest_submissions.build(params.require(:contest_submission).permit(:caption,
                                                                                                              :figure_image))
     @contest_submission.contest = @contest
-    if @contest_submission.save
+    if @contest_submission.figure_image.attached? && @contest_submission.save
       flash[:success] = 'Successfully submitted contest entry!'
       redirect_to contest_submission_url(@contest)
     else
