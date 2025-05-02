@@ -1,6 +1,6 @@
 <h1 class="my-4">Edit Watch</h1>
 
-<%= bootstrap_form_with model: @watch, url: watch_path(@watch), method: :patch, data: { turbo: false } do |form| %>
+  <%= bootstrap_form_with model: @watch, url: watch_path(@watch), method: :patch, data: { turbo: false } do |form| %>
   <%= form.text_field :name %>
   <%= form.text_area :description, rows: 5 %>
   <%= form.text_field :color %>
@@ -13,7 +13,7 @@
   <%= form.file_field :figure_image %>
   <%= form.check_box :illuminated %>
   <%= form.check_box :logo_featured %>
-  <%= form.collection_check_boxes :characters, Character.all, :id, :name, include_hidden: false%>
+  <%= form.collection_check_boxes :character_ids, Character.all, :id, :name, include_hidden: false%>
 
     
   <%= form.submit class: 'btn btn-primary my-3' %>

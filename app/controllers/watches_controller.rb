@@ -34,13 +34,12 @@ class WatchesController < ApplicationController
   def create
     @watch = Watch.new(params.require(:watch).permit(:name, :description, :color, :price, :inventory_quantity, :display,
                                                      :movement, :strap_type, :figure_image, :illuminated, :logo_featured, :version_featured))
-    character_ids = params.require(:watch).permit({ characters: [] }).values
+    character_ids = params.require(:watch).permit({ character_ids: [] }).values
     character = []
     character_ids.each do |c_id|
       character.append(Character.find(c_id))
     end
-    @watch.characters << character
-
+    @watch.characters << character unless character.empty?
     if @watch.save
       flash[:success] = 'New watch successfully created!'
       @watch.characters << character
@@ -53,16 +52,20 @@ class WatchesController < ApplicationController
 
   def update
     @watch = Watch.find(params[:id])
+    # old_watch = @watch
     if @watch.update(params.require(:watch).permit(:name, :description, :color, :price, :inventory_quantity, :display,
                                                    :movement, :strap_type, :figure_image, :illuminated, :logo_featured, :version_featured))
 
-      character_ids = params.require(:watch).permit({ characters: [] }).values
+      character_ids = params.require(:watch).permit(character_ids: []).values
       character = []
       character_ids.each do |c_id|
         character.append(Character.find(c_id))
       end
-      @watch.characters.clear
-      @watch.characters << character
+
+      unless character.empty?
+        @watch.characters.clear
+        @watch.characters << character
+      end
 
       flash[:success] = 'Watch successfully Updated!'
       redirect_to watch_url(@watch)

@@ -66,4 +66,12 @@ class Watch < ApplicationRecord
       price_gteq price_lteq
     ]
   end
+
+  def character_ids
+    ids = []
+    characters.each do |c|
+      ids.append(c.id)
+    end
+    ids
+  end
 end
