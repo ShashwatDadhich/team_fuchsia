@@ -239,15 +239,34 @@ watch_10 = Watch.create!(
 watch_10.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/light_compass.jpg')),
                              filename: 'light_compass.jpg')
 
+watch_1.characters.clear
 watch_1.characters << [luffy]
+
+watch_2.characters.clear
 watch_2.characters << [luffy, sanji, zoro]
+
+watch_3.characters.clear
 watch_3.characters << [nami]
+
+watch_4.characters.clear
 watch_4.characters << [zoro]
+
+watch_5.characters.clear
 watch_5.characters << [usopp, chopper]
+
+watch_6.characters.clear
 watch_6.characters << [luffy, zoro, sanji, nami, usopp, chopper]
+
+watch_7.characters.clear
 watch_7.characters << [luffy]
+
+watch_8.characters.clear
 watch_8.characters << [chopper]
+
+watch_9.characters.clear
 watch_9.characters << [zoro]
+
+watch_10.characters.clear
 watch_10.characters << [nami]
 
 # payment_info

@@ -34,11 +34,12 @@ class WatchesController < ApplicationController
   def create
     @watch = Watch.new(params.require(:watch).permit(:name, :description, :color, :price, :inventory_quantity, :display,
                                                      :movement, :strap_type, :figure_image, :illuminated, :logo_featured, :version_featured))
-    character_names = params.require(:watch).require(:characters)
+    character_ids = params.require(:watch).permit({ characters: [] }).values
     character = []
-    character_names.each do |c|
-      character.append(Character.find_by!(name: c)) if c != '' && !c.nil?
+    character_ids.each do |c_id|
+      character.append(Character.find(c_id))
     end
+    @watch.characters << character
 
     if @watch.save
       flash[:success] = 'New watch successfully created!'
@@ -53,14 +54,16 @@ class WatchesController < ApplicationController
   def update
     @watch = Watch.find(params[:id])
     if @watch.update(params.require(:watch).permit(:name, :description, :color, :price, :inventory_quantity, :display,
-                                                   :movement, :strap_type, :figure_image, :illuminated, :logo_featured))
-      @watch.characters.clear
-      character_names = params.require(:watch).require(:characters)
+                                                   :movement, :strap_type, :figure_image, :illuminated, :logo_featured, :version_featured))
+
+      character_ids = params.require(:watch).permit({ characters: [] }).values
       character = []
-      character_names.each do |c|
-        character.append(Character.find_by!(name: c)) if c != '' && !c.nil? && !character.include?(c)
+      character_ids.each do |c_id|
+        character.append(Character.find(c_id))
       end
+      @watch.characters.clear
       @watch.characters << character
+
       flash[:success] = 'Watch successfully Updated!'
       redirect_to watch_url(@watch)
     else

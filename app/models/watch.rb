@@ -53,6 +53,8 @@ class Watch < ApplicationRecord
   )
 
   has_many :characters, through: :watch_characters
+  accepts_nested_attributes_for :characters
+
   has_many :favorites, dependent: :destroy
   has_many :favorited_by_users, through: :favorites, source: :user
   has_many :cart_items

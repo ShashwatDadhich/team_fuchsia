@@ -18,4 +18,8 @@ class Character < ApplicationRecord
     dependent:   :destroy
   )
   has_many :watches, through: :watch_characters
+
+  def this_character
+    self
+  end
 end
