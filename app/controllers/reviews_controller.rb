@@ -10,20 +10,31 @@ class ReviewsController < ApplicationController
     def dashboard
         @reviews = current_user.reviews.includes(:watch)
       
-        # Get all watches the user has favorited (simulating purchases)
-        favorited_watches = current_user.favorites.includes(:watch).map(&:watch)
-      
-        # Filter out watches the user has already reviewed
+    
+        # ✅ Get confirmed orders for the current user
+        confirmed_orders = Order.where(user_profile_id: current_user.user_profile.id, order_status: 'confirmed')
+        # ✅ Extract all ordered watches from order items
+        ordered_watches = confirmed_orders.includes(order_items: :watch).flat_map { |order| order.order_items.map(&:watch) }
+        # ✅ Get watch_ids the user has already reviewed
         reviewed_watch_ids = @reviews.pluck(:watch_id)
-        @unreviewed_watches = favorited_watches.reject { |watch| reviewed_watch_ids.include?(watch.id) }
-      end
+        # ✅ Filter out already reviewed watches
+        @unreviewed_watches = []
+        confirmed_orders.each do |order|
+        order.order_items.each do |item|
+            watch = item.watch
+            unless reviewed_watch_ids.include?(watch.id)
+            @unreviewed_watches << { watch: watch, order: order }
+            end
+        end
+        end
+    end
       
     def create
       @watch = Watch.find(params[:watch_id])
       @review = @watch.reviews.new(review_params)
       @review.user = current_user
       if @review.save
-        redirect_to watch_path(@watch), notice: "Review added!"
+        redirect_to my_reviews_path(@watch), notice: "Review added!"
       else
         flash.now[:alert] = "Failed to save review."
         render :new, status: :unprocessable_entity
@@ -34,7 +45,7 @@ class ReviewsController < ApplicationController
   
     def update
       if @review.update(review_params)
-        redirect_to watch_path(@watch), notice: "Review updated!"
+        redirect_to my_reviews_path(@watch), notice: "Review updated!"
       else
         render :edit
       end
@@ -42,7 +53,7 @@ class ReviewsController < ApplicationController
   
     def destroy
       @review.destroy
-      redirect_to watch_path(@watch), notice: "Review deleted."
+      redirect_to my_reviews_path(@watch), notice: "Review deleted."
     end
   
     private

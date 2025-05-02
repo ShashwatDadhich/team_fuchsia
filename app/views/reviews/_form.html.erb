@@ -1,7 +1,12 @@
 <%= form_with(model: [@watch, @review], local: true) do |f| %>
   <div class="mb-3">
-    <%= f.label :rating %>
-    <%= f.number_field :rating, in: 1..5, class: "form-control" %>
+    <%= f.label :rating %><br>
+    <div class="star-rating">
+      <% 5.downto(1) do |i| %>
+        <%= f.radio_button :rating, i, id: "star#{i}" %>
+        <label for="star<%= i %>">★</label>
+      <% end %>
+    </div>
   </div>
 
   <div class="mb-3">
@@ -11,3 +16,29 @@
 
   <%= f.submit class: "btn btn-primary" %>
 <% end %>
+
+<style>
+.star-rating {
+  direction: rtl;
+  unicode-bidi: bidi-override;
+  display: inline-block;
+}
+
+.star-rating input[type="radio"] {
+  display: none;
+}
+
+.star-rating label {
+  font-size: 2rem;
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.star-rating input[type="radio"]:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+  color: #ffc107;
+}
+
+</style>
