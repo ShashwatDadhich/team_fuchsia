@@ -1,8 +1,8 @@
 <div class="watch-detail-page">
   <h1><%= @watch.name %></h1>
-
-  <%= image_tag @watch.figure_image, class: 'h-100 d-block mx-auto', style: 'max-height: 24rem;' %>
-
+  <% if @watch.figure_image.attached?%>
+    <%= image_tag @watch.figure_image, class: 'h-100 d-block mx-auto', style: 'max-height: 24rem;' %>
+  <% end %>
   <ul class="watch-details-list">
     <li><strong>Description:</strong> <%= @watch.description %></li>
     <li><strong>Strap Type:</strong> <%= @watch.strap_type %></li>
@@ -24,8 +24,39 @@
     <div class="action-button">
       <%= link_to "Edit Watch", edit_watch_path(@watch), class: "details-button" %>
     </div>
+
+    <!-- source for modal code: https://getbootstrap.com/docs/5.2/components/modal/#exampleModalPopovers -->
+    <!-- modal toggle button -->
+    <div class = "action-button"> 
+      <button type="button" class="details-button" data-bs-toggle="modal" data-bs-target="#inventoryModal">
+        Edit Watch Inventory
+      </button>
+    </div> 
+      
+    <!-- Modal -->
+    <div class="modal fade" id="inventoryModal" tabindex="-1" aria-labelledby="inventoryModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">Edit Watch Inventory</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+              <%= bootstrap_form_with model: @watch, url: watch_path(@watch), method: :patch, data: { turbo: false } do |form| %>
+
+              <%= form.number_field :inventory_quantity, step: 1  %>
+              <%= form.submit class: 'btn btn-primary my-3' %>
+              <% end %>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+      
     <div class="action-button">
-      <%= button_to "Delete Watch", watch_path(@watch), method: :delete, data: { turbo: false }, class: "details-button btn btn-danger"%>
+      <%= button_to "Delete Watch", watch_path(@watch), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "details-button btn btn-danger"%>
     </div>
   <%end%>
 
@@ -33,4 +64,6 @@
     <%= link_to "Back to Browse", watches_path, class: "details-button" %>
   </div>
 </div>
+
+
 

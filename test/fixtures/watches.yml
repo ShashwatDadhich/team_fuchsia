@@ -20,25 +20,29 @@
 #  updated_at         :datetime         not null
 #
 one:
-  name: MyString
-  description: MyText
-  price: 9.99
-  image_url: MyString
-  inventory_quantity: 1
-  strap_type: MyString
-  color: MyString
-  display: MyString
+  name: watch_1
+  description: watch_1 description
+  price: 17.50
+  inventory_quantity: 10
+  strap_type: Leather
+  color: Blue
+  display: Analog
   illuminated: false
-  logo_featured: false
+  logo_featured: true
+  movement: Automatic
+  version_featured: Anime
+
 
 two:
-  name: MyString
-  description: MyText
-  price: 9.99
-  image_url: MyString
+  name: watch_2
+  description: watch_2 description
+  price: 35.98
   inventory_quantity: 1
-  strap_type: MyString
-  color: MyString
-  display: MyString
+  strap_type: Metal
+  color: Black
+  display: Digital
   illuminated: false
   logo_featured: false
+  movement: Quartz
+  version_featured: Live-Action
+
