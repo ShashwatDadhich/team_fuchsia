@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_04_23_183924) do
+ActiveRecord::Schema[7.1].define(version: 2025_04_30_143826) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -78,6 +78,18 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_23_183924) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "contest_submissions", force: :cascade do |t|
+    t.string "caption"
+    t.datetime "submission_date"
+    t.boolean "is_winner"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_profile_id"
+    t.bigint "contest_id"
+    t.index ["contest_id"], name: "index_contest_submissions_on_contest_id"
+    t.index ["user_profile_id"], name: "index_contest_submissions_on_user_profile_id"
   end
 
   create_table "contests", force: :cascade do |t|
@@ -189,6 +201,8 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_23_183924) do
   add_foreign_key "cart_items", "carts"
   add_foreign_key "cart_items", "watches"
   add_foreign_key "carts", "user_profiles"
+  add_foreign_key "contest_submissions", "contests"
+  add_foreign_key "contest_submissions", "user_profiles"
   add_foreign_key "favorites", "users"
   add_foreign_key "favorites", "watches"
   add_foreign_key "order_items", "orders"

@@ -35,6 +35,7 @@ class WatchesController < ApplicationController
     @watch = Watch.new(params.require(:watch).permit(:name, :description, :color, :price, :inventory_quantity, :display,
                                                      :movement, :strap_type, :figure_image, :illuminated, :logo_featured, :version_featured))
     character_ids = params.require(:watch).permit({ character_ids: [] }).values
+
     character = []
     character_ids.each do |c_id|
       character.append(Character.find(c_id))
@@ -57,6 +58,7 @@ class WatchesController < ApplicationController
                                                    :movement, :strap_type, :figure_image, :illuminated, :logo_featured, :version_featured))
 
       character_ids = params.require(:watch).permit(character_ids: []).values
+
       character = []
       character_ids.each do |c_id|
         character.append(Character.find(c_id))
