@@ -23,6 +23,19 @@ class ContestSubmissionsController < ApplicationController
     end
   end
 
+  def edit
+    @contest = Contest.find(params[:id])
+    @user_profile = current_user.user_profile
+    @contest_submission = ContestSubmission.find_by(contest_id: @contest.id, user_profile_id: @user_profile)
+
+    if @contest_submission.nil?
+      flash[:error] = 'You must a submission first'
+      redirect_to contest_url(@contest)
+    else
+      render :edit
+    end
+  end
+
   def create
     @contest = Contest.find(params[:id])
     @user_profile = current_user.user_profile
@@ -35,6 +48,22 @@ class ContestSubmissionsController < ApplicationController
     else
       flash.now[:error] = 'Unable to submit entry'
       render :new, status: :unprocessable_entity
+    end
+  end
+
+  def update
+    @contest = Contest.find(params[:id])
+    @user_profile = current_user.user_profile
+    @contest_submission = ContestSubmission.find_by(contest_id: @contest.id, user_profile_id: @user_profile)
+    updated_params = params.require(:contest_submission).permit(:caption, :figure_image)
+    submission = ContestSubmission.create(updated_params)
+    if submission.figure_image.attached? && @contest_submission.update(updated_params)
+      flash[:success] = 'Successfully updated contest entry!'
+      redirect_to contest_submission_url(@contest)
+    else
+      flash.now[:error] = 'Unable to update entry'
+      render :edit, status: :unprocessable_entity
+
     end
   end
 end

@@ -64,6 +64,7 @@ body {
 }
 
 
+
 /* Search bar styling (homepage only) */
 .search-container {
   width: 100%;
@@ -95,12 +96,13 @@ body {
   }
 }
 
-/* Navigation bar styling */
+/* Navigation bar styling */ //Edits made by Ainsley, can revert if desired
 .navbar {
+  background-color: darkviolet; //added
   margin-top: 30px;
   display: flex;
   justify-content: center;
-  background-color: #fafafa;
+  //background-color: #fafafa; // commented out
   padding: 10px 0;
   border-bottom: 1px solid #ddd;
 
@@ -113,7 +115,8 @@ body {
 
     li a {
       text-decoration: none;
-      color: #333;
+      //color: #333;
+      color: white; // added
       padding: 8px 12px;
       border-radius: 4px;
       transition: background-color 0.3s ease;
@@ -643,4 +646,14 @@ Watch details + cart + back button
   margin-top: 20px;
   color: #0066c0;
   text-decoration: none;
+}
+
+/*Contest Details*/
+ 
+.contest-detail-actions-row {
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  gap: 40px;
+  margin-top: 30px;
 }
