@@ -41,4 +41,11 @@ class Watch < ApplicationRecord
     dependent:   :destroy
   )
   has_many :characters, through: :watch_characters
+  has_many :reviews
+
+end
+
+def average_rating
+  return 0 if reviews.empty?
+  reviews.average(:rating).round(1) # You can change precision
 end
