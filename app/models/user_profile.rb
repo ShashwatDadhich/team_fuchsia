@@ -59,4 +59,12 @@ class UserProfile < ApplicationRecord
     inverse_of:  :user_profile,
     dependent:   :destroy
   )
+
+  has_many(
+    :contest_submissions,
+    class_name:  'ContestSubmission',
+    foreign_key: 'user_profile_id',
+    inverse_of:  :user_profile,
+    dependent:   :destroy
+  )
 end

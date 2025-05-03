@@ -356,3 +356,12 @@ contest3 = Contest.create!(
   start_date:  '2025-04-20 00:00:00',
   end_date:    '2025-08-31 23:59:00'
 )
+
+contest_submission1 = ContestSubmission.create!(
+  caption:         'Ready to bounce into action!',
+  submission_date: '2025-04-30 10:00:00',
+  contest_id:      contest2.id, # luffy
+  user_profile_id: customer_profile_1.id # james
+)
+contest_submission1.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/luffy-cosplay.jpg')),
+                                        filename: 'luffy-cosplay.jpg')

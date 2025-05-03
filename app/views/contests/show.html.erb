@@ -29,7 +29,15 @@
 
 <p>
     <%if !current_user.nil? && current_user.admin?%>
-        <%=link_to 'Edit Contest', edit_contest_path, class: 'btn btn-primary' %>
+        <%=link_to 'Edit Contest', edit_contest_path, class: 'details-button' %>
     <%end%>
 </p>
-<p><%=link_to 'Back to Contests', contests_path%></p>
+<p>  <%=link_to 'Back to Contests', contests_path, class: 'details-button'%>
+     <% if !current_user.nil? && !current_user.admin? %>
+        <% if !@contest.contest_submissions.find_by(user_profile_id: current_user.user_profile.id).nil? %>
+            <%= link_to 'View Submission', contest_submission_path(@contest), class: 'details-button' %>
+        <% else %>
+            <%= link_to 'New Submission', new_contest_submission_path(@contest), class: 'details-button'%>
+        <%end%>
+    <%end%>
+</p>
