@@ -15,6 +15,9 @@ class ContestSubmissionsController < ApplicationController
     if @user_profile.orders.empty?
       flash[:error] = 'You must make at least one order before you can participate in a contest'
       redirect_to contest_url(@contest)
+    elsif @contest.end_date < DateTime.now
+      flash[:error] = 'The Submission Deadline for this contest has already passed!'
+      redirect_to contest_url(@contest)
     else
       @contest_submission = ContestSubmission.new
       @contest_submission.contest = @contest
@@ -65,5 +68,14 @@ class ContestSubmissionsController < ApplicationController
       render :edit, status: :unprocessable_entity
 
     end
+  end
+
+  def destroy
+    @contest = Contest.find(params[:id])
+    @user_profile = current_user.user_profile
+    @contest_submission = ContestSubmission.find_by(contest_id: @contest.id, user_profile_id: @user_profile)
+    @contest_submission.destroy
+    flash[:success] = 'Contest Sumission successfully deleted'
+    redirect_to contest_url(@contest)
   end
 end
