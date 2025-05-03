@@ -18,6 +18,9 @@ class ContestSubmissionsController < ApplicationController
     elsif @contest.end_date < DateTime.now
       flash[:error] = 'The Submission Deadline for this contest has already passed!'
       redirect_to contest_url(@contest)
+    elsif !@contest_submission = ContestSubmission.find_by(contest_id: @contest.id, user_profile_id: @user_profile).nil?
+      flash[:error] = 'You already have a submission for this contest!'
+      redirect_to edit_contest_submission_url(@contest)
     else
       @contest_submission = ContestSubmission.new
       @contest_submission.contest = @contest
@@ -34,6 +37,9 @@ class ContestSubmissionsController < ApplicationController
     if @contest_submission.nil?
       flash[:error] = 'You must a submission first'
       redirect_to contest_url(@contest)
+    elsif @contest.end_date < DateTime.now
+      flash[:error] = 'The Submission Deadline for this contest has already passed!'
+      redirect_to contest_submission_url(@contest)
     else
       render :edit
     end
