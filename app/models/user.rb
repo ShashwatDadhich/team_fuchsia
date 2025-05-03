@@ -33,6 +33,9 @@ class User < ApplicationRecord
     dependent:   :destroy
   )
 
-  has_many(:favorites)
-  has_many(:favorite_watches, through: :favorites, source: :watch)
+  has_many( :favorites)
+  has_many( :favorite_watches, through: :favorites, source: :watch)
+  has_many( :reviews)
+
+
 end
