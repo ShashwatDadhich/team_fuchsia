@@ -58,7 +58,7 @@ class Watch < ApplicationRecord
   has_many :favorites, dependent: :destroy
   has_many :favorited_by_users, through: :favorites, source: :user
   has_many :cart_items
-  has_many :reviews
+  has_many :reviews, dependent: :destroy
 
   def self.ransackable_attributes(auth_object = nil)
     %w[
