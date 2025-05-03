@@ -15,4 +15,11 @@
 class Contest < ApplicationRecord
   validates :title, :description, presence: true # must have a title and description
   validates :end_date, comparison: { greater_than: :start_date }
+
+  has_many(
+    :contest_submissions,
+    class_name:  'ContestSubmission',
+    foreign_key: 'contest_id',
+    inverse_of:  :contest
+  )
 end
