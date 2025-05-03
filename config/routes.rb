@@ -48,6 +48,7 @@ Rails.application.routes.draw do
   patch 'contests/:id/submission', to: 'contest_submissions#update'
   get 'contests/:id/new', to: 'contest_submissions#new', as: 'new_contest_submission'
   get 'contests/:id/submission/edit', to: 'contest_submissions#edit', as: 'edit_contest_submission'
+  delete 'contests/:id/submission', to: 'contest_submissions#destroy'
 
   # user cart
   get 'cart', to: 'cart#show', as: 'cart'

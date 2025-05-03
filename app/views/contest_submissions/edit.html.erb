@@ -4,9 +4,9 @@
   <%= form.text_field :caption %>
   <%= form.file_field :figure_image %>
   
-  <%= form.submit class: 'btn btn-primary my-3' %>
+  <%= form.submit class: 'details-button' %>
 <% end %>
 
-<p>
+<div class="contest-detail-actions-row">
   <%= link_to 'Back to submission', contest_submission_path(@contest), class: 'details-button'%>
-</p>
+</div>

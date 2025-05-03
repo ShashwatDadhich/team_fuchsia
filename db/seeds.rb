@@ -354,7 +354,7 @@ contest1 = Contest.create!(
                    for their next purchase!\n\n
                    To enter, you must be 18 years of age or older and have purchased at least one One Piece Timepiece.",
   start_date:  '2025-01-01 00:00:00',
-  end_date:    '2025-05-31 23:59:00'
+  end_date:    '2025-05-01 23:59:00'
 )
 
 contest2 = Contest.create!(
