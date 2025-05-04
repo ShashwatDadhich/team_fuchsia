@@ -23,19 +23,16 @@ Rails.application.routes.draw do
   get 'watches/:id/edit', to: 'watches#edit', as: 'edit_watch'
   delete 'watches/:id', to: 'watches#destroy'
 
-
   get 'my_reviews', to: 'reviews#dashboard', as: 'my_reviews'
   get    'watches/:watch_id/reviews/new',     to: 'reviews#new',    as: 'new_watch_review'
   post   'watches/:watch_id/reviews',         to: 'reviews#create', as: 'watch_reviews'
-  get    'watches/:watch_id/reviews/:id/edit', to: 'reviews#edit',   as: 'edit_watch_review'
+  get    'watches/:watch_id/reviews/:id/edit', to: 'reviews#edit', as: 'edit_watch_review'
   patch  'watches/:watch_id/reviews/:id',     to: 'reviews#update', as: 'watch_review'
   delete 'watches/:watch_id/reviews/:id',     to: 'reviews#destroy'
-
 
   get 'favorites', to: 'favorites#index', as: :favorites
   post 'favorites', to: 'favorites#create'
   delete 'favorites/:id', to: 'favorites#destroy', as: :favorite
-  
 
   # contests
   get 'contests', to: 'contests#index', as: 'contests'
@@ -48,7 +45,10 @@ Rails.application.routes.draw do
   # contest submissions
   get 'contests/:id/submission', to: 'contest_submissions#show', as: 'contest_submission'
   post 'contests/:id/submission', to: 'contest_submissions#create'
+  patch 'contests/:id/submission', to: 'contest_submissions#update'
   get 'contests/:id/new', to: 'contest_submissions#new', as: 'new_contest_submission'
+  get 'contests/:id/submission/edit', to: 'contest_submissions#edit', as: 'edit_contest_submission'
+  delete 'contests/:id/submission', to: 'contest_submissions#destroy'
 
   # user cart
   get 'cart', to: 'cart#show', as: 'cart'

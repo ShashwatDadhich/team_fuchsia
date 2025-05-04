@@ -328,6 +328,23 @@ billing_address2 = Address.create!(
   payment_info:  payment_info2
 )
 
+# orders
+order1 = Order.create!(
+  user_profile:    customer_profile_1,
+  order_status:    'confirmed',
+  payment_info_id: payment_info1.id,
+  address_id:      user_address1.id,
+  order_date:      '2025-04-30',
+  total_amount:    watch_1.price
+)
+
+order_item1_1 = OrderItem.create!(
+  watch_id:          watch_1.id,
+  price_at_purchase: watch_1.price,
+  quantity:          1,
+  order:             order1
+)
+
 # contests
 contest1 = Contest.create!(
   title:       'Straw Hat Showdown',
@@ -337,7 +354,7 @@ contest1 = Contest.create!(
                    for their next purchase!\n\n
                    To enter, you must be 18 years of age or older and have purchased at least one One Piece Timepiece.",
   start_date:  '2025-01-01 00:00:00',
-  end_date:    '2025-05-31 23:59:00'
+  end_date:    '2025-05-01 23:59:00'
 )
 
 contest2 = Contest.create!(

@@ -15,11 +15,33 @@ class ContestSubmissionsController < ApplicationController
     if @user_profile.orders.empty?
       flash[:error] = 'You must make at least one order before you can participate in a contest'
       redirect_to contest_url(@contest)
+    elsif @contest.end_date < DateTime.now
+      flash[:error] = 'The Submission Deadline for this contest has already passed!'
+      redirect_to contest_url(@contest)
+    elsif !@contest_submission = ContestSubmission.find_by(contest_id: @contest.id, user_profile_id: @user_profile).nil?
+      flash[:error] = 'You already have a submission for this contest!'
+      redirect_to edit_contest_submission_url(@contest)
     else
       @contest_submission = ContestSubmission.new
       @contest_submission.contest = @contest
       @contest_submission.user_profile = @user_profile
       render :new
+    end
+  end
+
+  def edit
+    @contest = Contest.find(params[:id])
+    @user_profile = current_user.user_profile
+    @contest_submission = ContestSubmission.find_by(contest_id: @contest.id, user_profile_id: @user_profile)
+
+    if @contest_submission.nil?
+      flash[:error] = 'You must a submission first'
+      redirect_to contest_url(@contest)
+    elsif @contest.end_date < DateTime.now
+      flash[:error] = 'The Submission Deadline for this contest has already passed!'
+      redirect_to contest_submission_url(@contest)
+    else
+      render :edit
     end
   end
 
@@ -36,5 +58,30 @@ class ContestSubmissionsController < ApplicationController
       flash.now[:error] = 'Unable to submit entry'
       render :new, status: :unprocessable_entity
     end
+  end
+
+  def update
+    @contest = Contest.find(params[:id])
+    @user_profile = current_user.user_profile
+    @contest_submission = ContestSubmission.find_by(contest_id: @contest.id, user_profile_id: @user_profile)
+    updated_params = params.require(:contest_submission).permit(:caption, :figure_image)
+    submission = ContestSubmission.create(updated_params)
+    if submission.figure_image.attached? && @contest_submission.update(updated_params)
+      flash[:success] = 'Successfully updated contest entry!'
+      redirect_to contest_submission_url(@contest)
+    else
+      flash.now[:error] = 'Unable to update entry'
+      render :edit, status: :unprocessable_entity
+
+    end
+  end
+
+  def destroy
+    @contest = Contest.find(params[:id])
+    @user_profile = current_user.user_profile
+    @contest_submission = ContestSubmission.find_by(contest_id: @contest.id, user_profile_id: @user_profile)
+    @contest_submission.destroy
+    flash[:success] = 'Contest Sumission successfully deleted'
+    redirect_to contest_url(@contest)
   end
 end
