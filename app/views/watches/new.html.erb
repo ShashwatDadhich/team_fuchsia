@@ -13,7 +13,7 @@
   <%= form.file_field :figure_image %>
   <%= form.check_box :illuminated %>
   <%= form.check_box :logo_featured %>
-  <%= form.collection_check_boxes :characters, Character.all, :name, :name%>
+  <%= form.collection_check_boxes :characters, Character.all, :this_character, :name, include_hidden: false%>
   <%= form.submit class: 'btn btn-primary my-3' %>
 <% end %>
 

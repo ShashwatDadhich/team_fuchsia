@@ -67,7 +67,7 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
           illuminated:        false,
           logo_featured:      true,
           version_featured:   'Anime',
-          characters:         [characters(:one).name]
+          character_ids:      [characters(:one).id]
         }
       }
     end
@@ -95,7 +95,7 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
           illuminated:        nil,
           logo_featured:      nil,
           version_featured:   'anime',
-          characters:         ['', '']
+          character_ids:      [characters(:one).id]
         }
       }
     end
@@ -147,7 +147,7 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
           illuminated:        false,
           logo_featured:      true,
           version_featured:   'Anime',
-          characters:         [characters(:one).name]
+          character_ids:      [characters(:two).id]
         }
       }
     end
@@ -176,7 +176,7 @@ class WatchesControllerTest < ActionDispatch::IntegrationTest
           illuminated:        nil,
           logo_featured:      nil,
           version_featured:   'anime',
-          characters:         ['', '']
+          character_ids:      []
         }
       }
     end

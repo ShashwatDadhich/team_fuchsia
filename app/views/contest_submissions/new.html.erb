@@ -1,0 +1,12 @@
+<h1>New Submission for <%= @contest_submission.contest.title %></h1>
+
+<%= bootstrap_form_with model: @contest_submission, url: contest_submission_path(@contest), method: :post, data: { turbo: false } do |form| %>
+  <%= form.text_field :caption %>
+  <%= form.file_field :figure_image %>
+  
+  <%= form.submit class: 'btn btn-primary my-3' %>
+<% end %>
+
+<p>
+  <%= link_to 'Back to Contest', contest_path(@contest), class:'btn btn-secondary'%>
+</p>

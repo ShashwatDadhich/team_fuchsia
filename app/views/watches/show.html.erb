@@ -18,6 +18,13 @@
       <% end %>
 
 
+    <li><strong>Characters Featured:</strong><% @watch.characters.each do |c|  %>
+          <% if @watch.characters.last != c%>
+            <%= c.name + ', ' %>
+          <%else%>
+            <%= c.name %>
+        <% end %>
+      <% end %> </li>
   </ul>
 </div>
 

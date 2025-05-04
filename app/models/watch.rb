@@ -53,10 +53,12 @@ class Watch < ApplicationRecord
   )
 
   has_many :characters, through: :watch_characters
-  has_many :reviews
+  accepts_nested_attributes_for :characters
+
   has_many :favorites, dependent: :destroy
   has_many :favorited_by_users, through: :favorites, source: :user
   has_many :cart_items
+  has_many :reviews, dependent: :destroy
 
   def self.ransackable_attributes(auth_object = nil)
     [
@@ -75,6 +77,14 @@ class Watch < ApplicationRecord
   end
   
   
+
+  def character_ids
+    ids = []
+    characters.each do |c|
+      ids.append(c.id)
+    end
+    ids
+  end
 end
 
 
