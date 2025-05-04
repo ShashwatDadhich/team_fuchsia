@@ -1,0 +1,69 @@
+<h2 class="mb-4">📝 My Reviews</h2>
+
+<% if @reviews.any? %>
+  <div class="review-list mb-5">
+  <% @reviews.each do |review| %>
+    <div class="card mb-3 p-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h5><%= review.watch.name %></h5>
+          <p><strong>Rating:</strong> <%= review.rating %> ⭐</p>
+          <p><strong>Comment:</strong> <%= review.comment %></p>
+        </div>
+        <div class="d-flex justify-content-end gap-2 mt-2">
+            <%= link_to "Edit", edit_watch_review_path(review.watch, review), class: "btn btn-outline-primary btn-sm" %>
+            <%= button_to "Delete", watch_review_path(review.watch, review), method: :delete,
+                    class: "btn btn-outline-danger btn-sm", form: { class: "inline-form" } %>
+        </div>
+
+      </div>
+    </div>
+  <% end %>
+</div>
+<% else %>
+  <p>You haven’t written any reviews yet.</p>
+<% end %>
+
+<hr>
+
+<h3 class="mt-5">🆕 Watches You Haven’t Reviewed Yet</h3>
+
+<% if @unreviewed_watches.any? %>
+  <% @unreviewed_watches.each do |entry| %>
+    <% watch = entry[:watch] %>
+    <% order = entry[:order] %>
+
+    <div class="card mb-3 p-3 d-flex flex-row align-items-center">
+      <div class="me-3">
+        <%= image_tag watch.figure_image.attached? ? url_for(watch.figure_image) : 'https://via.placeholder.com/100', size: "100x100", class: "img-thumbnail" %>
+      </div>
+      <div class="flex-grow-1">
+        <h5><%= watch.name %></h5>
+        <p><strong>Price:</strong> $<%= number_with_precision(watch.price, precision: 2) %></p>
+        <p><strong>Ordered on:</strong> <%= order.created_at.strftime("%B %d, %Y") %></p>
+      </div>
+      <div>
+        <%= link_to "Write Review", new_watch_review_path(watch, order_id: order.id), class: "btn btn-primary btn-sm" %>
+      </div>
+    </div>
+  <% end %>
+<% else %>
+  <p>You're all caught up with reviews!</p>
+<% end %>
+
+
+
+
+<style>
+.inline-form {
+  display: inline;
+  margin: 0;
+}
+</style>
+
+
+
+
+
+
+

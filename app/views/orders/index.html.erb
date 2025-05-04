@@ -1,0 +1,47 @@
+<%# ...existing code... %>
+<div style="max-width: 800px; margin: 40px auto; font-family: Arial, sans-serif;">
+  <h1 style="text-align: center; color: #4A90E2;">My Orders</h1>
+  <% if @orders.present? %>
+    <div style="margin-top: 30px;">
+      <% @orders.each do |order| %>
+        <div style="display: flex; align-items: flex-start; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 24px; border-radius: 8px; padding: 18px;">
+          <%# Thumbnail %>
+          <div style="flex: 0 0 80px; margin-right: 24px;">
+            <% if order.order_items.first && order.order_items.first.watch.figure_image.present? %>
+              <%= link_to image_tag(order.order_items.first.watch.figure_image, alt: "Product Image", style: "width: 70px; height: 70px; object-fit: contain; border: 1px solid #eee; border-radius: 4px; background: #fafafa;"), order_path(order) %>
+            <% else %>
+              <%= link_to image_tag("placeholder.png", alt: "No Image", style: "width: 70px; height: 70px; object-fit: contain; border: 1px solid #eee; border-radius: 4px; background: #fafafa;"), order_path(order) %>
+            <% end %>
+          </div>
+          <%# Order Info %>
+          <div style="flex: 1;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-size: 16px; font-weight: bold;">
+                  <%= link_to "Order ##{order.id}", order_path(order), style: "color: #4A90E2; text-decoration: none;" %>
+                </div>
+                <div style="margin-top: 6px; color: #555;">
+                  <span>Placed on: <%= order.created_at.strftime("%b %d, %Y") %></span>
+                  &nbsp;|&nbsp;
+                  <span>Delivery by: <%= (order.created_at + 10.days).strftime("%b %d, %Y") %></span>
+                </div>
+                <div style="margin-top: 6px; color: #888;">
+                  Status: <%= order.order_status.titleize %>
+                </div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 15px; color: #222;">
+                  Total: $<%= number_to_currency(order.total_amount, unit: "", precision: 2) %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div style="text-align: center; margin-top: 50px; color: #888;">
+      <p>You have not placed any orders yet.</p>
+    </div>
+  <% end %>
+</div>

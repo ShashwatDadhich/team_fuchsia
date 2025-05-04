@@ -10,7 +10,9 @@
 #  updated_at :datetime         not null
 #
 one:
-  name: MyString
+  name: Zoro
+
 
 two:
-  name: MyString
+  name: Nami
+  

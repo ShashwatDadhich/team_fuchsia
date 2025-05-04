@@ -7,13 +7,13 @@
 #  description        :text
 #  display            :string
 #  illuminated        :boolean
-#  image_url          :string
 #  inventory_quantity :integer
 #  logo_featured      :boolean
 #  movement           :string
 #  name               :string
 #  price              :decimal(, )
 #  strap_type         :string
+#  version_featured   :string
 #  created_at         :datetime         not null
 #  updated_at         :datetime         not null
 #

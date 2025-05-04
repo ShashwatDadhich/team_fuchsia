@@ -9,11 +9,56 @@ Rails.application.routes.draw do
   get 'up' => 'rails/health#show', as: :rails_health_check
 
   # Defines the root path route ("/")
-  root to: redirect('watches')
+  root to: redirect('home')
+
+  get 'home', to: 'watches#home', as: 'home'
+
   get 'watches', to: 'watches#index', as: 'watches'
   post 'watches', to: 'watches#create'
   get 'watches/new', to: 'watches#new', as: 'new_watch'
+  get 'watches/browse', to: 'watches#browse', as: 'browse_watches'
+  # get 'watches/cart', to: 'watches#cart', as: 'cart'
   get 'watches/:id', to: 'watches#show', as: 'watch'
   patch 'watches/:id', to: 'watches#update'
   get 'watches/:id/edit', to: 'watches#edit', as: 'edit_watch'
+  delete 'watches/:id', to: 'watches#destroy'
+
+
+  get 'my_reviews', to: 'reviews#dashboard', as: 'my_reviews'
+  get    'watches/:watch_id/reviews/new',     to: 'reviews#new',    as: 'new_watch_review'
+  post   'watches/:watch_id/reviews',         to: 'reviews#create', as: 'watch_reviews'
+  get    'watches/:watch_id/reviews/:id/edit', to: 'reviews#edit',   as: 'edit_watch_review'
+  patch  'watches/:watch_id/reviews/:id',     to: 'reviews#update', as: 'watch_review'
+  delete 'watches/:watch_id/reviews/:id',     to: 'reviews#destroy'
+
+
+  get 'favorites', to: 'favorites#index', as: :favorites
+  post 'favorites', to: 'favorites#create'
+  delete 'favorites/:id', to: 'favorites#destroy', as: :favorite
+  
+
+  get 'contests', to: 'contests#index', as: 'contests'
+  post 'contests', to: 'contests#create'
+  get 'contests/new', to: 'contests#new', as: 'new_contest'
+  get 'contests/:id', to: 'contests#show', as: 'contest'
+  patch 'contests/:id', to: 'contests#update'
+  get 'contests/:id/edit', to: 'contests#edit', as: 'edit_contest'
+
+  # user cart
+  get 'cart', to: 'cart#show', as: 'cart'
+  post 'cart/:item_id', to: 'cart#add', as: 'add_to_cart'
+  delete 'cart/:item_id', to: 'cart#remove', as: 'remove_from_cart'
+  patch 'cart/:item_id', to: 'cart#update', as: 'update_cart'
+
+  # checkout
+  get 'checkout-address', to: 'checkout#address', as: 'checkout_address'
+  post 'checkout-address', to: 'checkout#set_address'
+  get 'checkout-payment/:order_id', to: 'checkout#payment', as: 'checkout_payment'
+  post 'checkout-payment/:order_id', to: 'checkout#process_payment'
+  get 'order-confirmation/:order_id', to: 'checkout#confirm_order', as: 'order_confirmation'
+  post 'order-confirmation/:order_id', to: 'checkout#confirm_order'
+
+  # orders
+  get 'orders', to: 'orders#index', as: 'orders'
+  get 'orders/:id', to: 'orders#show', as: 'order'
 end

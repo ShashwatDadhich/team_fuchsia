@@ -1,15 +1,24 @@
 # frozen_string_literal: true
 
 class WatchesController < ApplicationController
-  before_action :authenticate_user!, except: %i[index show]
-  before_action :require_admin, except: %i[index show]
+  before_action :authenticate_user!, except: %i[index show home]
+  before_action :require_admin, except: %i[index show home]
 
   def index
-    render :index
+    @q = Watch.ransack(params[:q])
+    @q.sorts = 'name asc' if @q.sorts.empty? # default sort
+    @watches = @q.result(distinct: true)
+  end
+
+  def home
+    @watches = Watch.all
+    @carousel_images = (1..8).map { |n| "carousel/#{n}.jpg" }
+    @current_image_index = (params[:image_index] || 0).to_i % @carousel_images.length
+    render :home
   end
 
   def show
-    redirect_to watches_url
+    @watch = Watch.find(params[:id])
   end
 
   def new
@@ -24,7 +33,7 @@ class WatchesController < ApplicationController
 
   def create
     @watch = Watch.new(params.require(:watch).permit(:name, :description, :color, :price, :inventory_quantity, :display,
-                                                     :movement, :strap_type, :illuminated, :logo_featured))
+                                                     :movement, :strap_type, :figure_image, :illuminated, :logo_featured, :version_featured))
     character_names = params.require(:watch).require(:characters)
     character = []
     character_names.each do |c|
@@ -44,8 +53,7 @@ class WatchesController < ApplicationController
   def update
     @watch = Watch.find(params[:id])
     if @watch.update(params.require(:watch).permit(:name, :description, :color, :price, :inventory_quantity, :display,
-                                                   :movement, :strap_type, :illuminated, :logo_featured))
-
+                                                   :movement, :strap_type, :figure_image, :illuminated, :logo_featured))
       @watch.characters.clear
       character_names = params.require(:watch).require(:characters)
       character = []
@@ -54,11 +62,18 @@ class WatchesController < ApplicationController
       end
       @watch.characters << character
       flash[:success] = 'Watch successfully Updated!'
-      redirect_to watches_url
+      redirect_to watch_url(@watch)
     else
       flash.now[:error] = 'Unable to update watch'
       render :edit, status: :unprocessable_entity
     end
+  end
+
+  def destroy
+    @watch = Watch.find(params[:id])
+    @watch.destroy
+    flash[:success] = 'Watch successfully removed'
+    redirect_to watches_url
   end
 
   def require_admin

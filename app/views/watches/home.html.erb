@@ -1,0 +1,27 @@
+<div class="home-page text-center">
+
+  <!-- Featured Watches Header -->
+  <h2 class="featured-header">Featured One Piece Time Pieces</h2>
+
+  <!-- Carousel Images -->
+
+<div id="carousel" class="carousel slide">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <%= image_tag @carousel_images[0], class:'h-100 d-block mx-auto', style: 'max-height: 24rem;' %>
+    </div>
+    <% @carousel_images.each do |i|%>
+      <div class="carousel-item">
+        <%= image_tag i, class:'h-100 d-block mx-auto', style: 'max-height: 24rem;'%>
+    </div>
+    <%end%>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+    <span class="emoji"> ⬅️</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+    <span class="emoji">➡️</span>
+  </button>
+</div>

@@ -1,0 +1,37 @@
+<h1>Cosplay Contests</h1>
+<div class="table-responsive">
+  <table class="table table-hover">
+
+    <thead class="table-primary">
+      <tr>
+        <th>Name</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @contests.each do |contest| %>
+        <tr>
+          <td><%= contest.title %></td>
+          <td><%= contest.start_date %></td>
+          <td><%= contest.end_date %></td>
+          <td class="text-nowrap">
+            <%= link_to 'See Details', contest_path(contest) %> |
+            <%if !current_user.nil? && current_user.admin?%>
+              <%= link_to 'Edit Contest', edit_contest_path(contest) %>
+            <%end%>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+
+  </table>
+</div>
+
+<p>
+    <%if !current_user.nil? && current_user.admin?%>
+        <%=link_to 'Create Contest', new_contest_path, class: 'btn btn-primary' %>
+    <%end%>
+</p>

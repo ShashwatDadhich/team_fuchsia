@@ -44,7 +44,7 @@ gem 'tzinfo-data', platforms: %i[windows jruby]
 gem 'bootsnap', require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-# gem "image_processing", "~> 1.2"
+gem 'image_processing', '~> 1.2'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -115,3 +115,8 @@ gem 'rubocop-rspec_rails', require: false, group: %i[development test]
 # Lint your ERB or HTML files
 gem 'erb_lint', require: false, group: %i[development test]
 gem 'htmlbeautifier', require: false, group: %i[development test]
+
+# Ransack is a Ruby library for building search engines and sort
+gem 'ransack'
+
+gem 'simplecov', require: false, group: :test

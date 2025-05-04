@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+# == Schema Information
+#
+# Table name: contests
+#
+#  id          :bigint           not null, primary key
+#  description :text
+#  end_date    :datetime
+#  start_date  :datetime
+#  title       :string
+#  created_at  :datetime         not null
+#  updated_at  :datetime         not null
+#
+one:
+  title: MyString
+  description: MyText
+  start_date: 2025-04-16 11:18:24
+  end_date: 2025-04-16 11:18:24
+
+two:
+  title: MyString
+  description: MyText
+  start_date: 2025-04-16 11:18:24
+  end_date: 2025-04-16 11:18:24
