@@ -29,25 +29,25 @@ customer_user_2 = User.create!(
 )
 
 # user profiles
-customer_profile_1 = UserProfile.create!(
-  first_name:   'James',
-  last_name:    'Smith',
-  phone_number: '901123456',
-  user_id:      customer_user_1.id
-)
-
-customer_profile_2 = UserProfile.create!(
-  first_name:   'Sarah',
-  last_name:    'Brown',
-  phone_number: '7319876543',
-  user_id:      customer_user_2.id
-)
-
-admin_profile = UserProfile.create!(
+admin_profile = admin_user.user_profile
+admin_profile.update!(
   first_name:   'Admin',
   last_name:    'User',
-  phone_number: '1234567890',
-  user_id:      admin_user.id
+  phone_number: '1234567890'
+)
+
+customer_profile_1 = customer_user_1.user_profile
+customer_profile_1.update!(
+  first_name:   'James',
+  last_name:    'Smith',
+  phone_number: '901123456'
+)
+
+customer_profile_2 = customer_user_2.user_profile
+customer_profile_2.update!(
+  first_name:   'Sarah',
+  last_name:    'Brown',
+  phone_number: '7319876543'
 )
 
 sanji = Character.create!(

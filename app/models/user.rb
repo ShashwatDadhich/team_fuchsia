@@ -37,5 +37,11 @@ class User < ApplicationRecord
   has_many( :favorite_watches, through: :favorites, source: :watch)
   
 
+  after_create :create_user_profile_record
 
+  private
+
+  def create_user_profile_record
+    create_user_profile!(first_name: '', last_name: '', phone_number: '')
+  end
 end

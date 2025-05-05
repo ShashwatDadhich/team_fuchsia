@@ -20,6 +20,7 @@
             <li><a class="dropdown-item", style= "dropdown-item-padding-y = .5rem;">
               <% if user_signed_in? %>
                 <%= link_to 'My Orders', orders_path, class: "nav-link #{active_class(orders_path)} nav-link" %>
+                <%= link_to 'My Profile', profile_path, class: "nav-link #{active_class(profile_path)} nav-link" %>
                 <%= link_to "#{current_user.email}", edit_user_registration_path,
                         class: "nav-link #{active_class(edit_user_registration_path)} nav-link" %>
               <%else%>
