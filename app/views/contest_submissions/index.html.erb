@@ -5,7 +5,7 @@
     <% @submissions.each do |sub| %>
       <div class="contest-sub-card">
         <div class="text-center">
-          <%= sub.user_profile.user.email %>
+          <%= sub.user_profile.user.email%>: <%= sub.user_profile.first_name %>
         </div>
         <% if sub.figure_image.attached?%>
           <%= image_tag sub.figure_image, class: 'contest-sub-image'  %>
@@ -14,7 +14,10 @@
           <%= sub.caption %>
         </div>
          <div class="text-center">
-          <%= button_to 'Select as Winner', nil, method: nil, data: {turbo_confirm: 'Are you sure?'}, class: "details-button"  %>
+          <%if !@contest.contest_submissions.any? {|sub| sub.is_winner == true}%>
+            <%= button_to 'Select as Winner', winning_submission_path(@contest), method: :post, 
+                data: {turbo_confirm: 'Are you sure?'}, params: {contest_submission_id: sub.id}, class: "details-button"  %>
+          <%end%>
         </div>
       </div>
     <% end %>
@@ -25,4 +28,4 @@
   </div>
 <% end %>
 
-<p> <%=link_to 'Back to Contests', contests_path, class: "details-button" %></p>
+<p> <%=link_to 'Back to Contest', contest_path(@contest), class: "details-button" %></p>

@@ -93,6 +93,29 @@ class ContestSubmissionsController < ApplicationController
     redirect_to contest_url(@contest)
   end
 
+  def select_winner
+    @contest = Contest.find(params[:id])
+    if ContestSubmission.find_by(contest: @contest, is_winner: true).nil?
+      @winning_submission = ContestSubmission.find(params[:contest_submission_id])
+      @winning_submission.is_winner = true
+      @submissions = @contest.contest_submissions
+      begin
+        @submissions.each do |sub|
+          sub.is_winner = sub == @winning_submission
+          sub.save
+        end
+        flash[:success] = 'Winner Successfully Chosen!'
+        redirect_to contest_url(@contest)
+      rescue StandardError => e
+        flash.now[:error] = "Something went Wrong: #{e}"
+        render :index
+      end
+    else
+      flash[:error] = 'There is already a Winner for this contest!'
+      redirect_to contest_url(@contest)
+    end
+  end
+
   def require_admin
     return unless current_user.nil? || !current_user.admin?
 
