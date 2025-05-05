@@ -1,7 +1,9 @@
 <h1>Submission for <%= @contest_submission.contest.title %></h1>
 
 <p>
-<%= image_tag @contest_submission.figure_image, class: 'h-100 d-block mx-auto', style: 'max-height: 24rem;' %>
+    <% if @contest_submission.figure_image.attached?%>
+        <%= image_tag @contest_submission.figure_image, class: 'h-100 d-block mx-auto', style: 'max-height: 24rem;' %>
+    <% end %>
 </p>
 <h3 style="text-align:center"><%= @contest_submission.caption %></h3>
 
