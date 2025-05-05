@@ -1,60 +1,74 @@
 <div style="display: flex; min-height: 100vh;">
+
   <!-- Sidebar -->
-  <aside style="width: 200px; background: #f4f4f4; padding: 20px;">
+  <aside style="width: 200px; background-color: #f8f9fa; padding: 20px; border-right: 1px solid #dee2e6;">
     <nav>
-      <ul style="list-style: none; padding: 0;">
-        <li><a href="#profile">User Profile</a></li>
-        <li><a href="#addresses">Addresses</a></li>
+      <ul style="list-style-type: none; padding: 0; margin: 0;">
+        <li style="margin-bottom: 10px;"><a href="#profile">User Profile</a></li>
+        <li style="margin-bottom: 10px;"><a href="#addresses">Addresses</a></li>
         <li><a href="#payments">Payments</a></li>
       </ul>
     </nav>
   </aside>
 
-  <!-- Main Content -->
   <main style="flex-grow: 1; padding: 20px;">
 
     <!-- User Profile Section -->
-   <section id="profile">
-  <h2>User Profile</h2>
+    <section id="profile" style="margin-bottom: 40px;">
+      <h2>User Profile</h2>
 
-  <%= form_with model: @user_profile, url: profile_path, method: :patch, local: true, id: 'user-profile-form' do |f| %>
-    <div>
-      <%= f.label :first_name %><br>
-      <%= f.text_field :first_name %>
-    </div>
-    <div>
-      <%= f.label :last_name %><br>
-      <%= f.text_field :last_name %>
-    </div>
-    <div>
-      <%= f.label :phone_number %><br>
-      <%= f.text_field :phone_number %>
-    </div>
+      <%= form_with model: @user_profile, url: profile_path, method: :patch, local: true, id: 'user-profile-form' do |f| %>
+        <div style="margin-bottom: 15px;">
+          <%= f.label :first_name %><br>
+          <%= f.text_field :first_name, style: "width: 100%; padding: 6px;" %>
+        </div>
+        <div style="margin-bottom: 15px;">
+          <%= f.label :last_name %><br>
+          <%= f.text_field :last_name, style: "width: 100%; padding: 6px;" %>
+        </div>
+        <div style="margin-bottom: 15px;">
+          <%= f.label :phone_number %><br>
+          <%= f.text_field :phone_number, style: "width: 100%; padding: 6px;" %>
+        </div>
 
-    <div style="margin-top: 15px;">
-      <%= f.submit 'Update', disabled: true, id: 'update-button' %>
+        <div style="margin-top: 20px;">
+          <%= f.submit 'Update', disabled: true, id: 'update-button', style: "padding: 6px 12px;" %>
+        </div>
+      <% end %>
+
+     <div style="margin-top: 15px;">
+      <%= button_to 'Delete User',
+            delete_profile_path,
+            method: :delete,
+            data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' },
+            style: "background-color: white; color: #b91c1c; border: 1px solid #fca5a5; padding: 6px 12px; font-size: 14px; cursor: pointer; transition: background-color 0.2s, color 0.2s;" %>
     </div>
-  <% end %>
+    </section>
 
-  <!-- ✅ Separate form to delete user -->
-  <div style="margin-top: 10px;">
-    <%= button_to 'Delete User', delete_profile_path,  method: :delete, data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' } %>
-  </div>
-</section>
-
-    <hr>
+    <hr style="margin: 40px 0;">
 
     <!-- Address Section -->
-    <section id="addresses">
+    <section id="addresses" style="margin-bottom: 40px;">
       <h2>Addresses</h2>
 
       <% if @addresses.any? %>
         <% @addresses.each do |address| %>
-          <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+          <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 15px;">
             <p><strong>Address:</strong> <%= address.address_line1 %>, <%= address.address_line2 %></p>
             <p><%= address.city %>, <%= address.state %>, <%= address.zip %>, <%= address.country %></p>
-            <%= link_to 'Edit', profile_path %> |
-            <%= button_to 'Delete', destroy_address_path(address.id), method: :delete, data: { turbo_method: :delete, turbo_confirm: 'Delete this address?' } %>
+           <div style="margin-top: 10px;">
+              <span style="margin-right: 10px;">
+                <%= link_to 'Edit', profile_path %>
+              </span>
+              <span>
+                <%= button_to 'Delete',
+                destroy_address_path(address.id),
+                method: :delete,
+                data: { turbo_method: :delete, turbo_confirm: 'Delete this address?' },
+                form: { style: "display: inline;" },
+                style: "background-color: white; color: #cc0000; border: 1px solid #cc0000; padding: 5px 10px; font-size: 14px; cursor: pointer; transition: background-color 0.2s, color 0.2s;" %>
+              </span>
+            </div>
           </div>
         <% end %>
       <% else %>
@@ -62,7 +76,7 @@
       <% end %>
     </section>
 
-    <hr>
+    <hr style="margin: 40px 0;">
 
     <!-- Payment Section -->
     <section id="payments">
@@ -70,10 +84,14 @@
 
       <% if @payment_methods.any? %>
         <% @payment_methods.each do |payment| %>
-          <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+          <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 15px;">
             <p><strong>Card:</strong> <%= payment.card_type %> ****<%= payment.card_number[-4..] %></p>
             <p><strong>Expiry:</strong> <%= payment.expiry_date.strftime('%m/%Y') %></p>
-            <%= button_to 'Delete', destroy_payment_method_path(payment_id: payment.id), method: :delete, data: { turbo_method: :delete, turbo_confirm: 'Delete this payment method?' } %>
+           <%= button_to 'Delete',
+            destroy_payment_method_path(payment_id: payment.id),
+            method: :delete,
+            data: { turbo_method: :delete, turbo_confirm: 'Delete this payment method?' },
+            style: "background-color: white; color: #b91c1c; border: 1px solid #fca5a5; padding: 5px 10px; font-size: 14px; cursor: pointer; transition: background-color 0.2s, color 0.2s;" %>
           </div>
         <% end %>
       <% else %>
