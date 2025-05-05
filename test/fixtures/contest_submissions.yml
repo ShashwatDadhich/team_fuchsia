@@ -24,11 +24,12 @@
 #  fk_rails_...  (user_profile_id => user_profiles.id)
 #
 one:
-  caption: MyString
+  caption: Submission One!
   submission_date: 2025-04-30 09:25:55
-  is_winner: false
+  user_profile: one
 
 two:
-  caption: MyString
+  caption: Submission Two!
   submission_date: 2025-04-30 09:25:55
-  is_winner: false
+  user_profile: two
+
