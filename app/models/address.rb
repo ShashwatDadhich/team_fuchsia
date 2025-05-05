@@ -50,4 +50,5 @@ class Address < ApplicationRecord
     inverse_of:  :address,
     dependent:   :destroy
   )
+  validates :address_line1, :city, :state, :zip, :country, presence: true
 end

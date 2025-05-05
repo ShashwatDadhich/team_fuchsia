@@ -67,4 +67,5 @@ class UserProfile < ApplicationRecord
     inverse_of:  :user_profile,
     dependent:   :destroy
   )
+  validates :user_id, presence: true
 end
