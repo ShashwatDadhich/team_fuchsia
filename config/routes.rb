@@ -73,9 +73,10 @@ Rails.application.routes.draw do
   get 'profile/edit', to: 'user_profiles#edit', as: 'edit_profile'
   patch 'profile', to: 'user_profiles#update'
   delete 'profile', to: 'user_profiles#destroy', as: 'delete_profile'
+  get 'profile/edit_address/new', to: 'user_profiles#new_address', as: 'new_address'
   get 'profile/edit_address/:address_id', to: 'user_profiles#edit_address', as: 'edit_address'
   patch 'profile/edit_address/:address_id', to: 'user_profiles#update_address', as: 'update_address'
-  # directly delete the address
   delete 'profile/edit_address/:address_id', to: 'user_profiles#destroy_address', as: 'destroy_address'
+  post 'profile/edit_address', to: 'user_profiles#create_address', as: 'create_address'
   delete 'profile/payment_method/:payment_id', to: 'user_profiles#destroy_payment_method', as: 'destroy_payment_method'
 end

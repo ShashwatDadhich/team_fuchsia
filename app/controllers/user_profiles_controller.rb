@@ -37,6 +37,37 @@ class UserProfilesController < ApplicationController
     end
   end
 
+  def new_address
+    @user = current_user
+    @user_profile = @user.user_profile
+    @address = Address.new
+
+    render 'new_address'
+  end
+
+  def create_address
+    @user = current_user
+    @user_profile = @user.user_profile
+    @address = @user_profile.addresses.build(address_params)
+
+    # check if all required fields are present
+    required_fields = %w[address_line1 city state zip country]
+    missing_fields = required_fields.select { |f| params[:address][f].blank? }
+
+    if missing_fields.any?
+      flash.now[:error] = "Missing required fields: #{missing_fields.join(', ')}"
+      render :new_address, status: :unprocessable_entity and return
+    end
+
+    if @address.save
+      flash[:success] = 'Address created successfully.'
+      redirect_to profile_path
+    else
+      flash[:error] = 'Failed to create address.'
+      render :new_address, status: :unprocessable_entity
+    end
+  end
+
   def edit_address
     @user = current_user
     @user_profile = @user.user_profile
@@ -49,13 +80,21 @@ class UserProfilesController < ApplicationController
     @user = current_user
     @user_profile = @user.user_profile
     @address = @user_profile.addresses.find(params[:address_id])
+    # check if all required fields are present
+    required_fields = %w[address_line1 city state zip country]
+    missing_fields = required_fields.select { |f| params[:address][f].blank? }
+
+    if missing_fields.any?
+      flash.now[:error] = "Missing required fields: #{missing_fields.join(', ')}"
+      render :edit_address, status: :unprocessable_entity and return
+    end
 
     if @address.update(address_params)
       flash[:success] = 'Address updated successfully.'
       redirect_to profile_path
     else
-      flash[:error] = 'Failed to update address.'
-      render :edit_address
+      flash.now[:error] = 'Failed to update address.'
+      render :edit_address, status: :unprocessable_entity and return
     end
   end
 

@@ -58,7 +58,10 @@
             <p><%= address.city %>, <%= address.state %>, <%= address.zip %>, <%= address.country %></p>
            <div style="margin-top: 10px;">
               <span style="margin-right: 10px;">
-                <%= link_to 'Edit', profile_path %>
+                <%= link_to 'Edit', edit_address_path(address.id) %>
+              </span>
+              <span style="margin-right: 10px;">
+                <%= link_to 'New', new_address_path %>
               </span>
               <span>
                 <%= button_to 'Delete',
