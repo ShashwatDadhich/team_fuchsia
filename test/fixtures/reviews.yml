@@ -32,9 +32,13 @@ one:
   body: MyText
   user: one
   watch: one
+  order: one
+  rating: 5
 
 two:
   title: MyString
   body: MyText
   user: two
   watch: two
+  order: two
+  rating: 5
