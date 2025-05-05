@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2025_04_30_143826) do
+ActiveRecord::Schema[7.1].define(version: 2025_05_05_125127) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -102,11 +102,11 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_30_143826) do
   end
 
   create_table "favorites", force: :cascade do |t|
-    t.bigint "user_id", null: false
     t.bigint "watch_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["user_id"], name: "index_favorites_on_user_id"
+    t.bigint "user_profile_id"
+    t.index ["user_profile_id"], name: "index_favorites_on_user_profile_id"
     t.index ["watch_id"], name: "index_favorites_on_watch_id"
   end
 
@@ -149,13 +149,13 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_30_143826) do
   create_table "reviews", force: :cascade do |t|
     t.string "title"
     t.text "body"
-    t.bigint "user_id", null: false
     t.bigint "watch_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "rating"
     t.text "comment"
-    t.index ["user_id"], name: "index_reviews_on_user_id"
+    t.bigint "user_profile_id"
+    t.index ["user_profile_id"], name: "index_reviews_on_user_profile_id"
     t.index ["watch_id"], name: "index_reviews_on_watch_id"
   end
 
@@ -216,7 +216,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_30_143826) do
   add_foreign_key "carts", "user_profiles"
   add_foreign_key "contest_submissions", "contests"
   add_foreign_key "contest_submissions", "user_profiles"
-  add_foreign_key "favorites", "users"
+  add_foreign_key "favorites", "user_profiles"
   add_foreign_key "favorites", "watches"
   add_foreign_key "order_items", "orders"
   add_foreign_key "order_items", "watches"
@@ -224,7 +224,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_04_30_143826) do
   add_foreign_key "orders", "payment_infos"
   add_foreign_key "orders", "user_profiles"
   add_foreign_key "payment_infos", "user_profiles"
-  add_foreign_key "reviews", "users"
+  add_foreign_key "reviews", "user_profiles"
   add_foreign_key "reviews", "watches"
   add_foreign_key "user_profiles", "users"
   add_foreign_key "watch_characters", "characters"

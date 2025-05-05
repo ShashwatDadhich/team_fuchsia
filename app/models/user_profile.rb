@@ -67,4 +67,8 @@ class UserProfile < ApplicationRecord
     inverse_of:  :user_profile,
     dependent:   :destroy
   )
+
+  has_many(:favorites, dependent: :destroy)
+  has_many(:favorite_watches, through: :favorites, source: :watch)
+  has_many(:reviews, dependent: :destroy) # maybe change this to SET NULL ?
 end
