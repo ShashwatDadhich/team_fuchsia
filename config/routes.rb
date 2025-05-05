@@ -67,4 +67,15 @@ Rails.application.routes.draw do
   # orders
   get 'orders', to: 'orders#index', as: 'orders'
   get 'orders/:id', to: 'orders#show', as: 'order'
+
+  # profile
+  get 'profile', to: 'user_profiles#show', as: 'profile'
+  get 'profile/edit', to: 'user_profiles#edit', as: 'edit_profile'
+  patch 'profile', to: 'user_profiles#update'
+  delete 'profile', to: 'user_profiles#destroy', as: 'delete_profile'
+  get 'profile/edit_address/:address_id', to: 'user_profiles#edit_address', as: 'edit_address'
+  patch 'profile/edit_address/:address_id', to: 'user_profiles#update_address', as: 'update_address'
+  # directly delete the address
+  delete 'profile/edit_address/:address_id', to: 'user_profiles#destroy_address', as: 'destroy_address'
+  delete 'profile/payment_method/:payment_id', to: 'user_profiles#destroy_payment_method', as: 'destroy_payment_method'
 end
