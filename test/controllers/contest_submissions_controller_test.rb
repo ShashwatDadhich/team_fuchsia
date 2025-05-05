@@ -63,7 +63,32 @@ class ContestSubmissionsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to edit_contest_submission_url(contest)
     assert_not_nil flash[:error]
   end
+  test 'should not get new if no orders' do
+    user = users(:three)
+    sign_in user
+    contest = contests(:one)
 
+    get new_contest_submission_url(contest)
+    assert_redirected_to contest_url(contest)
+    assert_not_nil flash[:error]
+  end
+
+  test 'should create contest submission' do # needs updating to handle images
+    user = users(:one)
+    contest = contests(:three)
+    sign_in user
+    assert_difference('ContestSubmission.count', +1) do
+      post contest_submission_url(contest), params: {
+        contest: {
+          caption:      'Caption!',
+          figure_image: '/home/anicedragon/Documents/MSCS/COMP 7012/Project/M2/work-folder/db/seeds/images/luffy-cosplay.jpg'
+        }
+      }
+      assert_response :redirect
+      assert_redirected_to contest_submission_url(contest)
+      assert_not_nil flash[:success]
+    end
+  end
   test 'should get edit' do
     user = users(:one)
     sign_in user
@@ -74,13 +99,54 @@ class ContestSubmissionsControllerTest < ActionDispatch::IntegrationTest
     assert_select 'h1', text: "Edit Submission for #{contest.title}"
   end
 
-  test 'should not get edit if contest is closed' do
-    user = users(:one)
+  test 'should not get edit if no submission' do
+    user = users(:two)
     sign_in user
-    contest = contests(:zero)
+    contest = contests(:three)
 
     get edit_contest_submission_url(contest)
     assert_redirected_to contest_url(contest)
     assert_not_nil flash[:error]
+  end
+
+  test 'should not get edit if contest is closed' do
+    user = users(:two)
+    sign_in user
+    contest = contests(:zero)
+
+    get edit_contest_submission_url(contest)
+    assert_redirected_to contest_submission_url(contest)
+    assert_not_nil flash[:error]
+  end
+
+  test 'should destroy contest submission' do
+    user = users(:one)
+    contest = contests(:one)
+
+    sign_in user
+
+    assert_difference('ContestSubmission.count', -1) do
+      delete contest_submission_url(contest)
+    end
+    assert_response :redirect
+    assert_redirected_to contest_url(contest)
+    assert_not_nil flash[:success]
+  end
+
+  test 'should select winner' do
+    admin = users(:zero)
+    sign_in admin
+    contest = contests(:one)
+    chosen_submission = contest_submissions(:one)
+
+    assert contest.contest_submissions.include?(chosen_submission)
+    post winning_submission_url(contest), params: {
+      contest_submission_id: chosen_submission.id
+    }
+    assert_response :redirect
+    assert_redirected_to contest_url(contest)
+    assert chosen_submission.is_winner?
+    assert_select 'h3', 2
+    assert_not_nil flash[:success]
   end
 end

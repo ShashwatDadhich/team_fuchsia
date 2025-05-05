@@ -23,6 +23,13 @@
 #  fk_rails_...  (contest_id => contests.id)
 #  fk_rails_...  (user_profile_id => user_profiles.id)
 #
+
+zero:
+  caption: Submission Zero!
+  submission_date: 2025-04-30 12:00:00
+  user_profile: two
+  contest: zero
+
 one:
   caption: Submission One!
   submission_date: 2025-04-30 09:25:55

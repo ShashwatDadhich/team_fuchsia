@@ -31,3 +31,6 @@ two:
   last_name: MyString
   phone_number: MyString
   user: two
+
+three:
+  user: three
