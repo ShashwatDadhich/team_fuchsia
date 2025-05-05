@@ -399,6 +399,15 @@ Review.find_or_create_by!(
   review.comment = "Absolutely loved the design and build quality!"
 end
 
+contest_submission0 = ContestSubmission.create!(
+  caption:         'First Contest! Woo!',
+  submission_date: '2025-04-11 10:00:00',
+  contest_id:      contest1.id, # luffy
+  user_profile_id: customer_profile_1.id # james
+)
+
+contest_submission0.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/luffy-cosplay.jpg')),
+                                        filename: 'luffy-cosplay.jpg')
 
 contest_submission1 = ContestSubmission.create!(
   caption:         'Ready to bounce into action!',
