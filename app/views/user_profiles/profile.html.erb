@@ -1,0 +1,112 @@
+<div style="display: flex; min-height: 100vh;">
+  <!-- Sidebar -->
+  <aside style="width: 200px; background: #f4f4f4; padding: 20px;">
+    <nav>
+      <ul style="list-style: none; padding: 0;">
+        <li><a href="#profile">User Profile</a></li>
+        <li><a href="#addresses">Addresses</a></li>
+        <li><a href="#payments">Payments</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main style="flex-grow: 1; padding: 20px;">
+
+    <!-- User Profile Section -->
+   <section id="profile">
+  <h2>User Profile</h2>
+
+  <%= form_with model: @user_profile, url: profile_path, method: :patch, local: true, id: 'user-profile-form' do |f| %>
+    <div>
+      <%= f.label :first_name %><br>
+      <%= f.text_field :first_name %>
+    </div>
+    <div>
+      <%= f.label :last_name %><br>
+      <%= f.text_field :last_name %>
+    </div>
+    <div>
+      <%= f.label :phone_number %><br>
+      <%= f.text_field :phone_number %>
+    </div>
+
+    <div style="margin-top: 15px;">
+      <%= f.submit 'Update', disabled: true, id: 'update-button' %>
+    </div>
+  <% end %>
+
+  <!-- ✅ Separate form to delete user -->
+  <div style="margin-top: 10px;">
+    <%= button_to 'Delete User', delete_profile_path,  method: :delete, data: { turbo_method: :delete, turbo_confirm: 'Are you sure?' } %>
+  </div>
+</section>
+
+    <hr>
+
+    <!-- Address Section -->
+    <section id="addresses">
+      <h2>Addresses</h2>
+
+      <% if @addresses.any? %>
+        <% @addresses.each do |address| %>
+          <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+            <p><strong>Address:</strong> <%= address.address_line1 %>, <%= address.address_line2 %></p>
+            <p><%= address.city %>, <%= address.state %>, <%= address.zip %>, <%= address.country %></p>
+            <%= link_to 'Edit', profile_path %> |
+            <%= button_to 'Delete', destroy_address_path(address.id), method: :delete, data: { turbo_method: :delete, turbo_confirm: 'Delete this address?' } %>
+          </div>
+        <% end %>
+      <% else %>
+        <p>No addresses found.</p>
+      <% end %>
+    </section>
+
+    <hr>
+
+    <!-- Payment Section -->
+    <section id="payments">
+      <h2>Payment Methods</h2>
+
+      <% if @payment_methods.any? %>
+        <% @payment_methods.each do |payment| %>
+          <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+            <p><strong>Card:</strong> <%= payment.card_type %> ****<%= payment.card_number[-4..] %></p>
+            <p><strong>Expiry:</strong> <%= payment.expiry_date.strftime('%m/%Y') %></p>
+            <%= button_to 'Delete', destroy_payment_method_path(payment_id: payment.id), method: :delete, data: { turbo_method: :delete, turbo_confirm: 'Delete this payment method?' } %>
+          </div>
+        <% end %>
+      <% else %>
+        <p>No payment methods saved.</p>
+      <% end %>
+    </section>
+
+  </main>
+</div>
+
+<!-- JS to detect form changes -->
+<script>
+  document.addEventListener('turbo:load', () => {
+    const form = document.getElementById('user-profile-form');
+    const updateBtn = document.getElementById('update-button');
+    if (!form || !updateBtn) return;
+
+    const originalValues = {};
+    for (const element of form.elements) {
+      if (element.name) {
+        originalValues[element.name] = element.value;
+      }
+    }
+
+    form.addEventListener('input', () => {
+      let changed = false;
+      for (const element of form.elements) {
+        if (element.name && element.value !== originalValues[element.name]) {
+          changed = true;
+          break;
+        }
+      }
+      updateBtn.disabled = !changed;
+    });
+  });
+</script>
