@@ -27,9 +27,11 @@ one:
   caption: Submission One!
   submission_date: 2025-04-30 09:25:55
   user_profile: one
+  contest: one
 
 two:
   caption: Submission Two!
   submission_date: 2025-04-30 09:25:55
   user_profile: two
+  contest: one
 
