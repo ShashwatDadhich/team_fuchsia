@@ -1,0 +1,28 @@
+<h1>Submissions for <%= @contest.title%></h1>
+
+<% if @submissions.present? %>
+  <div class="contest-sub-grid">
+    <% @submissions.each do |sub| %>
+      <div class="contest-sub-card">
+        <div class="text-center">
+          <%= sub.user_profile.user.email %>
+        </div>
+        <% if sub.figure_image.attached?%>
+          <%= image_tag sub.figure_image, class: 'contest-sub-image'  %>
+        <%end%>
+        <div class="text-center">
+          <%= sub.caption %>
+        </div>
+         <div class="text-center">
+          <%= button_to 'Select as Winner', nil, method: nil, data: {turbo_confirm: 'Are you sure?'}, class: "details-button"  %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="text-center mt-4">
+    <p>No Submissions for this Contest</p>
+  </div>
+<% end %>
+
+<p> <%=link_to 'Back to Contests', contests_path, class: "details-button" %></p>
