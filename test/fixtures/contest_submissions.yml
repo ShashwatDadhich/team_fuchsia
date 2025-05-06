@@ -42,3 +42,10 @@ two:
   user_profile: two
   contest: one
 
+three:
+  caption: Submission Three!
+  submission_date: 2025-04-30 09:25:55
+  user_profile: three
+  contest: zero
+  is_winner: true
+
