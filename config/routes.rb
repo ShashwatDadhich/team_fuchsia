@@ -43,6 +43,8 @@ Rails.application.routes.draw do
   get 'contests/:id/edit', to: 'contests#edit', as: 'edit_contest'
 
   # contest submissions
+  get 'contests/:id/submissions', to: 'contest_submissions#index', as: 'contest_submissions'
+  post 'contests/:id/submissions', to: 'contest_submissions#select_winner', as: 'winning_submission'
   get 'contests/:id/submission', to: 'contest_submissions#show', as: 'contest_submission'
   post 'contests/:id/submission', to: 'contest_submissions#create'
   patch 'contests/:id/submission', to: 'contest_submissions#update'
