@@ -35,7 +35,7 @@ class User < ApplicationRecord
 
   has_many( :favorites)
   has_many( :favorite_watches, through: :favorites, source: :watch)
-  has_many( :reviews)
+  
 
 
 end

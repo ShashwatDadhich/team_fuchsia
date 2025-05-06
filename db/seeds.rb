@@ -374,13 +374,15 @@ OrderItem.create!(
 
 # === One Predefined Review ===
 Review.find_or_create_by!(
-  user: customer_user_1,
+  user_profile: customer_profile_1,
   watch: watch_1,
   order: order_1
 ) do |review|
   review.rating = 5
   review.comment = "Absolutely loved the design and build quality!"
 end
+
+
 contest_submission1 = ContestSubmission.create!(
   caption:         'Ready to bounce into action!',
   submission_date: '2025-04-30 10:00:00',
