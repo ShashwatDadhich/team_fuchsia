@@ -359,11 +359,11 @@ contest1 = Contest.create!(
 
 contest2 = Contest.create!(
   title:       "''I'm gonna become the Pirate King!''",
-  description: "Stretch out you costume skills and dress up as the Straw Hat Captain Monkey D. Luffy for a chance to win
-                 30% off your next purchase!\n\n
+  description: "Stretch out your costume skills and dress up as the Straw Hat Captain Monkey D. Luffy for a chance to win
+                 30% off your next purchase!
                 To enter, you must be 18 years of age or older and have purchased at least one One Piece Timepiece.",
   start_date:  '2025-03-01 00:00:00',
-  end_date:    '2025-07-31 23:59:00'
+  end_date:    '2025-05-04 23:59:00'
 )
 contest3 = Contest.create!(
   title:       "''I'm going to be the world's greatest swordsman!''",
@@ -417,3 +417,11 @@ contest_submission1 = ContestSubmission.create!(
 )
 contest_submission1.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/luffy-cosplay.jpg')),
                                         filename: 'luffy-cosplay.jpg')
+contest_submission2 = ContestSubmission.create!(
+  caption:         'Stretching my skills!',
+  submission_date: '2025-05-1 10:00:00',
+  contest_id:      contest2.id, # luffy
+  user_profile_id: customer_profile_2.id # sarah
+)
+contest_submission2.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/luffy-cosplay2.jpg')),
+                                        filename: 'luffy-cosplay2.jpg')
