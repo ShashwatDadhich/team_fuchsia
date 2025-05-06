@@ -34,3 +34,5 @@ one:
 two: 
   email: alice@email.com
 
+three:
+  email: sarah@email.com

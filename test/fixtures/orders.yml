@@ -30,9 +30,11 @@ one:
   order_date: 2025-04-20 08:50:49
   total_amount: 9.99
   order_status: MyString
+  user_profile: one
 
 two:
   order_date: 2025-04-20 08:50:49
   total_amount: 9.99
   order_status: MyString
+  user_profile: two
 

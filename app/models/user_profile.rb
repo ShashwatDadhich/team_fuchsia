@@ -64,9 +64,10 @@ class UserProfile < ApplicationRecord
     :contest_submissions,
     class_name:  'ContestSubmission',
     foreign_key: 'user_profile_id',
-    inverse_of:  :user_profile,
+    inverse_of:  :user_profile,git
     dependent:   :destroy
   )
   has_many :reviews, dependent: :destroy
 
+  validates :user_id, presence: true
 end

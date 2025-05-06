@@ -1,0 +1,12 @@
+<h1>Edit Submission for <%= @contest_submission.contest.title %></h1>
+
+<%= bootstrap_form_with model: @contest_submission, url: contest_submission_path(@contest), method: :patch, data: { turbo: false } do |form| %>
+  <%= form.text_field :caption %>
+  <%= form.file_field :figure_image %>
+  
+  <%= form.submit class: 'details-button' %>
+<% end %>
+
+<div class="contest-detail-actions-row">
+  <%= link_to 'Back to submission', contest_submission_path(@contest), class: 'details-button'%>
+</div>

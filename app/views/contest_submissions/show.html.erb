@@ -1,11 +1,18 @@
 <h1>Submission for <%= @contest_submission.contest.title %></h1>
 
-<h2><%= @contest_submission.caption %></h2>
-
 <p>
-<%= image_tag @contest_submission.figure_image, class: 'h-100 d-block mx-auto', style: 'max-height: 24rem;' %>
+    <% if @contest_submission.figure_image.attached?%>
+        <%= image_tag @contest_submission.figure_image, class: 'h-100 d-block mx-auto', style: 'max-height: 24rem;' %>
+    <% end %>
 </p>
+<h3 style="text-align:center"><%= @contest_submission.caption %></h3>
 
- <div class="action-button">
+ <div class="contest-detail-actions-row">
     <%= link_to "Back to Contest", contest_path(@contest_submission.contest), class: "details-button" %>
+    <% if @contest_submission.contest.end_date > DateTime.now()%>
+        <%= link_to "Edit Submission", edit_contest_submission_path(@contest_submission.contest), class: "details-button" %>
+        <%= button_to "Delete Submission", contest_submission_path(@contest_submission.contest), 
+                method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "details-button btn btn-danger" %>
+    <% end %>
+</div>
 </div>
