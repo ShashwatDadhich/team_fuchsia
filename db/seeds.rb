@@ -29,25 +29,25 @@ customer_user_2 = User.create!(
 )
 
 # user profiles
-customer_profile_1 = UserProfile.create!(
-  first_name:   'James',
-  last_name:    'Smith',
-  phone_number: '901123456',
-  user_id:      customer_user_1.id
-)
-
-customer_profile_2 = UserProfile.create!(
-  first_name:   'Sarah',
-  last_name:    'Brown',
-  phone_number: '7319876543',
-  user_id:      customer_user_2.id
-)
-
-admin_profile = UserProfile.create!(
+admin_profile = admin_user.user_profile
+admin_profile.update!(
   first_name:   'Admin',
   last_name:    'User',
-  phone_number: '1234567890',
-  user_id:      admin_user.id
+  phone_number: '1234567890'
+)
+
+customer_profile_1 = customer_user_1.user_profile
+customer_profile_1.update!(
+  first_name:   'James',
+  last_name:    'Smith',
+  phone_number: '901123456'
+)
+
+customer_profile_2 = customer_user_2.user_profile
+customer_profile_2.update!(
+  first_name:   'Sarah',
+  last_name:    'Brown',
+  phone_number: '7319876543'
 )
 
 sanji = Character.create!(
@@ -359,11 +359,11 @@ contest1 = Contest.create!(
 
 contest2 = Contest.create!(
   title:       "''I'm gonna become the Pirate King!''",
-  description: "Stretch out you costume skills and dress up as the Straw Hat Captain Monkey D. Luffy for a chance to win
-                 30% off your next purchase!\n\n
+  description: "Stretch out your costume skills and dress up as the Straw Hat Captain Monkey D. Luffy for a chance to win
+                 30% off your next purchase!
                 To enter, you must be 18 years of age or older and have purchased at least one One Piece Timepiece.",
   start_date:  '2025-03-01 00:00:00',
-  end_date:    '2025-07-31 23:59:00'
+  end_date:    '2025-05-04 23:59:00'
 )
 contest3 = Contest.create!(
   title:       "''I'm going to be the world's greatest swordsman!''",
@@ -374,6 +374,16 @@ contest3 = Contest.create!(
   end_date:    '2025-08-31 23:59:00'
 )
 
+contest_submission0 = ContestSubmission.create!(
+  caption:         'First Contest! Woo!',
+  submission_date: '2025-04-11 10:00:00',
+  contest_id:      contest1.id, # luffy
+  user_profile_id: customer_profile_1.id # james
+)
+
+contest_submission0.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/luffy-cosplay.jpg')),
+                                        filename: 'luffy-cosplay.jpg')
+
 contest_submission1 = ContestSubmission.create!(
   caption:         'Ready to bounce into action!',
   submission_date: '2025-04-30 10:00:00',
@@ -382,3 +392,11 @@ contest_submission1 = ContestSubmission.create!(
 )
 contest_submission1.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/luffy-cosplay.jpg')),
                                         filename: 'luffy-cosplay.jpg')
+contest_submission2 = ContestSubmission.create!(
+  caption:         'Stretching my skills!',
+  submission_date: '2025-05-1 10:00:00',
+  contest_id:      contest2.id, # luffy
+  user_profile_id: customer_profile_2.id # sarah
+)
+contest_submission2.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/luffy-cosplay2.jpg')),
+                                        filename: 'luffy-cosplay2.jpg')

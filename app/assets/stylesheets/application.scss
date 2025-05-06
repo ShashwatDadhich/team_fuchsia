@@ -657,3 +657,40 @@ Watch details + cart + back button
   gap: 40px;
   margin-top: 30px;
 }
+
+.contest-subs-title {
+  text-align: center;
+  margin: 30px 0 20px;
+  font-size: 2em;
+}
+
+.contest-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+  gap: 30px;
+  padding: 20px;
+  justify-items: center;
+}
+
+.contest-sub-card {
+  position: relative;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 15px;
+  width: 100%;
+  max-width: 520px;
+  background-color: #fff;
+  transition: box-shadow 0.3s ease;
+  text-align: center;
+
+  &:hover {
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.contest-sub-image {
+  max-width: 480px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 8px;
+}

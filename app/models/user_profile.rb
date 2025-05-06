@@ -71,4 +71,5 @@ class UserProfile < ApplicationRecord
   has_many(:favorites, dependent: :destroy)
   has_many(:favorite_watches, through: :favorites, source: :watch)
   has_many(:reviews, dependent: :destroy) # maybe change this to SET NULL ?
+  validates :user_id, presence: true
 end

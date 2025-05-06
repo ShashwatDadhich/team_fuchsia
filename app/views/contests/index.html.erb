@@ -18,9 +18,10 @@
           <td><%= contest.start_date %></td>
           <td><%= contest.end_date %></td>
           <td class="text-nowrap">
-            <%= link_to 'See Details', contest_path(contest), class: 'details-button' %> |
+            <%= link_to 'See Details', contest_path(contest), class: 'details-button' %>
             <%if !current_user.nil? && current_user.admin?%>
-              <%= link_to 'Edit Contest', edit_contest_path(contest), class: 'details-button' %>
+             | <%= link_to 'Edit Contest', edit_contest_path(contest), class: 'details-button' %> |
+              <%= link_to 'View Submissions', contest_submissions_path(contest), class: 'details-button' %>
             <%end%>
           </td>
         </tr>

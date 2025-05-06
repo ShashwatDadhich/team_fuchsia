@@ -32,4 +32,12 @@ class User < ApplicationRecord
     inverse_of:  :user,
     dependent:   :destroy
   )
+
+  after_create :create_user_profile_record
+
+  private
+
+  def create_user_profile_record
+    create_user_profile!(first_name: '', last_name: '', phone_number: '')
+  end
 end

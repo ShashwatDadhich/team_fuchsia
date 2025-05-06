@@ -43,6 +43,8 @@ Rails.application.routes.draw do
   get 'contests/:id/edit', to: 'contests#edit', as: 'edit_contest'
 
   # contest submissions
+  get 'contests/:id/submissions', to: 'contest_submissions#index', as: 'contest_submissions'
+  post 'contests/:id/submissions', to: 'contest_submissions#select_winner', as: 'winning_submission'
   get 'contests/:id/submission', to: 'contest_submissions#show', as: 'contest_submission'
   post 'contests/:id/submission', to: 'contest_submissions#create'
   patch 'contests/:id/submission', to: 'contest_submissions#update'
@@ -67,4 +69,16 @@ Rails.application.routes.draw do
   # orders
   get 'orders', to: 'orders#index', as: 'orders'
   get 'orders/:id', to: 'orders#show', as: 'order'
+
+  # profile
+  get 'profile', to: 'user_profiles#show', as: 'profile'
+  get 'profile/edit', to: 'user_profiles#edit', as: 'edit_profile'
+  patch 'profile', to: 'user_profiles#update'
+  delete 'profile', to: 'user_profiles#destroy', as: 'delete_profile'
+  get 'profile/edit_address/new', to: 'user_profiles#new_address', as: 'new_address'
+  get 'profile/edit_address/:address_id', to: 'user_profiles#edit_address', as: 'edit_address'
+  patch 'profile/edit_address/:address_id', to: 'user_profiles#update_address', as: 'update_address'
+  delete 'profile/edit_address/:address_id', to: 'user_profiles#destroy_address', as: 'destroy_address'
+  post 'profile/edit_address', to: 'user_profiles#create_address', as: 'create_address'
+  delete 'profile/payment_method/:payment_id', to: 'user_profiles#destroy_payment_method', as: 'destroy_payment_method'
 end
