@@ -26,9 +26,11 @@ one:
   card_type: MyString
   expiry_date: 2025-04-15
   cvv: 1
+  user_profile: one
 
 two:
   card_number: MyString
   card_type: MyString
   expiry_date: 2025-04-15
   cvv: 1
+  user_profile: one

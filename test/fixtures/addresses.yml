@@ -33,6 +33,7 @@ one:
   state: MyString
   zip: MyString
   country: MyString
+  user_profile: one
 
 two:
   address_line1: MyString
@@ -41,3 +42,4 @@ two:
   state: MyString
   zip: MyString
   country: MyString
+  user_profile: two
