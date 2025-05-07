@@ -61,13 +61,22 @@ class Watch < ApplicationRecord
   has_many :reviews, dependent: :destroy
 
   def self.ransackable_attributes(auth_object = nil)
-    %w[
-      name
-      price
-      strap_type movement display color
-      price_gteq price_lteq
+    [
+        "name",
+        "price",
+        "strap_type", "movement","display","color",
+      "price_gteq","price_lteq"
     ]
   end
+  def average_rating
+    if reviews.any?
+      reviews.average(:rating).round(1)
+    else
+      nil
+    end
+  end
+  
+  
 
   def character_ids
     ids = []
@@ -77,3 +86,5 @@ class Watch < ApplicationRecord
     ids
   end
 end
+
+

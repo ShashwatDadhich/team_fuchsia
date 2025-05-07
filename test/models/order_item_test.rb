@@ -3,6 +3,7 @@
 # Table name: order_items
 #
 #  id                :bigint           not null, primary key
+#  price             :decimal(, )
 #  price_at_purchase :decimal(, )
 #  quantity          :integer
 #  created_at        :datetime         not null
