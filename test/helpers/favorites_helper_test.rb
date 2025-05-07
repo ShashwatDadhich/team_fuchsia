@@ -28,19 +28,19 @@ class FavoritesHelperTest < ActionView::TestCase
     assert_match(%r{rails/active_storage}, result)
   end
 
-  # test "returns placeholder URL when no image is attached" do
-  #   watch = Watch.create!(
-  #     name: "No Image",
-  #     description: "No image attached",
-  #     inventory_quantity: 1,
-  #     price: 49.99,
-  #     movement: "Quartz",
-  #     strap_type: "Leather",
-  #     display: "Digital",
-  #     version_featured: "Manga"
-  #   )
+  test 'returns placeholder URL when no image is attached' do
+    watch = Watch.create!(
+      name:               'No Image',
+      description:        'No image attached',
+      inventory_quantity: 1,
+      price:              49.99,
+      movement:           'Quartz',
+      strap_type:         'Leather',
+      display:            'Digital',
+      version_featured:   'Manga'
+    )
 
-  #   result = watch_image(watch)
-  #   assert_equal "https://via.placeholder.com/250", result
-  # end
+    result = watch_image(watch)
+    assert_equal 'https://via.placeholder.com/250', result
+  end
 end
