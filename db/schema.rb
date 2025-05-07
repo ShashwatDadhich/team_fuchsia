@@ -10,11 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-<<<<<<< HEAD
 ActiveRecord::Schema[7.1].define(version: 2025_05_05_125127) do
-=======
-ActiveRecord::Schema[7.1].define(version: 2025_05_06_081009) do
->>>>>>> 793900a50c98ea0f73f0a464610ea32056a1b453
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -159,13 +155,9 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_06_081009) do
     t.datetime "updated_at", null: false
     t.integer "rating"
     t.text "comment"
-<<<<<<< HEAD
-    t.bigint "user_profile_id"
-=======
     t.bigint "order_id", null: false
-    t.bigint "user_profile_id", null: false
+    t.bigint "user_profile_id"
     t.index ["order_id"], name: "index_reviews_on_order_id"
->>>>>>> 793900a50c98ea0f73f0a464610ea32056a1b453
     t.index ["user_profile_id"], name: "index_reviews_on_user_profile_id"
     t.index ["watch_id"], name: "index_reviews_on_watch_id"
   end
@@ -235,10 +227,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_06_081009) do
   add_foreign_key "orders", "payment_infos"
   add_foreign_key "orders", "user_profiles"
   add_foreign_key "payment_infos", "user_profiles"
-<<<<<<< HEAD
-=======
   add_foreign_key "reviews", "orders"
->>>>>>> 793900a50c98ea0f73f0a464610ea32056a1b453
   add_foreign_key "reviews", "user_profiles"
   add_foreign_key "reviews", "watches"
   add_foreign_key "user_profiles", "users"

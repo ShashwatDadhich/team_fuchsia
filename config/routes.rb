@@ -82,4 +82,7 @@ Rails.application.routes.draw do
   post 'profile/edit_address', to: 'user_profiles#create_address', as: 'create_address'
 
   delete 'profile/payment_method/:payment_id', to: 'user_profiles#destroy_payment_method', as: 'destroy_payment_method'
+
+  # user
+  get 'users', to: 'users#to_profile', as: 'user_to_profile'
 end

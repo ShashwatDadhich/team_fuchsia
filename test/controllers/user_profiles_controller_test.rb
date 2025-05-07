@@ -28,6 +28,20 @@ class UserProfilesControllerTest < ActionDispatch::IntegrationTest
     assert_not_nil flash[:success]
   end
 
+  test 'should not update invalid profile' do
+    user = users(:one)
+    sign_in user
+
+    patch profile_url, params: {
+      user_profile: {
+        first_name: '',
+        last_name:  'Bob'
+      }
+    }
+    assert_response :unprocessable_content
+    assert_not_nil flash[:error]
+  end
+
   test 'should destroy profile' do
     user = users(:one)
     sign_in user

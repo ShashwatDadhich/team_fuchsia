@@ -17,17 +17,14 @@
     <section id="profile" style="margin-bottom: 40px;">
       <h2>User Profile</h2>
 
-      <%= form_with model: @user_profile, url: profile_path, method: :patch, local: true, id: 'user-profile-form' do |f| %>
+      <%= bootstrap_form_with model: @user_profile, url: profile_path, method: :patch, local: true, id: 'user-profile-form' do |f| %>
         <div style="margin-bottom: 15px;">
-          <%= f.label :first_name %><br>
           <%= f.text_field :first_name, style: "width: 100%; padding: 6px;" %>
         </div>
         <div style="margin-bottom: 15px;">
-          <%= f.label :last_name %><br>
           <%= f.text_field :last_name, style: "width: 100%; padding: 6px;" %>
         </div>
         <div style="margin-bottom: 15px;">
-          <%= f.label :phone_number %><br>
           <%= f.text_field :phone_number, style: "width: 100%; padding: 6px;" %>
         </div>
 

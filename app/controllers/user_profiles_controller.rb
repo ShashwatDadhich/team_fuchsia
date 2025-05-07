@@ -17,10 +17,12 @@ class UserProfilesController < ApplicationController
 
     if @user_profile.update(user_profile_params)
       flash[:success] = 'Profile updated successfully.'
-      redirect_to profile_path
+      redirect_to profile_url
     else
       flash[:error] = 'Failed to update profile.'
-      render :edit
+      @addresses = @user_profile.addresses
+      @payment_methods = @user_profile.payment_infos
+      redirect_to profile_url, status: :unprocessable_entity
     end
   end
 
@@ -28,13 +30,13 @@ class UserProfilesController < ApplicationController
     @user = current_user
     @user_profile = @user.user_profile
 
-    if @user.destroy
-      flash[:success] = 'User deleted successfully.'
-      redirect_to root_path
-    else
-      flash[:error] = 'Failed to delete user.'
-      redirect_to profile_path
-    end
+    return unless @user.destroy
+
+    flash[:success] = 'User deleted successfully.'
+    redirect_to root_path
+    # else
+    #   flash[:error] = 'Failed to delete user.'
+    #   redirect_to profile_path
   end
 
   def new_address
@@ -50,14 +52,16 @@ class UserProfilesController < ApplicationController
     @user_profile = @user.user_profile
     @address = @user_profile.addresses.build(address_params)
 
+    # this section is not needed because you are validating these fields in the model itself
+    #
     # check if all required fields are present
-    required_fields = %w[address_line1 city state zip country]
-    missing_fields = required_fields.select { |f| params[:address][f].blank? }
+    # required_fields = %w[address_line1 city state zip country]
+    # missing_fields = required_fields.select { |f| params[:address][f].blank? }
 
-    if missing_fields.any?
-      flash.now[:error] = "Missing required fields: #{missing_fields.join(', ')}"
-      render :new_address, status: :unprocessable_entity and return
-    end
+    # if missing_fields.any?
+    #   flash.now[:error] = "Missing required fields: #{missing_fields.join(', ')}"
+    #   render :new_address, status: :unprocessable_entity and return
+    # end
 
     if @address.save
       flash[:success] = 'Address created successfully.'
@@ -80,14 +84,17 @@ class UserProfilesController < ApplicationController
     @user = current_user
     @user_profile = @user.user_profile
     @address = @user_profile.addresses.find(params[:address_id])
-    # check if all required fields are present
-    required_fields = %w[address_line1 city state zip country]
-    missing_fields = required_fields.select { |f| params[:address][f].blank? }
 
-    if missing_fields.any?
-      flash.now[:error] = "Missing required fields: #{missing_fields.join(', ')}"
-      render :edit_address, status: :unprocessable_entity and return
-    end
+    # this section is not needed because you are validating these fields in the model itself
+    #
+    # check if all required fields are present
+    # required_fields = %w[address_line1 city state zip country]
+    # missing_fields = required_fields.select { |f| params[:address][f].blank? }
+
+    # if missing_fields.any?
+    #   flash.now[:error] = "Missing required fields: #{missing_fields.join(', ')}"
+    #   render :edit_address, status: :unprocessable_entity and return
+    # end
 
     if @address.update(address_params)
       flash[:success] = 'Address updated successfully.'
@@ -103,13 +110,15 @@ class UserProfilesController < ApplicationController
     @user_profile = @user.user_profile
     @address = @user_profile.addresses.find(params[:address_id])
 
-    if @address.destroy
-      flash[:success] = 'Address deleted successfully.'
-      redirect_to profile_path
-    else
-      flash[:error] = 'Failed to delete address.'
-      redirect_to profile_path
-    end
+    return unless @address.destroy
+
+    flash[:success] = 'Address deleted successfully.'
+    redirect_to profile_path
+
+    # This shouldn't be needed? deletes should be successful as long as we have associations set up correctly
+    # else
+    #   flash[:error] = 'Failed to delete address.'
+    #   redirect_to profile_path
   end
 
   def destroy_payment_method
@@ -117,13 +126,15 @@ class UserProfilesController < ApplicationController
     @user_profile = @user.user_profile
     @payment_method = @user_profile.payment_infos.find(params[:payment_id])
 
-    if @payment_method.destroy
-      flash[:success] = 'Payment method deleted successfully.'
-      redirect_to profile_path
-    else
-      flash[:error] = 'Failed to delete payment method.'
-      redirect_to profile_path
-    end
+    return unless @payment_method.destroy
+
+    flash[:success] = 'Payment method deleted successfully.'
+    redirect_to profile_path
+
+    # This shouldn't be needed? deletes should be successful as long as we have associations set up correctly
+    # else
+    #   flash[:error] = 'Failed to delete payment method.'
+    #   redirect_to profile_path
   end
 
   private
