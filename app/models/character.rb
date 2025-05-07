@@ -19,6 +19,10 @@ class Character < ApplicationRecord
   )
   has_many :watches, through: :watch_characters
 
+  def self.ransackable_attributes(auth_object = nil)
+    ["id", "name", "created_at", "updated_at"]
+  end
+
   def this_character
     self
   end

@@ -9,6 +9,7 @@ class WatchesController < ApplicationController
     @q.sorts = 'name asc' if @q.sorts.empty? # default sort
     @watches = @q.result(distinct: true)
   end
+  
 
   def home
     @watches = Watch.all
