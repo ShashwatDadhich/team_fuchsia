@@ -60,12 +60,18 @@ class Watch < ApplicationRecord
   has_many :cart_items
   has_many :reviews, dependent: :destroy
 
+  def self.ransackable_associations(auth_object = nil)
+    ["characters"]
+  end
+
   def self.ransackable_attributes(auth_object = nil)
     [
         "name",
         "price",
         "strap_type", "movement","display","color",
-      "price_gteq","price_lteq"
+        "price_gteq","price_lteq",
+        "description"
+        # "characters_name",
     ]
   end
   def average_rating
@@ -76,8 +82,6 @@ class Watch < ApplicationRecord
     end
   end
   
-  
-
   def character_ids
     ids = []
     characters.each do |c|

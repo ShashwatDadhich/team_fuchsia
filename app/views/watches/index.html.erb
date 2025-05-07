@@ -2,7 +2,7 @@
   <%= search_form_for @q, url: watches_path, method: :get, html: { class: "d-flex align-items-center gap-3 justify-content-center" } do |f| %>
     
     <!--  Search Input -->
-    <%= f.search_field :name_cont, class: "search-input", placeholder: "Search OnePiece Watches..." %>
+    <%= f.search_field :name_or_description_cont, class: "search-input", placeholder: "Search OnePiece Watches..." %>
 
     <!--  Search Button -->
     <%= f.submit "🔍 Search", class: "search-button" %>
@@ -20,64 +20,80 @@
   <% end %>
 </div>
 
+<!-- Sidebar Filter Container -->
+<div id="filterContainer">
+  <div id="filterSidebar" class="collapsed">
+    <!-- Header with Arrow Icon -->
+    <div class="filter-header d-flex justify-content-between align-items-center px-3 py-2">
+      <h5 class="mb-0">Filters</h5>
+      <span class="arrow-icon">&#9654;</span>
+    </div>
 
-<!--  Sidebar Filter Form --> 
-<div class="filter-sidebar-hover">
-  <div class="filter-inner p-3">
-    <h5 class="mb-3">Filters</h5>
+    <!-- Sidebar Filter Form -->
+    <div class="filter-inner p-3">
+      <%= search_form_for @q, url: watches_path, method: :get do |f| %>
 
-    <%= search_form_for @q, url: watches_path, method: :get do |f| %>
+        <!-- Strap Type -->
+        <%= f.select :strap_type_eq, Watch::STRAP_TYPE,
+            { include_blank: "Strap Type" },
+            class: "form-select mb-2",
+            onchange: "this.form.submit();" %>
 
-      <!--  Strap Type -->
-      <%= f.select :strap_type_eq, Watch::STRAP_TYPE,
-          { include_blank: "Strap Type" },
-          class: "form-select mb-2",
-          onchange: "this.form.submit();" %>
+        <!-- Movement -->
+        <%= f.select :movement_eq, Watch::MOVEMENT.uniq,
+            { include_blank: "Movement" },
+            class: "form-select mb-2",
+            onchange: "this.form.submit();" %>
 
-      <!--  Movement -->
-      <%= f.select :movement_eq, Watch::MOVEMENT.uniq,
-          { include_blank: "Movement" },
-          class: "form-select mb-2",
-          onchange: "this.form.submit();" %>
+        <!-- Display -->
+        <%= f.select :display_eq, Watch::DISPLAY.uniq,
+            { include_blank: "Display" },
+            class: "form-select mb-2",
+            onchange: "this.form.submit();" %>
 
-      <!--  Display -->
-      <%= f.select :display_eq, Watch::DISPLAY.uniq,
-          { include_blank: "Display" },
-          class: "form-select mb-2",
-          onchange: "this.form.submit();" %>
+        <!-- Color -->
+        <%= f.select :color_eq, Watch.distinct.pluck(:color).compact,
+            { include_blank: "Color" },
+            class: "form-select mb-2",
+            onchange: "this.form.submit();" %>
 
-      <!--  Color -->
-      <%= f.select :color_eq, Watch.distinct.pluck(:color).compact,
-          { include_blank: "Color" },
-          class: "form-select mb-2",
-          onchange: "this.form.submit();" %>
+        <!-- Character -->
+        <%= f.select :characters_name_cont, Character.pluck(:name),
+            { include_blank: "Character" },
+            class: "form-select mb-2",
+            onchange: "this.form.submit();" %>
 
-      <!--  Min Price -->
-      <%= f.select :price_gteq, [10, 20, 30, 50],
-          { include_blank: "Min Price" },
-          class: "form-select mb-2",
-          onchange: "this.form.submit();" %>
+        <!-- Min Price -->
+        <%= f.select :price_gteq, [10, 20, 30, 50],
+            { include_blank: "Min Price" },
+            class: "form-select mb-2",
+            onchange: "this.form.submit();" %>
 
-      <!--  Max Price -->
-      <%= f.select :price_lteq, [10, 20, 30, 50, 100],
-          { include_blank: "Max Price" },
-          class: "form-select mb-3",
-          onchange: "this.form.submit();" %>
+        <!-- Max Price -->
+        <%= f.select :price_lteq, [10, 20, 30, 50, 100],
+            { include_blank: "Max Price" },
+            class: "form-select mb-3",
+            onchange: "this.form.submit();" %>
 
-      <!--  Reset Filters Button -->
-      <div class="d-grid">
-        <%= link_to "Reset Filters", watches_path, class: "btn btn-outline-danger btn-sm" %>
-      </div>
+        <!-- Reset Filters -->
+        <div class="d-grid">
+          <%= link_to "Reset Filters", watches_path, class: "btn btn-outline-danger btn-sm" %>
+        </div>
 
-    <% end %>
+      <% end %>
+    </div>
   </div>
 </div>
+
 <% if params[:q].present? && params[:q].values.any?(&:present?) %>
   <div class="alert alert-warning text-center mt-3">
     🔄 Some filters are currently applied.
     <%= link_to "Clear all", watches_path, class: "text-decoration-underline ms-2" %>
   </div>
 <% end %>
+
+
+
 
 
 
@@ -109,3 +125,85 @@
     <%= link_to "Clear Search", watches_path, class: "btn btn-outline-secondary btn-sm mt-2" %>
   </div>
 <% end %>
+
+
+
+
+
+
+
+
+<style>
+
+
+#filterContainer {
+  position: relative;
+  z-index: 1000;
+}
+
+/* Sidebar Base */
+#filterSidebar {
+  position: fixed;
+  top: 91px;
+  left: 0;
+  width: 260px;
+  height: calc(100vh - 60px);
+  background-color: #fff;
+  border-right: 1px solid #dee2e6;
+  border-radius: 0;
+  transition: transform 0.4s ease;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+  overflow-y: auto;
+}
+
+/* Slide out except for the tab */
+#filterSidebar.collapsed {
+  transform: translateX(-225px);
+}
+
+/* Slide back on hover */
+#filterSidebar:hover {
+  transform: translateX(0);
+}
+
+/* Always visible tab button */
+.arrow-icon {
+  position: absolute;
+  top: 50%;
+  right: -8px;
+  transform: translateY(-50%) rotate(0deg);
+  background-color: #007bff;        /* 🔵 blue background */
+  color: #fff;                      /* 🔸 white arrow */
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 0.85;
+  z-index: 20;
+}
+
+#filterSidebar:hover .arrow-icon {
+  transform: translateY(-50%) rotate(0deg);
+  opacity: 1;
+}
+
+
+/* Optional: Prevent flicker by extending hover zone */
+#filterSidebar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 100%;
+  height: 100%;
+  width: 30px; /* buffer hover zone */
+}
+
+
+
+</style>
