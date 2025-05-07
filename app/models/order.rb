@@ -55,4 +55,6 @@ class Order < ApplicationRecord
     inverse_of:  :order,
     dependent:   :destroy
   )
+
+  has_many :reviews, dependent: :nullify
 end

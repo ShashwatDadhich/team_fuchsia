@@ -155,7 +155,7 @@ ActiveRecord::Schema[7.1].define(version: 2025_05_05_125127) do
     t.datetime "updated_at", null: false
     t.integer "rating"
     t.text "comment"
-    t.bigint "order_id", null: false
+    t.bigint "order_id"
     t.bigint "user_profile_id"
     t.index ["order_id"], name: "index_reviews_on_order_id"
     t.index ["user_profile_id"], name: "index_reviews_on_user_profile_id"

@@ -11,7 +11,7 @@
 #  title           :string
 #  created_at      :datetime         not null
 #  updated_at      :datetime         not null
-#  order_id        :bigint           not null
+#  order_id        :bigint
 #  user_profile_id :bigint
 #  watch_id        :bigint           not null
 #
