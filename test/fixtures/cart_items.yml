@@ -22,7 +22,16 @@
 #  fk_rails_...  (watch_id => watches.id)
 #
 one:
+  cart: one
+  watch: one
   quantity: 1
 
 two:
-  quantity: 1
+  cart: one
+  watch: two
+  quantity: 2
+
+three:
+  cart: two
+  watch: one
+  quantity: 3

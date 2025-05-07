@@ -21,8 +21,8 @@
 #
 #  fk_rails_...  (user_profile_id => user_profiles.id)
 #
-one: {}
-# column: value
-#
-two: {}
-# column: value
+one:
+  user_profile: one
+
+two:
+  user_profile: two
