@@ -9,9 +9,12 @@ class FavoritesController < ApplicationController
   end
 
   def create
-    watch = Watch.find(params[:watch_id])
-    current_user.user_profile.favorites.find_or_create_by(watch: watch)
-    redirect_back fallback_location: watches_path, notice: "#{watch.name} added to your favorites!"
+    @favorite = current_user.user_profile.favorites.new(watch_id: params[:watch_id])
+    if @favorite.save
+      redirect_to watches_path, notice: "#{@favorite.watch.name} added to your favorites!"
+    else
+      redirect_to watches_path, alert: 'Already added to favorites'
+    end
   end
 
   def destroy

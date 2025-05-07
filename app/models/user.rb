@@ -38,6 +38,6 @@ class User < ApplicationRecord
   private
 
   def create_user_profile_record
-    create_user_profile!(first_name: '', last_name: '', phone_number: '')
+    create_user_profile!(first_name: email, last_name: '', phone_number: '')
   end
 end

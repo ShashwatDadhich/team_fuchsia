@@ -43,7 +43,7 @@
         <p><strong>Ordered on:</strong> <%= order.created_at.strftime("%B %d, %Y") %></p>
       </div>
       <div>
-        <%= link_to "Write Review", new_watch_review_path(watch), class: "btn btn-primary btn-sm" %>
+        <%= link_to "Write Review", new_watch_review_path(watch, order_id: order.id), class: "btn btn-primary btn-sm" %>
       </div>
     </div>
   <% end %>

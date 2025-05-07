@@ -374,6 +374,31 @@ contest3 = Contest.create!(
   end_date:    '2025-08-31 23:59:00'
 )
 
+
+# === One Sample Order ===
+order_1 = Order.create!(
+  user_profile: customer_profile_1,
+  address: user_address1,
+  order_status: 'confirmed'
+)
+
+OrderItem.create!(
+  order: order_1,
+  watch: watch_1,
+  quantity: 1,
+  price: watch_1.price
+)
+
+# === One Predefined Review ===
+Review.find_or_create_by!(
+  user_profile: customer_profile_1,
+  watch: watch_1,
+  order: order_1
+) do |review|
+  review.rating = 5
+  review.comment = "Absolutely loved the design and build quality!"
+end
+
 contest_submission0 = ContestSubmission.create!(
   caption:         'First Contest! Woo!',
   submission_date: '2025-04-11 10:00:00',

@@ -11,6 +11,13 @@
     <li><strong>Color:</strong> <%= @watch.color %></li>
     <li><strong>Inventory:</strong> <%= @watch.inventory_quantity %> units</li>
     <li><strong>Price:</strong> $<%= number_with_precision(@watch.price, precision: 2) %></li>
+      <% if @watch.average_rating.present? %>
+        <p>⭐ Average Rating: <%= @watch.average_rating %> / 5</p>
+      <% else %>
+        <p>No reviews yet</p>
+      <% end %>
+
+
     <li><strong>Characters Featured:</strong><% @watch.characters.each do |c|  %>
           <% if @watch.characters.last != c%>
             <%= c.name + ', ' %>

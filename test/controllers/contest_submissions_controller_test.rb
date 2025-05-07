@@ -73,22 +73,39 @@ class ContestSubmissionsControllerTest < ActionDispatch::IntegrationTest
     assert_not_nil flash[:error]
   end
 
-  # test 'should create contest submission' do # needs updating to handle images
-  #   user = users(:one)
-  #   contest = contests(:three)
-  #   sign_in user
-  #   assert_difference('ContestSubmission.count', +1) do
-  #     post contest_submission_url(contest), params: {
-  #       contest: {
-  #         caption:      'Caption!',
-  #         figure_image: '/home/anicedragon/Documents/MSCS/COMP 7012/Project/M2/work-folder/db/seeds/images/luffy-cosplay.jpg'
-  #       }
-  #     }
-  #     assert_response :redirect
-  #     assert_redirected_to contest_submission_url(contest)
-  #     assert_not_nil flash[:success]
-  #   end
-  # end
+  test 'should create contest submission' do
+    user = users(:one)
+    contest = contests(:three)
+    sign_in user
+    assert_difference('ContestSubmission.count', +1) do
+      post contest_submission_url(contest), params: {
+        contest_submission: {
+          caption:      'Caption!',
+          figure_image: file_fixture_upload('luffy-cosplay.jpg', 'image/jpg')
+        }
+      }
+      assert_response :redirect
+      assert_redirected_to contest_submission_url(contest)
+      assert_not_nil flash[:success]
+    end
+  end
+
+  test 'should not create invalid contest submission' do
+    user = users(:one)
+    contest = contests(:three)
+    sign_in user
+    assert_no_difference('ContestSubmission.count') do
+      post contest_submission_url(contest), params: {
+        contest_submission: {
+          caption:      '',
+          figure_image: file_fixture_upload('luffy-cosplay.jpg', 'image/jpg')
+        }
+      }
+      assert_response :unprocessable_content
+      assert_select 'h1', text: "New Submission for #{contest.title}"
+      assert_not_nil flash[:error]
+    end
+  end
   test 'should get edit' do
     user = users(:one)
     sign_in user
@@ -119,6 +136,40 @@ class ContestSubmissionsControllerTest < ActionDispatch::IntegrationTest
     assert_not_nil flash[:error]
   end
 
+  test 'should update contest submission' do
+    user = users(:one)
+    contest = contests(:one)
+    sign_in user
+    assert_no_difference('ContestSubmission.count') do
+      patch contest_submission_url(contest), params: {
+        contest_submission: {
+          caption:      'Updated Caption!',
+          figure_image: file_fixture_upload('luffy-cosplay.jpg', 'image/jpg')
+        }
+      }
+      assert_response :redirect
+      assert_redirected_to contest_submission_url(contest)
+      assert_not_nil flash[:success]
+    end
+  end
+
+  test 'should not update invalid contest submission' do
+    user = users(:one)
+    contest = contests(:one)
+    sign_in user
+    assert_no_difference('ContestSubmission.count') do
+      patch contest_submission_url(contest), params: {
+        contest_submission: {
+          caption:      '',
+          figure_image: file_fixture_upload('luffy-cosplay.jpg', 'image/jpg')
+        }
+      }
+      assert_response :unprocessable_content
+      assert_select 'h1', text: "Edit Submission for #{contest.title}"
+      assert_not_nil flash[:error]
+    end
+  end
+
   test 'should destroy contest submission' do
     user = users(:one)
     contest = contests(:one)
@@ -133,20 +184,33 @@ class ContestSubmissionsControllerTest < ActionDispatch::IntegrationTest
     assert_not_nil flash[:success]
   end
 
-  # test 'should select winner' do
-  #   admin = users(:zero)
-  #   sign_in admin
-  #   contest = contests(:one)
-  #   chosen_submission = contest_submissions(:one)
+  test 'should select winner' do
+    admin = users(:zero)
+    sign_in admin
+    contest = contests(:one)
+    chosen_submission = contest.contest_submissions[0]
 
-  #   assert contest.contest_submissions.include?(chosen_submission)
-  #   post winning_submission_url(contest), params: {
-  #     contest_submission_id: chosen_submission.id
-  #   }
-  #   assert_response :redirect
-  #   assert_redirected_to contest_url(contest)
-  #   assert chosen_submission.is_winner?
-  #   assert_select 'h3', 2
-  #   assert_not_nil flash[:success]
-  # end
+    post winning_submission_url(contest), params: {
+      id:                    contest.id,
+      contest_submission_id: chosen_submission.id
+    }
+    assert_response :redirect
+    assert_redirected_to contest_url(contest)
+    assert_not_nil flash[:success]
+  end
+
+  test 'should not select winner if already winner' do
+    admin = users(:zero)
+    sign_in admin
+    contest = contests(:zero)
+    chosen_submission = contest_submissions(:zero)
+
+    post winning_submission_url(contest), params: {
+      id:                    contest.id,
+      contest_submission_id: chosen_submission.id
+    }
+    assert_response :redirect
+    assert_redirected_to contest_url(contest)
+    assert_not_nil flash[:error]
+  end
 end
