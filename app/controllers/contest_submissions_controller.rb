@@ -100,7 +100,7 @@ class ContestSubmissionsController < ApplicationController
       @winning_submission.is_winner = true
       @submissions = @contest.contest_submissions
       @submissions.each do |sub|
-        sub.is_winner = false if sub != @winning_submission
+        sub.is_winner = sub == @winning_submission
         sub.save
       end
       flash[:success] = 'Winner Successfully Chosen!'
