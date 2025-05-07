@@ -95,4 +95,26 @@ class ReviewsControllerTest < ActionDispatch::IntegrationTest
     assert_includes unreviewed, @watch
   end
   
+  test "should not allow editing others' review" do
+    other_user = users(:two)
+    sign_in other_user
+    get edit_watch_review_path(@watch, @review)
+    assert_redirected_to watches_path
+    assert_equal "Not authorized", flash[:alert]
+  end
+  
+  test "should get new without order_id param" do
+    get new_watch_review_path(@watch)
+    assert_response :success
+    assert_template :new
+    assert_nil assigns(:order)
+  end
+  
+  test "should get new with order_id again to cover both branches equally" do
+    get new_watch_review_path(@watch, order_id: @order.id)
+    assert_response :success
+    assert assigns(:order)
+  end
+  
+  
 end
