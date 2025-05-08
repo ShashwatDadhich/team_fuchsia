@@ -17,7 +17,6 @@ Rails.application.routes.draw do
   post 'watches', to: 'watches#create'
   get 'watches/new', to: 'watches#new', as: 'new_watch'
   get 'watches/browse', to: 'watches#browse', as: 'browse_watches'
-  # get 'watches/cart', to: 'watches#cart', as: 'cart'
   get 'watches/:id', to: 'watches#show', as: 'watch'
   patch 'watches/:id', to: 'watches#update'
   get 'watches/:id/edit', to: 'watches#edit', as: 'edit_watch'
@@ -75,10 +74,15 @@ Rails.application.routes.draw do
   get 'profile/edit', to: 'user_profiles#edit', as: 'edit_profile'
   patch 'profile', to: 'user_profiles#update'
   delete 'profile', to: 'user_profiles#destroy', as: 'delete_profile'
+
   get 'profile/edit_address/new', to: 'user_profiles#new_address', as: 'new_address'
   get 'profile/edit_address/:address_id', to: 'user_profiles#edit_address', as: 'edit_address'
   patch 'profile/edit_address/:address_id', to: 'user_profiles#update_address', as: 'update_address'
   delete 'profile/edit_address/:address_id', to: 'user_profiles#destroy_address', as: 'destroy_address'
   post 'profile/edit_address', to: 'user_profiles#create_address', as: 'create_address'
+
   delete 'profile/payment_method/:payment_id', to: 'user_profiles#destroy_payment_method', as: 'destroy_payment_method'
+
+  # user
+  get 'users', to: 'users#to_profile', as: 'user_to_profile'
 end

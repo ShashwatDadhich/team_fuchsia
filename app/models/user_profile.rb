@@ -57,7 +57,7 @@ class UserProfile < ApplicationRecord
     class_name:  'Order',
     foreign_key: 'user_profile_id',
     inverse_of:  :user_profile,
-    dependent:   :destroy
+    dependent:   :nullify
   )
 
   has_many(
@@ -67,8 +67,9 @@ class UserProfile < ApplicationRecord
     inverse_of:  :user_profile,
     dependent:   :destroy
   )
-  has_many :reviews, foreign_key: :user_profile_id, dependent: :destroy
 
-
-  validates :user_id, presence: true
+  has_many(:favorites, dependent: :destroy)
+  has_many(:favorite_watches, through: :favorites, source: :watch)
+  has_many(:reviews, dependent: :nullify)
+  validates :user_id, :first_name, presence: true # I set up the method in user.rb to set first_name to their email
 end

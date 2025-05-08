@@ -22,7 +22,11 @@
 require 'test_helper'
 
 class UserTest < ActiveSupport::TestCase
-  # test "the truth" do
-  #   assert true
-  # end
+  test 'should auto-create user_profile' do
+    new_user = nil
+    assert_difference('User.count', +1) do
+      new_user = User.create!(email: 'email@email.com', password: 'password')
+    end
+    assert_not_nil new_user.user_profile
+  end
 end

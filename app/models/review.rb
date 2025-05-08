@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: reviews
@@ -9,8 +11,8 @@
 #  title           :string
 #  created_at      :datetime         not null
 #  updated_at      :datetime         not null
-#  order_id        :bigint           not null
-#  user_profile_id :bigint           not null
+#  order_id        :bigint
+#  user_profile_id :bigint
 #  watch_id        :bigint           not null
 #
 # Indexes
@@ -28,10 +30,8 @@
 class Review < ApplicationRecord
   belongs_to :user_profile
   belongs_to :watch
-  belongs_to :order
+  belongs_to :order, optional: true
   validates :comment, presence: true, length: { minimum: 5 }
-  validates :rating, presence: true, numericality: { only_integer: true, greater_than_or_equal_to: 1, less_than_or_equal_to: 5 }
-
+  validates :rating, presence:     true,
+                     numericality: { only_integer: true, greater_than_or_equal_to: 1, less_than_or_equal_to: 5 }
 end
-
-
