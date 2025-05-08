@@ -31,10 +31,6 @@ class CheckoutController < ApplicationController
       elsif @address.save
         @order.update(address: @address)
         redirect_to checkout_payment_path(@order.id)
-      else
-        @addresses = current_user.user_profile.addresses
-        flash[:alert] = "Error creating address: #{@address.errors.full_messages.join(', ')}"
-        redirect_to checkout_address_path
       end
     else
       # Use existing address
@@ -79,11 +75,7 @@ class CheckoutController < ApplicationController
         # Build new payment info from form
         expiry_month = params[:payment][:expiry_month]
         expiry_year = params[:payment][:expiry_year]
-        expiry_date = begin
-          Date.new(expiry_year.to_i, expiry_month.to_i, 1)
-        rescue StandardError
-          nil
-        end
+        expiry_date = Date.new(expiry_year.to_i, expiry_month.to_i, 1)
 
         @payment = PaymentInfo.new(
           card_number:     params[:payment][:card_number],
