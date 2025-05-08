@@ -129,12 +129,7 @@ class CheckoutController < ApplicationController
       order_status: 'pending',
       total_amount: calculate_total(cart)
     )
-
-    # Check if the order was saved successfully
-    unless @order.persisted?
-      Rails.logger.error("Failed to create order: #{@order.errors.full_messages}")
-      return redirect_to cart_path, alert: 'There was a problem creating your order.'
-    end
+    @order.save
 
     # Transfer cart items to order items
     cart.cart_items.each do |cart_item|
