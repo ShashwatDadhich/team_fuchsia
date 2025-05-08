@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+#
 # == Schema Information
 #
 # Table name: users
@@ -33,15 +34,11 @@ class User < ApplicationRecord
     dependent:   :destroy
   )
 
-  has_many( :favorites)
-  has_many( :favorite_watches, through: :favorites, source: :watch)
-  
-
   after_create :create_user_profile_record
 
   private
 
   def create_user_profile_record
-    create_user_profile!(first_name: '', last_name: '', phone_number: '')
+    create_user_profile!(first_name: email, last_name: '', phone_number: '')
   end
 end

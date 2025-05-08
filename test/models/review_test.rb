@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # == Schema Information
 #
 # Table name: reviews
@@ -9,8 +11,8 @@
 #  title           :string
 #  created_at      :datetime         not null
 #  updated_at      :datetime         not null
-#  order_id        :bigint           not null
-#  user_profile_id :bigint           not null
+#  order_id        :bigint
+#  user_profile_id :bigint
 #  watch_id        :bigint           not null
 #
 # Indexes
@@ -25,7 +27,7 @@
 #  fk_rails_...  (user_profile_id => user_profiles.id)
 #  fk_rails_...  (watch_id => watches.id)
 #
-require "test_helper"
+require 'test_helper'
 
 class ReviewTest < ActiveSupport::TestCase
   # test "the truth" do

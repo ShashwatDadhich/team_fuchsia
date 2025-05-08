@@ -1,4 +1,3 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 # == Schema Information
 #
@@ -11,8 +10,8 @@
 #  title           :string
 #  created_at      :datetime         not null
 #  updated_at      :datetime         not null
-#  order_id        :bigint           not null
-#  user_profile_id :bigint           not null
+#  order_id        :bigint
+#  user_profile_id :bigint
 #  watch_id        :bigint           not null
 #
 # Indexes
@@ -28,6 +27,7 @@
 #  fk_rails_...  (watch_id => watches.id)
 #
 one:
+
   rating: 5
   comment: "Amazing watch, loved the quality!"
   watch: one
@@ -35,6 +35,7 @@ one:
   order: one
 
 two:
+
   rating: 4
   comment: "Very good, just slightly heavy."
   watch: two
