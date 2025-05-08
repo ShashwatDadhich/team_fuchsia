@@ -56,8 +56,7 @@ class CartController < ApplicationController
     if @cart_item
       @cart_item.destroy
       flash[:notice] = 'Item removed from cart successfully.'
-    else
-      flash[:alert] = 'Item not found in cart.'
+
     end
     redirect_to cart_path
   end

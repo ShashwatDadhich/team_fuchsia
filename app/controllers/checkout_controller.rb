@@ -15,6 +15,8 @@ class CheckoutController < ApplicationController
 
   def set_address
     address_id = params[:address_id]
+    # Use order_id from params if provided
+    @order = Order.find(params[:order_id]) if params[:order_id].present?
 
     if address_id == 'new'
       @address = current_user.user_profile.addresses.build(address_params)
@@ -23,32 +25,22 @@ class CheckoutController < ApplicationController
       required_fields = %w[address_line1 city state zip country]
       missing_fields = required_fields.select { |f| @address.send(f).blank? }
 
-      if !missing_fields.empty?
-        @addresses = current_user.user_profile.addresses
-        flash[:alert] = 'Please fill in all address fields.'
-        logger.error "Missing address fields: #{missing_fields.join(', ')}"
-        redirect_to checkout_address_path
-      elsif @address.save
+      if missing_fields.empty?
+        @address.save
         @order.update(address: @address)
         redirect_to checkout_payment_path(@order.id)
       else
         @addresses = current_user.user_profile.addresses
-        flash[:alert] = "Error creating address: #{@address.errors.full_messages.join(', ')}"
+        flash[:alert] = "Please fill in all address fields: #{missing_fields.join(', ')}"
         redirect_to checkout_address_path
       end
     else
       # Use existing address
       address = current_user.user_profile.addresses.find_by(id: address_id)
 
-      if address
-        @order.update(address: address)
-        redirect_to checkout_payment_path(@order.id)
-      else
-        @addresses = current_user.user_profile.addresses
-        @address = Address.new
-        flash[:alert] = 'Please select a valid address'
-        redirect_to checkout_address_path
-      end
+      @order.update(address: address)
+
+      redirect_to checkout_payment_path(@order.id)
     end
   end
 
@@ -79,11 +71,7 @@ class CheckoutController < ApplicationController
         # Build new payment info from form
         expiry_month = params[:payment][:expiry_month]
         expiry_year = params[:payment][:expiry_year]
-        expiry_date = begin
-          Date.new(expiry_year.to_i, expiry_month.to_i, 1)
-        rescue StandardError
-          nil
-        end
+        expiry_date = Date.new(expiry_year.to_i, expiry_month.to_i, 1)
 
         @payment = PaymentInfo.new(
           card_number:     params[:payment][:card_number],
@@ -92,16 +80,10 @@ class CheckoutController < ApplicationController
           expiry_date:     expiry_date,
           user_profile_id: current_user.user_profile.id
         )
+        @payment.save
 
-        if @payment.save
-          @order.update(payment_info: @payment)
-          redirect_to order_confirmation_path(order_id: @order.id)
-        else
-          @existing_payments = current_user.user_profile.payment_infos
-          @total_amount = @order.total_amount
-          flash[:alert] = "Error processing payment: #{@payment.errors.full_messages.join(', ')}"
-          redirect_to checkout_payment_path(@order.id)
-        end
+        @order.update(payment_info: @payment)
+        redirect_to order_confirmation_path(order_id: @order.id)
       end
 
     else
@@ -110,11 +92,7 @@ class CheckoutController < ApplicationController
       if @payment
         @order.update(payment_info: @payment)
         redirect_to order_confirmation_path(order_id: @order.id)
-      else
-        @existing_payments = current_user.user_profile.payment_infos
-        @total_amount = @order.total_amount
-        flash.now[:alert] = 'Invalid payment method selected.'
-        render 'payment'
+
       end
     end
   end
@@ -138,11 +116,7 @@ class CheckoutController < ApplicationController
 
   def initialize_cart
     @cart = current_user.user_profile.cart
-    return if @cart
-
-    flash[:alert] = 'Cart not found.'
-    redirect_to cart_path
-    nil
+    nil if @cart
   end
 
   def create_order_from_cart
@@ -155,12 +129,7 @@ class CheckoutController < ApplicationController
       order_status: 'pending',
       total_amount: calculate_total(cart)
     )
-
-    # Check if the order was saved successfully
-    unless @order.persisted?
-      Rails.logger.error("Failed to create order: #{@order.errors.full_messages}")
-      return redirect_to cart_path, alert: 'There was a problem creating your order.'
-    end
+    @order.save
 
     # Transfer cart items to order items
     cart.cart_items.each do |cart_item|
@@ -185,11 +154,5 @@ class CheckoutController < ApplicationController
 
   def address_params
     params.require(:address).permit(:address_line1, :city, :state, :zip, :country)
-  end
-
-  def payment_info_params
-    params.require(:payment_info).permit(:card_number, :card_type, :cvv, :expiry_date).tap do |whitelisted|
-      whitelisted[:user_profile_id] = current_user.user_profile.id
-    end
   end
 end
