@@ -76,168 +76,163 @@ luffy = Character.create!(
 # watches
 watch_1 = Watch.create!(
   movement:           'Mechanical',
-  color:              'Black',
-  description:        'Watch featuring Luffy',
+  color:              'Blue',
+  description:        'Blue women’s full-body unitard',
   display:            'Analog',
   illuminated:        true,
   inventory_quantity: 12,
   logo_featured:      true,
-  name:               'Legends Never Die',
+  name:               'Blue Women',
   price:              15.75,
   strap_type:         'Leather',
   version_featured:   'Anime'
 )
-watch_1.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/luffy_2.jpg')),
-                            filename: 'luffy_2.jpg')
+watch_1.figure_image.attach(io: File.open(Rails.root.join('db/seeds/images/unitard_1.jpg')),
+                            filename: 'unitard_1.jpg')
 
 watch_2 = Watch.create!(
   movement:           'Quartz',
-  color:              'Brown',
-  description:        'Watch featuring Luffy, Sanji, and Zorro',
+  color:              'Black',
+  description:        'Black women’s full-body unitard',
   display:            'Digital',
   illuminated:        true,
   inventory_quantity: 7,
   logo_featured:      true,
-  name:               'Luffy’s Crew Edition',
+  name:               'Black Women',
   price:              19.99,
   strap_type:         'Metal',
   version_featured:   'Anime'
 )
-watch_2.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/metal_2.jpg')),
-                            filename: 'metal_2.jpg')
+watch_2.figure_image.attach(io: File.open(Rails.root.join('db/seeds/images/unitard_2.jpg')),
+                            filename: 'unitard_2.jpg')
 
 watch_3 = Watch.create!(
   movement:           'Automatic',
-  color:              'Tan',
-  description:        'Watch featuring Nami',
+  color:              'White',
+  description:        'White women’s full-body unitard',
   display:            'Analog',
   illuminated:        false,
   inventory_quantity: 10,
   logo_featured:      true,
-  name:               'Nami’s Navigator',
+  name:               'White Women',
   price:              22.50,
   strap_type:         'Leather',
   version_featured:   'Live-Action'
 )
-
-watch_3.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/compass.jpg')),
-                            filename: 'compass.jpg')
+watch_3.figure_image.attach(io: File.open(Rails.root.join('db/seeds/images/unitard_3.jpg')),
+                            filename: 'unitard_3.jpg')
 
 watch_4 = Watch.create!(
   movement:           'Smart',
-  color:              'Silver',
-  description:        'Watch featuring Zoro',
+  color:              'Orange',
+  description:        'Orange women’s full-body unitard',
   display:            'Digital',
   illuminated:        true,
   inventory_quantity: 5,
   logo_featured:      true,
-  name:               'Zoro’s Blades',
+  name:               'Orange Women',
   price:              29.95,
   strap_type:         'Leather',
   version_featured:   'Manga'
 )
-
-watch_4.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/grey.jpg')),
-                            filename: 'grey.jpg')
+watch_4.figure_image.attach(io: File.open(Rails.root.join('db/seeds/images/unitard_4.jpg')),
+                            filename: 'unitard_4.jpg')
 
 watch_5 = Watch.create!(
   movement:           'Quartz',
-  color:              'Red',
-  description:        'Watch featuring Usopp and Chopper',
+  color:              'Yellow',
+  description:        'Yellow women’s full-body unitard',
   display:            'Analog',
   illuminated:        true,
   inventory_quantity: 15,
   logo_featured:      false,
-  name:               'Chopper’s Adventure',
+  name:               'Yellow Women',
   price:              18.00,
   strap_type:         'Nylon',
   version_featured:   'Anime'
 )
-watch_5.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/brown_no_logo.jpg')),
-                            filename: 'brown_no_logo.jpg')
+watch_5.figure_image.attach(io: File.open(Rails.root.join('db/seeds/images/unitard_5.jpg')),
+                            filename: 'unitard_5.jpg')
 
 watch_6 = Watch.create!(
   movement:           'Mechanical',
-  color:              'Blue',
-  description:        'Special edition featuring the Straw Hat Crew',
+  color:              'Pink',
+  description:        'Pink women’s full-body unitard',
   display:            'Analog',
   illuminated:        false,
   inventory_quantity: 8,
   logo_featured:      true,
-  name:               'Straw Hat Special',
+  name:               'Pink Women',
   price:              35.00,
   strap_type:         'Leather',
   version_featured:   'Live-Action'
 )
-
-watch_6.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/brown_logo.jpg')),
-                            filename: 'brown_logo.jpg')
+watch_6.figure_image.attach(io: File.open(Rails.root.join('db/seeds/images/unitard_6.jpg')),
+                            filename: 'unitard_6.jpg')
 
 watch_7 = Watch.create!(
   movement:           'Quartz',
-  color:              'Gold',
-  description:        'Luxury Watch inspired by Gol D. Roger',
+  color:              'Sky Blue',
+  description:        'Sky blue men’s long-sleeve unitard',
   display:            'Analog',
   illuminated:        true,
   inventory_quantity: 6,
   logo_featured:      true,
-  name:               'King of Pirates Edition',
+  name:               'Sky Blue Men',
   price:              59.99,
   strap_type:         'Metal',
   version_featured:   'Manga'
 )
-
-watch_7.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/metal_2.jpg')),
-                            filename: 'metal_2.jpg')
+watch_7.figure_image.attach(io: File.open(Rails.root.join('db/seeds/images/unitard_7.jpg')),
+                            filename: 'unitard_7.jpg')
 
 watch_8 = Watch.create!(
   movement:           'Smart',
-  color:              'Black',
-  description:        'Watch featuring Tony Tony Chopper',
+  color:              'Green',
+  description:        'Green men’s long-sleeve unitard',
   display:            'Digital',
   illuminated:        true,
   inventory_quantity: 12,
   logo_featured:      false,
-  name:               'Chopper Tech',
+  name:               'Green Men',
   price:              24.49,
   strap_type:         'Metal',
   version_featured:   'Anime'
 )
-watch_8.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/black.jpg')),
-                            filename: 'black.jpg')
+watch_8.figure_image.attach(io: File.open(Rails.root.join('db/seeds/images/unitard_8.jpg')),
+                            filename: 'unitard_8.jpg')
 
 watch_9 = Watch.create!(
   movement:           'Mechanical',
-  color:              'Green',
-  description:        'Zoro-Themed Samurai Blade Edition',
+  color:              'Red',
+  description:        'Red men’s long-sleeve unitard',
   display:            'Analog',
   illuminated:        false,
   inventory_quantity: 9,
   logo_featured:      true,
-  name:               'Three Swords Legacy',
+  name:               'Red Men',
   price:              33.75,
   strap_type:         'Nylon',
   version_featured:   'Anime'
 )
-watch_9.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/brown_w_skull.jpg')),
-                            filename: 'brown_w_skull.jpg')
+watch_9.figure_image.attach(io: File.open(Rails.root.join('db/seeds/images/unitard_9.jpg')),
+                            filename: 'unitard_9.jpg')
 
 watch_10 = Watch.create!(
   movement:           'Quartz',
-  color:              'Light Tan',
-  description:        'Playful watch for Nami fans',
+  color:              'Brown',
+  description:        'Brown men’s long-sleeve unitard',
   display:            'Analog',
   illuminated:        false,
   inventory_quantity: 20,
   logo_featured:      false,
-  name:               'Navigator Charm',
+  name:               'Brown Men',
   price:              16.99,
   strap_type:         'Leather',
   version_featured:   'Anime'
 )
-
-watch_10.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/light_compass.jpg')),
-                             filename: 'light_compass.jpg')
+watch_10.figure_image.attach(io: File.open(Rails.root.join('db/seeds/images/unitard_10.jpg')),
+                             filename: 'unitard_10.jpg')
 
 watch_1.characters.clear
 watch_1.characters << [luffy]
@@ -406,8 +401,8 @@ contest_submission0 = ContestSubmission.create!(
   user_profile_id: customer_profile_1.id # james
 )
 
-contest_submission0.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/luffy-cosplay.jpg')),
-                                        filename: 'luffy-cosplay.jpg')
+contest_submission0.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/unitard_2.jpg')),
+                                        filename: 'unitard_2.jpg')
 
 contest_submission1 = ContestSubmission.create!(
   caption:         'Ready to bounce into action!',
@@ -415,13 +410,13 @@ contest_submission1 = ContestSubmission.create!(
   contest_id:      contest2.id, # luffy
   user_profile_id: customer_profile_1.id # james
 )
-contest_submission1.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/luffy-cosplay.jpg')),
-                                        filename: 'luffy-cosplay.jpg')
+contest_submission1.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/unitard_2.jpg')),
+                                        filename: 'unitard_2.jpg')
 contest_submission2 = ContestSubmission.create!(
   caption:         'Stretching my skills!',
   submission_date: '2025-05-1 10:00:00',
   contest_id:      contest2.id, # luffy
   user_profile_id: customer_profile_2.id # sarah
 )
-contest_submission2.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/luffy-cosplay2.jpg')),
-                                        filename: 'luffy-cosplay2.jpg')
+contest_submission2.figure_image.attach(io:       File.open(Rails.root.join('db/seeds/images/unitard_2.jpg')),
+                                        filename: 'unitard_2.jpg')
